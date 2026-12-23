@@ -166,6 +166,7 @@ th{font-weight:600;color:var(--mute)}
 .card.dead{opacity:.45}
 .talk{display:flex;gap:12px;align-items:center;margin-top:10px}.talk .btn{flex:none}.talk p{margin:0;overflow-wrap:anywhere}
 .btn[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+#qr{max-width:240px;margin:12px auto}#qr svg{display:block;width:100%;height:auto;border-radius:8px}#famurl,#joinin{width:100%;margin-block:6px 12px}
 .empty{background:var(--p);border:1px dashed var(--line);border-radius:18px;padding:22px;margin-top:18px;max-width:640px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style>
@@ -495,11 +496,11 @@ function put(kind,obj){
   const arr=kind==='player'?D.players:D.games,i=arr.findIndex(x=>x.id===obj.id);
   if(i<0)arr.push(obj);else arr[i]=obj;persist();
   const k=kind[0]+'_'+obj.id,doc={kind,...obj};
-  if(db)write(k,doc);else pend.push([k,doc]);
+  if(fam){if(fam.joined)famQueue(k,doc)}else if(db)write(k,doc);else pend.push([k,doc]);
 }
 function del(kind,id){
   const key=kind==='player'?'players':'games';D[key]=D[key].filter(x=>x.id!==id);persist();
-  const k=kind[0]+'_'+id;if(db)write(k,null);else pend.push([k,null]);
+  const k=kind[0]+'_'+id;if(fam){if(fam.joined)famQueue(k,null)}else if(db)write(k,null);else pend.push([k,null]);
 }
 function saveGame(g){put('game',{id:g.id,mode:g.mode,o:g.o,players:g.players,darts:g.darts,start:g.start,end:g.end,winner:g.winner})}
 
@@ -545,12 +546,13 @@ function importData(txt){
     try{replay(ng)}catch(e){r.bad++;return}
     saveGame(ng);have.add(ng.id);r.ng++;
   });
-  return r;
+  r.map=map;return r;
 }
 function importDone(r){
   S.dlg=r.err?{t:'imp',err:r.err}:{t:'impres',r};render();
 }
 async function connect(){
+  if(fam){famConnect();return}
   try{
     const C=window.claude;
     if(!C||!C.use){syncNote('Tallennus: tämä selain');return}
@@ -580,6 +582,150 @@ async function connect(){
     },()=>{clearTimeout(tm);db=null;syncNote('Tallennus: tämä selain')});
   }catch(e){db=null;syncNote('Tallennus: tämä selain')}
 }
+
+/* ---------- perheen yhteinen tallennus (Firebase) ---------- */
+/* Perhekoodi on avain tietoihin: sitä ei saa kirjoittaa tähän tiedostoon. Asetukset alla ovat julkisia. */
+const FBC={apiKey:'AIzaSyCYC8ST2hYxQgrkFpcoFtkqoLYoyl4iDCQ',authDomain:'darts-2ea89.firebaseapp.com',projectId:'darts-2ea89',appId:'1:734984375958:web:5c41670f97677efc973cb7'};
+const FBV='https://www.gstatic.com/firebasejs/12.7.0/firebase-',SITE='https://lisselam.github.io/darts/';
+const CODE=/^[A-Za-z0-9]{24,64}$/;
+/* fam: {code, owner, joined}. Ennen ensimmäistä yhdistämistä (joined=false) muutokset jäävät vain laitteelle. */
+let fam=LS.get('darts.fam',null);if(!fam||!CODE.test(fam.code))fam=null;
+/* Lähtevät muutokset säilyvät laitteella, kunnes palvelin on kuitannut ne. */
+let outb=LS.get('darts.out',{})||{},outN=Date.now();
+let FB=null,fbLoad=null,famOff=[],famSrv={},famErr='';
+const saveFam=()=>LS.set('darts.fam',fam),saveOut=()=>LS.set('darts.out',Object.keys(outb).length?outb:null);
+const canFam=()=>!inArtifact();
+const canDel=()=>!fam||fam.owner;
+const newCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';let s='';while(s.length<28){for(const b of crypto.getRandomValues(new Uint8Array(40)))if(b<224&&s.length<28)s+=A[b%56]}return s};
+const famLink=own=>(/^https?:$/.test(location.protocol)?location.origin+location.pathname:SITE)+'#liity='+fam.code+(own?'&oma':'');
+function parseJoin(t){t=String(t||'').trim();const m=t.match(/#liity=([A-Za-z0-9]+)(&oma)?/);const c=m?m[1]:t;return CODE.test(c)?{code:c,owner:!!(m&&m[2])}:null}
+function famNote(){
+  if(!fam)return;const n=Object.keys(outb).length;
+  syncNote(famErr||(!fam.joined?'Yhdistetään perheeseen…':n?`Perhe: ${n===1?'1 muutos odottaa':n+' muutosta odottaa'} lähetystä`:famSrv.players&&famSrv.games?'Perhe: tallennettu':'Perhe: odotetaan yhteyttä'));
+}
+function fbInit(){
+  return fbLoad||(fbLoad=(async()=>{
+    const[a,u,f]=await Promise.all(['app','auth','firestore'].map(m=>import(FBV+m+'.js')));
+    const app=a.initializeApp(FBC),auth=u.getAuth(app);
+    await auth.authStateReady();if(!auth.currentUser)await u.signInAnonymously(auth);
+    return FB={f,db:f.getFirestore(app)};
+  })().catch(e=>{fbLoad=null;throw e}));
+}
+const fDoc=(code,k)=>FB.f.doc(FB.db,'families',code,k[0]==='p'?'players':'games',encodeURIComponent(k.slice(2)));
+function famQueue(k,doc){outb[k]={d:doc,v:++outN};saveOut();famNote();famFlush()}
+const flying={};
+function famFlush(){
+  if(!FB||!fam||!fam.joined)return;const code=fam.code;
+  for(const k in outb){const o=outb[k];if(flying[k]===o.v)continue;flying[k]=o.v;
+    const r=fDoc(code,k);
+    (o.d?FB.f.setDoc(r,{j:JSON.stringify(o.d)}):FB.f.deleteDoc(r)).then(()=>{
+      if(flying[k]===o.v)delete flying[k];
+      if(outb[k]&&outb[k].v===o.v&&fam&&fam.code===code){delete outb[k];saveOut()}famErr='';famNote();
+    },()=>{if(flying[k]===o.v)delete flying[k];famErr='Pilveen tallennus ei onnistunut, tiedot ovat tässä laitteessa';famNote()});
+  }
+}
+const okDoc=(k,o)=>o&&typeof o.id==='string'&&(k==='players'?typeof o.name==='string'&&!!o.name:!!MODES[o.mode]&&!!o.o&&Array.isArray(o.darts)&&Array.isArray(o.players)&&o.players.length>0);
+function overlay(){
+  const N={players:famSrv.players.slice(),games:famSrv.games.slice()};
+  for(const k in outb){const key=k[0]==='p'?'players':'games',id=k.slice(2);N[key]=N[key].filter(x=>x.id!==id);if(outb[k].d){const o={...outb[k].d};delete o.kind;N[key].push(o)}}
+  return N;
+}
+function famApply(){
+  if(!fam||!famSrv.players||!famSrv.games)return;
+  const before=JSON.stringify(D);
+  if(famSrv.moved){
+    /* Koodi on vaihdettu toisella laitteella. Lähettämättömät pelit jäävät tälle laitteelle ja yhdistyvät uudelleen liitettäessä. */
+    famSrv.players=[];famSrv.games=[];if(fam.joined)D=overlay();persist();famStop();fam=null;outb={};saveFam();saveOut();
+    syncNote('Tallennus: tämä laite');S.dlg={t:'moved'};render();return;
+  }
+  if(!fam.joined){
+    const local=JSON.stringify(D);D=overlay();fam.joined=true;saveFam();
+    const r=importData(local),m=r.map||{};
+    [S.game,S.resume].forEach(g=>g&&g.players.forEach(p=>{if(m[p.id])p.id=m[p.id]}));if(S.game&&!S.st?.over)LS.set('darts.cur',S.game);
+    S.sel.forEach(s=>{if(m[s.id])s.id=m[s.id]});savePrefs();
+  }else D=overlay();
+  persist();famNote();
+  if(JSON.stringify(D)!==before&&S.view!=='game'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''))render();
+}
+function famStop(){famOff.forEach(f=>f());famOff=[];famSrv={};famErr=''}
+async function famConnect(){
+  if(!fam||famOff.length)return;const code=fam.code;famNote();
+  try{await fbInit()}catch(e){if(fam){syncNote('Pilveen ei saada yhteyttä, tiedot ovat tässä laitteessa');setTimeout(famConnect,30000)}return}
+  if(!fam||fam.code!==code||famOff.length)return;
+  for(const c of['players','games'])famOff.push(FB.f.onSnapshot(FB.f.collection(FB.db,'families',code,c),{includeMetadataChanges:true},s=>{
+    if(!fam||fam.code!==code||s.metadata.fromCache)return;
+    const a=[];s.docs.forEach(x=>{if(x.id==='_moved'){famSrv.moved=true;return}try{const o=JSON.parse(x.data().j);delete o.kind;if(okDoc(c,o))a.push(o)}catch(e){}});
+    famSrv[c]=a;famErr='';famApply();
+  },()=>{if(!fam||fam.code!==code)return;famStop();famErr='Pilveen ei saada yhteyttä, tiedot ovat tässä laitteessa';famNote();setTimeout(famConnect,30000)}));
+  famFlush();
+}
+function famSet(code,owner){famStop();outb={};saveOut();fam={code,owner:!!owner,joined:false};saveFam();famConnect()}
+/* Uusi koodi: tiedot kopioidaan uuteen perheeseen ja vanha tyhjennetään, jolloin vanha linkki lakkaa toimimasta. */
+async function famRotate(){
+  if(!fam||!fam.owner||!FB||!famSrv.players||!famSrv.games||Object.keys(outb).length){S.dlg={t:'rot',err:'Laitteen pitää olla yhteydessä ja kaikkien muutosten lähetetty. Yritä hetken päästä uudelleen.'};render();return}
+  const old=fam.code,code=newCode(),ops=[],all=[...D.players.map(o=>['p_'+o.id,{kind:'player',...o}]),...D.games.map(o=>['g_'+o.id,{kind:'game',...o}])];
+  S.dlg={t:'rot',busy:true};render();
+  const run=async list=>{for(let i=0;i<list.length;i+=200){const b=FB.f.writeBatch(FB.db);list.slice(i,i+200).forEach(f=>f(b));await b.commit()}};
+  try{await run(all.map(([k,d])=>b=>b.set(fDoc(code,k),{j:JSON.stringify(d)})))}
+  catch(e){S.dlg={t:'rot',err:'Koodin vaihto ei onnistunut. Vanha koodi on yhä voimassa.'};render();return}
+  famStop();fam={code,owner:true,joined:true};saveFam();famConnect();
+  let err='';
+  try{await run([b=>b.set(FB.f.doc(FB.db,'families',old,'players','_moved'),{j:'null'}),...all.map(([k])=>b=>b.delete(fDoc(old,k)))])}
+  catch(e){err='Uusi koodi on käytössä, mutta vanhan perheen tietojen poisto jäi kesken. Vanhalla koodilla voi vielä nähdä vanhat tiedot.'}
+  S.dlg={t:'fam',err};render();
+}
+/* QR-koodi piirretään laitteella. Koodia ei lähetetä mihinkään. */
+let qrLoad=null;
+function qrDraw(){
+  const e=$('#qr');if(!e||!fam)return;
+  qrLoad=qrLoad||new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';s.integrity='sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k';s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>{qrLoad=null;no()};document.head.appendChild(s)});
+  qrLoad.then(()=>{const b=$('#qr');if(!b||!fam)return;const q=window.qrcode(0,'M');q.addData(famLink(S.dlg&&S.dlg.own));q.make();b.innerHTML=q.createSvgTag({cellSize:4,margin:16,scalable:true})},()=>{const b=$('#qr');if(b)b.innerHTML='<p class="mute sm">QR-koodia ei voitu ladata. Käytä linkkiä.</p>'});
+}
+const dlgBox=(h,b)=>`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">${h}</h2>${b}</div>`;
+function famDialog(d){
+  const er=d.err?`<p class="err">${esc(d.err)}</p>`:'',no='<button class="btn" data-act="x">Peruuta</button>';
+  if(d.t==='fam'&&fam)return dlgBox('Liitä laite perheeseen',`${er}<div class="chips"><button class="chip" data-act="famwho" data-v="" aria-pressed="${!d.own}">Lapsen tai muun laite</button><button class="chip" data-act="famwho" data-v="1" aria-pressed="${!!d.own}">Oma toinen laite</button></div>
+    <p class="sm">${d.own?'Tällä linkillä liitetty laite saa poistaa pelejä ja pelaajia ja vaihtaa perhekoodin.':'Tällä linkillä liitetty laite näkee ja tallentaa kaiken, mutta siinä ei ole poistonappeja.'} Lue koodi toisen laitteen kameralla tai lähetä linkki.</p><div id="qr"></div>
+    <label for="famurl" class="vh">Liittämislinkki</label><input id="famurl" readonly value="${esc(famLink(d.own))}"><p class="sm"><b>iPhone:</b> lisää sovellus ensin Koti-valikkoon, avaa se sieltä ja liitä linkki kohtaan Tilastot, Liitä perheeseen.</p><p class="mute sm">Linkki on kuin avain: jaa se vain perheelle.</p>
+    <div class="row"><button class="btn pri" data-act="famcopy">${d.ok?'Linkki kopioitu':'Kopioi linkki'}</button><button class="btn" data-act="x">Sulje</button></div>`);
+  if(d.t==='join')return dlgBox('Liitä laite perheeseen',`${er}${fam?'<p class="err">Laite on jo perheessä. Se siirtyy uuteen perheeseen, ja sen tiedot kopioidaan sinne.</p>':''}<p>Tämän laitteen pelaajat ja pelit yhdistetään perheen tietoihin. Samannimiset pelaajat yhdistyvät yhdeksi.</p>${d.code?'':'<label for="joinin">Liittämislinkki tai perhekoodi</label><input id="joinin" autocomplete="off" autocapitalize="off" spellcheck="false">'}<div class="row"><button class="btn pri" data-act="joinok">Liitä laite</button>${no}</div>`);
+  if(d.t==='rot')return dlgBox('Vaihdetaanko perhekoodi?',d.busy?'<p>Vaihdetaan koodia. Älä sulje sivua.</p>':`${er}<p>Vanha linkki lakkaa toimimasta, ja kaikki muut laitteet pitää liittää uudelleen uudella linkillä. Tiedot säilyvät.</p><div class="row"><button class="btn pri" data-act="rotok">Vaihda koodi</button>${no}</div>`);
+  if(d.t==='leave')return dlgBox('Irrotetaanko tämä laite?',`<p>Nykyiset tiedot jäävät tälle laitteelle, mutta uudet pelit eivät enää yhdisty perheeseen.${fam&&fam.owner?' Jos tämä on ainoa laite, jolla on perhekoodi, kopioi liittämislinkki talteen ennen irrottamista.':''}</p><div class="row"><button class="btn pri" data-act="leaveok">Irrota laite</button>${no}</div>`);
+  if(d.t==='moved')return dlgBox('Perhekoodi on vaihdettu','<p>Tämä laite ei ole enää perheessä. Pyydä uusi liittämislinkki, niin tiedot palaavat näkyviin.</p><div class="row"><button class="btn pri" data-act="x">Selvä</button></div>');
+  return'';
+}
+function vFam(){
+  if(!canFam())return'';
+  if(!fam)return`<h2>Perheen laitteet</h2><p class="sm">Samat pelaajat, pelit ja tilastot kaikilla laitteilla. Luo perhe yhdellä laitteella ja liitä muut siihen linkillä tai QR-koodilla. Pelaajien nimet ja tulokset tallentuvat silloin Googlen Firebase-palveluun.</p><div class="row"><button class="btn lt" data-act="famnew">Luo perhe</button><button class="btn" data-act="famjoin">Liitä perheeseen</button></div>`;
+  return`<h2>Perheen laitteet</h2><p class="sm">Tämä laite on perheessä. Pelit ja pelaajat tallentuvat kaikille perheen laitteille.${fam.owner?'':' Poistaa voi vain perheen luojan laitteella.'}</p><div class="row">${fam.owner?'<button class="btn lt" data-act="famshow">Liitä uusi laite</button><button class="btn" data-act="famrot">Vaihda perhekoodi</button>':''}<button class="btn" data-act="famleave">Irrota tämä laite</button></div>`;
+}
+function famAct(a,b){
+  switch(a){
+    case'famnew':famSet(newCode(),true);S.dlg={t:'fam'};break;
+    case'famshow':S.dlg={t:'fam'};break;
+    case'famwho':S.dlg={t:'fam',own:!!b.dataset.v};break;
+    case'famcopy':{const t=famLink(S.dlg&&S.dlg.own),sel=()=>{const i=$('#famurl');if(i){i.focus();i.select()}};
+      try{navigator.clipboard.writeText(t).then(()=>{if(S.dlg&&S.dlg.t==='fam'){S.dlg={...S.dlg,ok:true};render()}},sel)}catch(e){sel()}return}
+    case'famjoin':S.dlg={t:'join'};break;
+    case'joinok':{const j=S.dlg&&S.dlg.code?S.dlg:parseJoin($('#joinin')?.value);
+      if(!j){S.dlg={t:'join',err:'Linkki ei kelpaa. Kopioi se kokonaan perheen luojan laitteelta.'};break}
+      if(!fam||fam.code!==j.code)famSet(j.code,j.owner);else if(j.owner){fam.owner=true;saveFam()}S.dlg=null;S.view=S.game?S.view:'stats';break}
+    case'famrot':S.dlg={t:'rot'};break;
+    case'rotok':famRotate();return;
+    case'famleave':S.dlg={t:'leave'};break;
+    case'leaveok':famStop();fam=null;outb={};saveFam();saveOut();S.dlg=null;syncNote('Tallennus: tämä laite');break;
+  }
+  render();
+}
+/* Liittämislinkki: koodi poistetaan osoiteriviltä heti, jottei se jää näkyviin tai kirjanmerkkiin. */
+function famHash(){
+  const j=/^#liity=/.test(location.hash)&&parseJoin(location.hash);if(!j||!canFam())return;
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  if(fam&&fam.code===j.code&&(fam.owner||!j.owner))return;
+  S.dlg={t:'join',...j};
+}
+window.addEventListener('hashchange',()=>{famHash();render()});
+window.addEventListener('online',()=>{famConnect();famFlush()});
 
 /* ---------- kamera ---------- */
 /* Kalibrointipisteet: tuplarenkaan ulkoreunan ja rajalangan risteykset (taulun mm-koordinaatit). */
@@ -1200,6 +1346,7 @@ function legDlg(g,st){
 }
 function dialog(){
   const d=S.dlg,g=S.game,st=S.st;
+  if(d){const f=famDialog(d);if(f)return f}
   if(!d)return legPending()?(st.over?summary(g,st):legDlg(g,st)):'';
   if(d.t==='summary'&&g&&st)return summary(g,st);
   if(d.t==='quit')return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Lopetetaanko peli?</h2><p>Keskeneräistä peliä ei tallenneta tilastoihin.</p><div class="row"><button class="btn pri" data-act="quitok">Lopeta peli</button><button class="btn" data-act="x">Jatka pelaamista</button></div></div>`;
@@ -1228,11 +1375,12 @@ function vStats(){
     <div><b>${f1(a.cd?a.cm/a.cd*3:NaN)}</b><small>Cricket MPR</small></div>
     <div><b>${a.ka?Math.round(a.kc/a.ka*100)+' %':'–'}</b><small>Lopetustreeni${a.ka?` (${a.kc}/${a.ka})`:''}</small></div></div>
     ${tr.length>1?`<div class="trend" role="img" aria-label="Keskiarvo viimeisimmissä X01-peleissä: ${tr.map(f1).join(', ')}">${tr.map(v=>`<i style="height:${Math.max(3,v/mx*100)}%" title="${f1(v)}"></i>`).join('')}</div><p class="mute sm">Keskiarvo ${tr.length} viimeisimmässä X01-pelissä</p>`:''}
-    <div class="row" style="margin-top:12px"><button class="btn" data-act="ren" data-id="${esc(p.id)}">Nimeä</button><button class="btn" data-act="delp" data-id="${esc(p.id)}">Poista</button></div></article>`}).join('');
-  const hist=games.slice(0,60).map(g=>`<tr><td>${g.end?new Date(g.end).toLocaleDateString('fi-FI'):''}</td><td>${esc(modeName(g))}</td><td>${esc(g.players.map(p=>p.name).join(', '))}</td><td>${g.winner>=0&&g.players[g.winner]?esc(g.players[g.winner].name):'–'}</td><td class="n"><button class="btn" data-act="delg" data-id="${esc(g.id)}" aria-label="Poista peli">Poista</button></td></tr>`).join('');
+    <div class="row" style="margin-top:12px"><button class="btn" data-act="ren" data-id="${esc(p.id)}">Nimeä</button>${canDel()?`<button class="btn" data-act="delp" data-id="${esc(p.id)}">Poista</button>`:''}</div></article>`}).join('');
+  const hist=games.slice(0,60).map(g=>`<tr><td>${g.end?new Date(g.end).toLocaleDateString('fi-FI'):''}</td><td>${esc(modeName(g))}</td><td>${esc(g.players.map(p=>p.name).join(', '))}</td><td>${g.winner>=0&&g.players[g.winner]?esc(g.players[g.winner].name):'–'}</td><td class="n">${canDel()?`<button class="btn" data-act="delg" data-id="${esc(g.id)}" aria-label="Poista peli">Poista</button>`:''}</td></tr>`).join('');
   return`<div class="wrap"><h1>Pelaajat ja tilastot</h1>
   ${D.players.length?`<div class="pgrid">${cards}</div>`:`<div class="empty"><h3>Ei vielä tallennettuja pelaajia</h3><p>Lisää pelaajat Uusi peli -näkymässä ja pelaa ensimmäinen peli. Keskiarvot, lopetukset ja 180:t kertyvät tähän pelaajittain.</p><button class="btn lt" data-act="nav-play">Uusi peli</button></div>`}
   ${D.players.length?vHeat(games):''}
+  ${vFam()}
   <h2>Varmuuskopio ja siirto</h2>
   <p class="sm">Tallessa ${D.players.length===1?'1 pelaaja':D.players.length+' pelaajaa'} ja ${D.games.length===1?'1 peli':D.games.length+' peliä'}. Vie tiedot talteen tai siirrä ne linkin ja PC:n kameraversion välillä. Tuonti yhdistää tiedot olemassa oleviin: mitään ei poisteta eikä tule kahteen kertaan.</p>
   <div class="row">${canFile()?'<button class="btn" data-act="exp">Vie tiedostoon</button>':''}<button class="btn" data-act="expc">Kopioi tiedot</button>
@@ -1361,6 +1509,7 @@ function render(){
   const ov=dialog();$('#ov').innerHTML=ov;
   if(ov&&ov!==lastDlg){const f=$('#ov input')||$('#ov .btn');f&&f.focus()}
   lastDlg=ov;
+  if(S.dlg&&S.dlg.t==='fam')qrDraw();
   botTick();
 }
 
@@ -1378,6 +1527,7 @@ function throwDart(d,fromBot){
   g.darts.push(d);S.mod=1;afterChange(true);
 }
 function act(a,b){
+  if(/^(fam|join|rotok|leaveok)/.test(a)){famAct(a,b);return}
   const v=b.dataset.v,o=S.o;
   switch(a){
     case'nav-play':S.view=S.game?'game':'setup';break;
@@ -1467,7 +1617,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('submit',e=>{
   e.preventDefault();const f=e.target,name=(f.querySelector('input')?.value||'').trim().slice(0,24);
   if(!name)return;
-  if(f.id==='newp'){const p={id:nid(),name,created:Date.now()};put('player',p);if(S.sel.length<8)S.sel.push({id:p.id});savePrefs();render();$('#pname')?.focus()}
+  if(f.id==='newp'){const old=D.players.find(x=>x.name.trim().toLowerCase()===name.toLowerCase()),p=old||{id:nid(),name,created:Date.now()};if(!old)put('player',p);if(S.sel.length<8&&!S.sel.some(x=>x.id===p.id))S.sel.push({id:p.id});savePrefs();render();$('#pname')?.focus()}
   if(f.id==='renf'){const p=D.players.find(x=>x.id===(S.dlg&&S.dlg.id));if(p)put('player',{...p,name});S.dlg=null;render()}
 });
 document.addEventListener('keydown',e=>{
@@ -1512,8 +1662,10 @@ function boot(h){
   if(h.game&&Array.isArray(h.game.darts)){S.game=h.game;S.view=h.view||'game';S.ack=h.ack??-1}
   else{const c=LS.get('darts.cur',null);if(c&&Array.isArray(c.darts)&&MODES[c.mode])S.resume=c}
   if(!S.sel.length)S.sel=[{id:'guest-a',guest:true,name:'Pelaaja 1'},{id:'guest-b',guest:true,name:'Pelaaja 2'}];
-  render();connect();
+  famHash();render();connect();
 }
+/* Sovellus aukeaa myös ilman verkkoa, kun se on kerran avattu nettiosoitteesta. */
+if(/\.github\.io$/.test(location.hostname)&&navigator.serviceWorker)navigator.serviceWorker.register('sw.js').catch(()=>{});
 try{window.claude?.hot?.snapshot?.(()=>({view:S.view,game:S.game,ack:S.ack}))}catch(e){}
 const H=window.claude?.hot;
 H&&H.ready?H.ready(boot):boot(H?.data??{});
