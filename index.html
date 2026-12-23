@@ -1020,9 +1020,9 @@ function drawU(u){
 const PR=LS.get('darts.prefs',{});
 const S={view:'setup',game:null,st:null,resume:null,dlg:null,ack:-1,mod:1,
   o:Object.assign({mode:'x01',start:501,out:'double',din:false,cut:false,legs:1},PR.o),
-  sel:Array.isArray(PR.sel)?PR.sel:[],caller:PR.caller||'off',voice:PR.voice&&typeof PR.voice==='object'?PR.voice:{},
+  sel:Array.isArray(PR.sel)?PR.sel:[],caller:PR.caller||'off',voice:PR.voice2&&typeof PR.voice2==='object'?PR.voice2:{},
   input:PR.input||(matchMedia('(max-width:700px)').matches?'keys':'board')};
-const savePrefs=()=>LS.set('darts.prefs',{o:S.o,sel:S.sel,caller:S.caller,voice:S.voice,input:S.input});
+const savePrefs=()=>LS.set('darts.prefs',{o:S.o,sel:S.sel,caller:S.caller,voice2:S.voice,input:S.input});
 function selList(){return S.sel.map(s=>{if(s.guest)return s;const p=D.players.find(x=>x.id===s.id);return p?{id:p.id,name:p.name}:null}).filter(Boolean)}
 function setSel(v){S.sel=v.map(p=>p.guest?{...p}:{id:p.id})}
 const MNAME={bob:"Bob's 27",hi:'Halve-It',kil:'Killer'};
@@ -1045,9 +1045,47 @@ function voices(l){
 }
 const curVoice=l=>{const a=voices(l);return a.find(v=>v.voiceURI===S.voice[l])||a[0]||null};
 const voiceName=v=>v.name.replace(/^Microsoft /,'').replace(/ Online \(Natural\)/,'').replace(/ - .*/,'')+(natural(v)?' (luonnollinen)':'')+(/^en/i.test(v.lang)?' '+v.lang:'');
-function say(t){
-  if(S.caller==='off'||!window.speechSynthesis)return;
-  const l=S.caller==='en'?'en':'fi',hold=voHold(t.length);
+/* Kuuluttaja äänitiedostoina: klipit ovat yhdessä mp3:ssa, ja map kertoo niiden paikat. */
+const CLIP={name:{fi:'Jarmo, kuuluttaja',en:'Connor, kuuluttaja'},buf:{},load:{},ctx:null,src:[],hold:0};
+const clipOn=l=>!!(window.AudioContext||window.webkitAudioContext)&&(!S.voice[l]||S.voice[l]==='clip');
+function clipCtx(){
+  if(!CLIP.ctx)CLIP.ctx=new(window.AudioContext||window.webkitAudioContext)();
+  if(CLIP.ctx.state!=='running')CLIP.ctx.resume().catch(()=>{});
+  return CLIP.ctx;
+}
+function clipLoad(l){
+  if(CLIP.load[l])return CLIP.load[l];
+  const p=(window.CALLER&&window.CALLER[l]?Promise.resolve():new Promise((ok,no)=>{const e=document.createElement('script');e.src='caller-'+l+'.js?v=1';e.onload=ok;e.onerror=()=>{e.remove();no(Error('caller'))};document.head.append(e)}))
+    .then(()=>{const c=window.CALLER[l],b=atob(c.mp3),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+      return new Promise((ok,no)=>clipCtx().decodeAudioData(u.buffer,ok,no))}).then(b=>{CLIP.buf[l]=b;window.CALLER[l].mp3='';return b});
+  CLIP.load[l]=p;p.catch(()=>{delete CLIP.load[l]});return p;
+}
+function clipStop(){for(const s of CLIP.src){s.onended=null;try{s.stop()}catch(e){}}CLIP.src=[];if(CLIP.hold){voRelease(CLIP.hold);CLIP.hold=0}}
+/* Palauttaa false, jos jokin osa puuttuu: silloin puhuu selaimen ääni. */
+function clipPlay(l,keys){
+  const b=CLIP.buf[l],m=window.CALLER&&window.CALLER[l]&&window.CALLER[l].map;if(!b||!m||!keys.length||keys.some(k=>k!=='|'&&!m[k]))return false;
+  const c=clipCtx();if(c.state==='closed')return false;
+  clipStop();try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
+  let t=c.currentTime+.04,len=0;
+  for(const k of keys){if(k==='|'){t+=.28;len+=.28;continue}
+    const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(t,Math.max(0,m[k][0]-.02),m[k][1]+.1);t+=m[k][1]+.03;len+=m[k][1]+.03;CLIP.src.push(s)}
+  const hold=CLIP.hold=voHold(len*12);CLIP.src[CLIP.src.length-1].onended=()=>{CLIP.src=[];if(CLIP.hold===hold){CLIP.hold=0;voRelease(hold)}};
+  return true;
+}
+/* Puhelin sallii äänen vasta kosketuksesta. */
+addEventListener('pointerdown',()=>{const l=S.caller;if(l!=='off'&&clipOn(l)){clipCtx();clipLoad(l).catch(()=>{})}},{capture:true,passive:true});
+function say(t,keys){
+  if(S.caller==='off')return;
+  const l=S.caller==='en'?'en':'fi';
+  if(keys&&clipOn(l)){
+    if(CLIP.buf[l]){if(clipPlay(l,keys))return}
+    else{const at=Date.now(),id=CLIP.ask=(CLIP.ask||0)+1;clipLoad(l).then(()=>{if(CLIP.ask===id&&S.caller===l&&Date.now()-at<6000)clipPlay(l,keys)||speak(t,l)},()=>{if(CLIP.ask===id&&S.caller===l)speak(t,l)});return}
+  }
+  speak(t,l);
+}
+function speak(t,l){
+  if(!window.speechSynthesis)return;
+  clipStop();const hold=voHold(t.length);
   const go=v=>{const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:l==='en'?'en-GB':'fi-FI';if(v)u.voice=v;
     /* Verkkoääni ei toimi ilman yhteyttä: silloin puhutaan koneen omalla äänellä. */
     u.onend=()=>voRelease(hold);
@@ -1057,9 +1095,9 @@ function say(t){
 }
 function vVoice(){
   if(S.caller==='off')return'';
-  const l=S.caller==='en'?'en':'fi',a=voices(l),c=curVoice(l);
-  return`<div class="opt"><label for="voice">Ääni</label>${a.length?`<select id="voice">${a.map(v=>`<option value="${esc(v.voiceURI)}" ${v===c?'selected':''}>${esc(voiceName(v))}</option>`).join('')}</select>`:'<span class="mute sm">Selain ei tarjoa tämän kielen ääntä.</span>'}<button class="btn" data-act="vtest">Kokeile ääntä</button></div>
-  ${a.some(natural)?'<p class="mute sm">Luonnolliset äänet tarvitsevat verkkoyhteyden. Kuulutettava teksti, myös pelaajan nimi, lähetetään selaimen puhepalveluun.</p>':l==='fi'?'<p class="mute sm">Tässä selaimessa ei ole luonnollista suomenkielistä ääntä. Microsoft Edgessä niitä on yleensä tarjolla.</p>':''}`;
+  const l=S.caller==='en'?'en':'fi',a=voices(l),k=clipOn(l),c=k?null:curVoice(l);
+  return`<div class="opt"><label for="voice">Ääni</label><select id="voice"><option value="clip" ${k?'selected':''}>${CLIP.name[l]}</option>${a.map(v=>`<option value="${esc(v.voiceURI)}" ${v===c?'selected':''}>${esc(voiceName(v))}</option>`).join('')}</select><button class="btn" data-act="vtest">Kokeile ääntä</button></div>
+  ${k?'<p class="mute sm">Kuuluttaja ei sano pelaajien nimiä. Tekoälyääni: ElevenLabs.</p>':natural(c||{name:''})?'<p class="mute sm">Luonnolliset äänet tarvitsevat verkkoyhteyden. Kuulutettava teksti, myös pelaajan nimi, lähetetään selaimen puhepalveluun.</p>':''}`;
 }
 /* ---------- puhesyöttö ---------- */
 /* Tikat sanotaan yksitellen. Lause hyväksytään vain, jos kaikki sanat ymmärretään, jottei taustapuhe syötä tikkoja. */
@@ -1198,21 +1236,21 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&VO.on)voOf
 
 function announce(g,st){
   if(S.caller==='off'||st.closedAt!==g.darts.length||!st.last)return;
-  const en=S.caller==='en',r=st.last;let t;
-  if(r.win)t=st.over?(en?'Game shot, and the match!':'Ottelu!'):(en?'Game shot, and the leg!':'Legi!');
+  const en=S.caller==='en',r=st.last,num=n=>n<0?['minus','n'+-n]:['n'+n];let t,k;
+  if(r.win){t=st.over?(en?'Game shot, and the match!':'Ottelu!'):(en?'Game shot, and the leg!':'Legi!');k=[st.over?'match':'leg']}
   else if(g.mode==='co'){
-    t=r.hit?(en?'Checkout!':'Lopetus!'):r.bust?(en?'Bust':'Yli'):(en?'No checkout':'Ei lopetusta');
-    if(st.over)t+=en?'. Training complete':'. Treeni päättyi';
-    else t+=en?`. ${g.players[st.cur].name}, you require ${st.rem[st.cur]}`:`. ${g.players[st.cur].name}, lopetukseen ${st.rem[st.cur]}`;
-    say(t);return;
+    t=r.hit?(en?'Checkout!':'Lopetus!'):r.bust?(en?'Bust':'Yli'):(en?'No checkout':'Ei lopetusta');k=[r.hit?'co':r.bust?'bust':'noco'];
+    if(st.over){t+=en?'. Training complete':'. Treeni päättyi';k.push('|','end')}
+    else{t+=en?`. ${g.players[st.cur].name}, you require ${st.rem[st.cur]}`:`. ${g.players[st.cur].name}, lopetukseen ${st.rem[st.cur]}`;k.push('|','req',...num(st.rem[st.cur]))}
+    say(t,k);return;
   }
-  else if(g.mode==='kil')t=r.score?(en?`${r.score} ${r.score===1?'life':'lives'}`:`${r.score===1?'yksi elämä':r.score+' elämää'}`):(en?'No score':'Ei osumaa');
-  else if(isR(g.mode))t=r.halved?(en?'Halved':'Puolitus'):(en?`${r.score} points`:`${r.score} pistettä`);
-  else if(g.mode==='x01')t=r.bust?(en?'No score':'Yli'):r.score===0?(en?'No score':'Nolla'):String(r.score);
-  else if(g.mode==='cricket')t=en?`${r.score} marks`:`${r.score} merkintää`;
-  else t=en?`${r.score} hits`:`${r.score} osumaa`;
-  if(!st.over&&g.mode==='x01'){const nx=st.cur,rem=st.rem[nx];if(st.inn[nx]&&checkout(rem,3,g.o.out))t+=en?`. ${g.players[nx].name}, you require ${rem}`:`. ${g.players[nx].name}, lopetukseen ${rem}`}
-  say(t);
+  else if(g.mode==='kil'){t=r.score?(en?`${r.score} ${r.score===1?'life':'lives'}`:`${r.score===1?'yksi elämä':r.score+' elämää'}`):(en?'No score':'Ei osumaa');k=!r.score?['nohit']:r.score===1?['life1']:[...num(r.score),'lives']}
+  else if(isR(g.mode)){t=r.halved?(en?'Halved':'Puolitus'):(en?`${r.score} points`:`${r.score} pistettä`);k=r.halved?['half']:[...num(r.score),'pts']}
+  else if(g.mode==='x01'){t=r.bust?(en?'No score':'Yli'):r.score===0?(en?'No score':'Nolla'):String(r.score);k=[r.bust?(en?'nohit':'bust'):en&&r.score===0?'nohit':'n'+r.score]}
+  else if(g.mode==='cricket'){t=en?`${r.score} marks`:`${r.score} merkintää`;k=[...num(r.score),'marks']}
+  else{t=en?`${r.score} hits`:`${r.score} osumaa`;k=[...num(r.score),'hits']}
+  if(!st.over&&g.mode==='x01'){const nx=st.cur,rem=st.rem[nx];if(st.inn[nx]&&checkout(rem,3,g.o.out)){t+=en?`. ${g.players[nx].name}, you require ${rem}`:`. ${g.players[nx].name}, lopetukseen ${rem}`;k.push('|','req','n'+rem)}}
+  say(t,k);
 }
 
 /* ---------- näkymät ---------- */
@@ -1610,8 +1648,8 @@ function act(a,b){
     case'range':o.range=v;break;
     case'rounds':o.rounds=+v;break;
     case'talk':voToggle();return;
-    case'vtest':say(S.caller==='en'?'One hundred and eighty! You require 40.':'Satakahdeksankymmentä! Lopetukseen 40.');return;
-    case'caller':S.caller=v;if(v!=='off')say(v==='en'?'Game on!':'Peli alkaa!');break;
+    case'vtest':say(S.caller==='en'?'One hundred and eighty! You require 40.':'Satakahdeksankymmentä! Lopetukseen 40.',['n180','|','req','n40']);return;
+    case'caller':S.caller=v;if(v!=='off')say(v==='en'?'Game on!':'Peli alkaa!',['start']);break;
     case'input':S.input=v;break;
     case'add':if(S.sel.length<8)S.sel.push({id:b.dataset.id});break;
     case'addbot':{if(S.sel.length>=8)break;const l=LV[+v],same=S.sel.filter(s=>s.bot===+v).length;S.sel.push({id:'bot-'+nid(),guest:true,bot:+v,name:'Botti '+l.n+(same?' '+(same+1):'')});break}
@@ -1625,7 +1663,7 @@ function act(a,b){
       const hs=o.mode==='x01'&&o.hc?hcStarts(pl,o.start):[];
       S.game={id:nid(),mode:o.mode,o:newOpts(o),players:pl.map((p,i)=>({id:p.id,name:p.name,guest:!!p.guest,...(p.bot!=null?{bot:p.bot,sg:p.sg,bx:p.bx,by:p.by}:{}),...(hs[i]&&hs[i]!==o.start?{start:hs[i]}:{})})),darts:[],start:Date.now()};
       S.view='game';S.ack=-1;S.dlg=null;S.resume=null;S.mod=1;LS.set('darts.cur',S.game);
-      if(o.mode==='x01')say(S.caller==='en'?`${pl[0].name} to throw first. Game on!`:`${pl[0].name} aloittaa. Peli alkaa!`);break}
+      if(o.mode==='x01')say(S.caller==='en'?`${pl[0].name} to throw first. Game on!`:`${pl[0].name} aloittaa. Peli alkaa!`,['start']);break}
     case'resume':S.game=S.resume;S.resume=null;S.view='game';S.ack=-1;break;
     case'drop':S.resume=null;LS.set('darts.cur',null);break;
     case'key':{let s=+b.dataset.s,m=S.mod;if(s===50){s=25;m=2}else if(s===25)m=1;throwDart({s,m});return}
@@ -1701,7 +1739,7 @@ document.addEventListener('pointerup',()=>{CAM.u.forEach(u=>{if(u.drag>=0){u.dra
 document.addEventListener('input',e=>{if(e.target.id==='sens'){CAM.cfg.sens=70-(+e.target.value);saveCam()}});
 document.addEventListener('input',e=>{if(e.target.id==='sgr'){const l=document.querySelector('label[for=sgr]');if(l)l.textContent=`Hajonta ${e.target.value} mm`}});
 document.addEventListener('change',e=>{
-  if(e.target.id==='voice'){S.voice={...S.voice,[S.caller==='en'?'en':'fi']:e.target.value};savePrefs();say(S.caller==='en'?'Game on!':'Peli alkaa!');return}
+  if(e.target.id==='voice'){S.voice={...S.voice,[S.caller==='en'?'en':'fi']:e.target.value};savePrefs();say(S.caller==='en'?'Game on!':'Peli alkaa!',['start']);return}
   if(e.target.id==='impf'){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
     if(f.size>20e6){importDone({err:'Tiedosto on liian suuri.'});return}
     f.text().then(t=>importDone(importData(t)),()=>importDone({err:'Tiedostoa ei voitu lukea.'}));return}
