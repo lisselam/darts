@@ -1294,9 +1294,11 @@ function announce(g,st){
 const chip=(act,v,cur,label)=>`<button class="chip" data-act="${act}" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${label}</button>`;
 const DEMO=pins([{x:-10,y:-103},{x:0,y:-101.5},{x:10,y:-104}]);
 
+/* Säännöt ovat valmiiksi auki, asetukset kiinni. */
+const foldOn=k=>(S.fold&&S.fold[k])??k==='x01';
 function vSetup(){
   const o=S.o,sel=selList(),free=D.players.filter(p=>!sel.some(s=>s.id===p.id)),full=sel.length>=8,ph=PHONE.matches;
-  const fold=(k,t,sum,body)=>{if(!ph)return body;const on=!!(S.fold&&S.fold[k]);return`<div class="fold"><button class="fh" data-act="fold" data-v="${k}" aria-expanded="${on}"><b>${t}</b><span>${on?'':sum}</span></button>${on?body:''}</div>`};
+  const fold=(k,t,sum,body)=>{if(!ph)return body;const on=foldOn(k);return`<div class="fold"><button class="fh" data-act="fold" data-v="${k}" aria-expanded="${on}"><b>${t}</b><span>${on?'':sum}</span></button>${on?body:''}</div>`};
   const legs=`<div class="opt"><span>Legejä voittoon</span><div class="chips">${[1,2,3,5].map(v=>chip('legs',v,o.legs,v)).join('')}</div></div>`;
   return`<div class="wrap setup">
   ${ph?'':`<div class="hero">${board('',DEMO)}</div>`}
@@ -1688,7 +1690,7 @@ function act(a,b){
     case'range':o.range=v;break;
     case'rounds':o.rounds=+v;break;
     case'talk':voToggle();return;
-    case'fold':S.fold={...S.fold,[v]:!(S.fold&&S.fold[v])};break;
+    case'fold':S.fold={...S.fold,[v]:!foldOn(v)};break;
     case'dlgbot':S.dlg={t:'bot'};break;
     case'dlgnew':S.dlg={t:'newp'};break;
     case'caller':S.caller=v;if(v!=='off')say(v==='en'?'Game on!':'Peli alkaa!',['start']);break;
