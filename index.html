@@ -254,7 +254,7 @@ th{font-weight:600;color:var(--mute)}
 .dlg{padding:18px 16px}.dlg h2{font-size:30px}
 }
 @media(max-width:350px){.setup .opt .chip{padding:0 3px;font-size:13px}.setup .opt>span,.setup .opt>label{flex-basis:26%;font-size:13px}.addp .btn{font-size:14px}}
-/* Pelinäkymän värit: tuplat vihreällä, triplat punaisella, näppäimissä lohkon renkaan väri. */
+/* Pelinäkymän värit: tuplat vihreällä, triplat punaisella. */
 .card{position:relative;overflow:hidden}
 .card.on{background:linear-gradient(160deg,#fbf1d6,#e6d3a6)}
 .pb{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(128,110,85,.3)}
@@ -264,12 +264,6 @@ th{font-weight:600;color:var(--mute)}
 .slot.e svg{width:40px;fill:none;stroke:currentColor;stroke-width:1.6;opacity:.45}
 .slot.nx{box-shadow:inset 0 0 0 1.5px var(--sis)}.slot.nx svg{opacity:1;color:var(--sis)}
 .sum b{color:var(--sis)}
-.kp button{transition:transform .08s}.kp button:active{transform:scale(.95);filter:brightness(1.35)}
-.kp .kr,.kp .kg{background:linear-gradient(#312922,#241e1a);box-shadow:inset 0 -4px 0 var(--kc)}
-.kp .kr{--kc:#d42f2a}.kp .kg{--kc:#18884a}
-.kp.mod .kr,.kp.mod .kg{background:linear-gradient(#4a2320,#33191a);box-shadow:inset 0 -4px 0 #d42f2a}
-.kp.mod:has([data-v="2"][aria-pressed=true]) :is(.kr,.kg){background:linear-gradient(#1d4530,#152f22);box-shadow:inset 0 -4px 0 #18884a}
-.kp .md[data-v="2"][aria-pressed=true]{background:#18884a;border-color:#18884a}
 @media(max-width:600px){.game .card:has(.pb){padding-bottom:10px}.game .cards[style*="--n:1"] .big,.game .cards[style*="--n:2"] .big{font-size:46px}.game .slot{min-height:40px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -1405,10 +1399,10 @@ function turnPanel(g,st){
   <div class="co">${hint}</div>${lastLine(g,st)}</div>`;
 }
 function keypad(){
-  const pre=S.mod===3?'T':S.mod===2?'D':'',kc=n=>ORDER.indexOf(n)%2?'kg':'kr';
-  if(PHONE.matches&&S.game&&S.game.mode==='cricket')return`<div class="kp kpc${S.mod>1?' mod':''}" role="group" aria-label="Pistenäppäimet">${[20,19,18,17,16,15].map(n=>`<button class="${kc(n)}" data-act="key" data-s="${n}">${pre}${n}</button>`).join('')}<button class="kg" data-act="key" data-s="25">25</button><button class="kr" data-act="key" data-s="50">Bull</button><button class="md" data-act="mod" data-v="2" aria-pressed="${S.mod===2}">Tupla</button><button class="md" data-act="mod" data-v="3" aria-pressed="${S.mod===3}">Tripla</button><button class="ms w2" data-act="miss">Ohi</button></div>`;
-  return`<div class="kp${S.mod>1?' mod':''}" role="group" aria-label="Pistenäppäimet">${Array.from({length:20},(_,i)=>`<button class="${kc(i+1)}" data-act="key" data-s="${i+1}">${pre}${i+1}</button>`).join('')}
-  <button class="md" data-act="mod" data-v="2" aria-pressed="${S.mod===2}">Tupla</button><button class="md" data-act="mod" data-v="3" aria-pressed="${S.mod===3}">Tripla</button><button class="kg" data-act="key" data-s="25">25</button><button class="kr" data-act="key" data-s="50">Bull</button><button class="ms" data-act="miss">Ohi</button></div>`;
+  const pre=S.mod===3?'T':S.mod===2?'D':'';
+  if(PHONE.matches&&S.game&&S.game.mode==='cricket')return`<div class="kp kpc" role="group" aria-label="Pistenäppäimet">${[20,19,18,17,16,15].map(n=>`<button data-act="key" data-s="${n}">${pre}${n}</button>`).join('')}<button data-act="key" data-s="25">25</button><button data-act="key" data-s="50">Bull</button><button class="md" data-act="mod" data-v="2" aria-pressed="${S.mod===2}">Tupla</button><button class="md" data-act="mod" data-v="3" aria-pressed="${S.mod===3}">Tripla</button><button class="ms w2" data-act="miss">Ohi</button></div>`;
+  return`<div class="kp" role="group" aria-label="Pistenäppäimet">${Array.from({length:20},(_,i)=>`<button data-act="key" data-s="${i+1}">${pre}${i+1}</button>`).join('')}
+  <button class="md" data-act="mod" data-v="2" aria-pressed="${S.mod===2}">Tupla</button><button class="md" data-act="mod" data-v="3" aria-pressed="${S.mod===3}">Tripla</button><button data-act="key" data-s="25">25</button><button data-act="key" data-s="50">Bull</button><button class="ms" data-act="miss">Ohi</button></div>`;
 }
 function vGame(){
   const g=S.game,st=replay(g);S.st=st;
