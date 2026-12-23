@@ -254,6 +254,23 @@ th{font-weight:600;color:var(--mute)}
 .dlg{padding:18px 16px}.dlg h2{font-size:30px}
 }
 @media(max-width:350px){.setup .opt .chip{padding:0 3px;font-size:13px}.setup .opt>span,.setup .opt>label{flex-basis:26%;font-size:13px}.addp .btn{font-size:14px}}
+/* Pelinäkymän värit: tuplat vihreällä, triplat punaisella, näppäimissä lohkon renkaan väri. */
+.card{position:relative;overflow:hidden}
+.card.on{background:linear-gradient(160deg,#fbf1d6,#e6d3a6)}
+.pb{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(128,110,85,.3)}
+.pb::after{content:"";display:block;height:100%;width:calc(var(--k)*100%);background:var(--red)}
+.card:has(.pb){padding-bottom:13px}
+.slot.s1{background:#efe1bf;color:var(--dk)}.slot.s2{background:#18884a;color:#fff}.slot.s3{background:#d42f2a;color:#fff}.slot.s0{color:var(--mute)}
+.slot.e svg{width:40px;fill:none;stroke:currentColor;stroke-width:1.6;opacity:.45}
+.slot.nx{box-shadow:inset 0 0 0 1.5px var(--sis)}.slot.nx svg{opacity:1;color:var(--sis)}
+.sum b{color:var(--sis)}
+.kp button{transition:transform .08s}.kp button:active{transform:scale(.95);filter:brightness(1.35)}
+.kp .kr,.kp .kg{background:linear-gradient(#312922,#241e1a);box-shadow:inset 0 -4px 0 var(--kc)}
+.kp .kr{--kc:#d42f2a}.kp .kg{--kc:#18884a}
+.kp.mod .kr,.kp.mod .kg{background:linear-gradient(#4a2320,#33191a);box-shadow:inset 0 -4px 0 #d42f2a}
+.kp.mod:has([data-v="2"][aria-pressed=true]) :is(.kr,.kg){background:linear-gradient(#1d4530,#152f22);box-shadow:inset 0 -4px 0 #18884a}
+.kp .md[data-v="2"][aria-pressed=true]{background:#18884a;border-color:#18884a}
+@media(max-width:600px){.game .card:has(.pb){padding-bottom:10px}.game .cards[style*="--n:1"] .big,.game .cards[style*="--n:2"] .big{font-size:46px}.game .slot{min-height:40px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1340,10 +1357,11 @@ function card(g,st,i){
   const p=g.players[i],ps=st.ps[i],on=i===st.cur&&!st.over;
   if(isR(g.mode)||g.mode==='kil'){
     const big=g.mode==='kil'?st.lives[i]:st.sc[i],meta=g.mode==='kil'?(st.lives[i]<=0?'pudonnut':`D${st.num[i]}${PHONE.matches?'':` · ${st.lives[i]===1?'1 elämä':st.lives[i]+' elämää'}`}${st.kl[i]?' · tappaja':''}`):st.out[i]?'pudonnut':`${ps.hits} osumaa`;
-    return`<div class="card${on?' on':''}${(g.mode==='kil'?st.lives[i]<=0:st.out[i])?' dead':''}"><div class="nm">${esc(p.name)}</div><div class="big">${big}</div><div class="row"><span class="meta">${meta}</span></div></div>`}
+    return`<div class="card${on?' on':''}${(g.mode==='kil'?st.lives[i]<=0:st.out[i])?' dead':''}"><div class="nm">${esc(p.name)}</div><div class="big">${big}</div><div class="row">${g.mode==='kil'?`<span class="lg" aria-hidden="true">${[0,1,2].map(k=>`<i class="${k<st.lives[i]?'w':''}"></i>`).join('')}</span>`:''}<span class="meta">${meta}</span></div></div>`}
   const big=g.mode==='x01'?st.rem[i]:g.mode==='co'?`${ps.co}/${ps.att}`:(st.tg[i]===25?'Bull':st.tg[i]);
   const meta=g.mode==='x01'?`ka ${f1(avg(ps))}${p.start?` · tasoitus ${p.start}`:''}`:g.mode==='co'?'lopetusta':`${ps.hits} osumaa`;
-  return`<div class="card${on?' on':''}"><div class="nm">${esc(p.name)}</div><div class="big">${big}</div><div class="row">${legDots(g,st,i)}<span class="meta">${meta}</span></div></div>`;
+  const bar=g.mode==='x01'?`<i class="pb" style="--k:${(1-st.rem[i]/(p.start||g.o.start)).toFixed(3)}"></i>`:'';
+  return`<div class="card${on?' on':''}"><div class="nm">${esc(p.name)}</div><div class="big">${big}</div><div class="row">${legDots(g,st,i)}<span class="meta">${meta}</span></div>${bar}</div>`;
 }
 const MK=['','<svg class="mk" viewBox="0 0 28 28"><path d="M7 21L21 7"/></svg>','<svg class="mk" viewBox="0 0 28 28"><path d="M7 21L21 7M7 7l14 14"/></svg>','<svg class="mk" viewBox="0 0 28 28"><circle cx="14" cy="14" r="11.5"/><path d="M9 19L19 9M9 9l10 10"/></svg>'];
 function crTable(g,st){
@@ -1380,17 +1398,17 @@ function turnPanel(g,st){
     else{lbl='Tappaja · osu vastustajan tuplaan';main=st.num.map((n,i)=>i!==p&&st.lives[i]>0?'D'+n:'').filter(Boolean).join(' ')}
   }else if(g.mode==='cricket'){lbl='Pisteet';main=st.pts[st.cur];tot=t.length?st.tMk:0}
   else{lbl='Kohde';const tg=st.tg[st.cur];main=tg===25?'Bull':tg;tot=t.length?st.tH:0}
-  const slots=[0,1,2].map(i=>t[i]?`<div class="slot">${lab(t[i])}</div>`:`<div class="slot e">${i+1}.</div>`).join('');
+  const slots=[0,1,2].map(i=>t[i]?`<div class="slot ${!t[i].s?'s0':t[i].m===3||t[i].s===25&&t[i].m===2?'s3':t[i].m===2||t[i].s===25?'s2':'s1'}">${lab(t[i])}</div>`:`<div class="slot e${i===t.length?' nx':''}" aria-label="Tikka ${i+1}"><svg viewBox="0 0 40 14" aria-hidden="true"><path d="M1 7h12M13 5h12v4H13zM25 7h5M28 7l5-5h6l-3 5 3 5h-6z"/></svg></div>`).join('');
   return`<div class="turn" aria-live="polite"><div class="who"><b>${esc(p.name)}</b><span class="mute">${g.o.legs>1?`Legi ${st.leg+1} · `:''}${p.bot==='h'?'haamu heittää…':p.bot!=null?'botti heittää…':'heittovuorossa'}</span></div>
   <div class="lbl">${lbl}</div><div class="rem">${main}</div>
   <div class="slots">${slots}<div class="sum"><small>${g.mode==='kil'?'Elämiä':isR(g.mode)?'Pisteet':g.mode==='x01'||g.mode==='co'?'Vuoro':g.mode==='cricket'?'Merk.':'Osumat'}</small><b>${tot}</b></div></div>
   <div class="co">${hint}</div>${lastLine(g,st)}</div>`;
 }
 function keypad(){
-  const pre=S.mod===3?'T':S.mod===2?'D':'';
-  if(PHONE.matches&&S.game&&S.game.mode==='cricket')return`<div class="kp kpc" role="group" aria-label="Pistenäppäimet">${[20,19,18,17,16,15].map(n=>`<button data-act="key" data-s="${n}">${pre}${n}</button>`).join('')}<button data-act="key" data-s="25">25</button><button data-act="key" data-s="50">Bull</button><button class="md" data-act="mod" data-v="2" aria-pressed="${S.mod===2}">Tupla</button><button class="md" data-act="mod" data-v="3" aria-pressed="${S.mod===3}">Tripla</button><button class="ms w2" data-act="miss">Ohi</button></div>`;
-  return`<div class="kp" role="group" aria-label="Pistenäppäimet">${Array.from({length:20},(_,i)=>`<button data-act="key" data-s="${i+1}">${pre}${i+1}</button>`).join('')}
-  <button class="md" data-act="mod" data-v="2" aria-pressed="${S.mod===2}">Tupla</button><button class="md" data-act="mod" data-v="3" aria-pressed="${S.mod===3}">Tripla</button><button data-act="key" data-s="25">25</button><button data-act="key" data-s="50">Bull</button><button class="ms" data-act="miss">Ohi</button></div>`;
+  const pre=S.mod===3?'T':S.mod===2?'D':'',kc=n=>ORDER.indexOf(n)%2?'kg':'kr';
+  if(PHONE.matches&&S.game&&S.game.mode==='cricket')return`<div class="kp kpc${S.mod>1?' mod':''}" role="group" aria-label="Pistenäppäimet">${[20,19,18,17,16,15].map(n=>`<button class="${kc(n)}" data-act="key" data-s="${n}">${pre}${n}</button>`).join('')}<button class="kg" data-act="key" data-s="25">25</button><button class="kr" data-act="key" data-s="50">Bull</button><button class="md" data-act="mod" data-v="2" aria-pressed="${S.mod===2}">Tupla</button><button class="md" data-act="mod" data-v="3" aria-pressed="${S.mod===3}">Tripla</button><button class="ms w2" data-act="miss">Ohi</button></div>`;
+  return`<div class="kp${S.mod>1?' mod':''}" role="group" aria-label="Pistenäppäimet">${Array.from({length:20},(_,i)=>`<button class="${kc(i+1)}" data-act="key" data-s="${i+1}">${pre}${i+1}</button>`).join('')}
+  <button class="md" data-act="mod" data-v="2" aria-pressed="${S.mod===2}">Tupla</button><button class="md" data-act="mod" data-v="3" aria-pressed="${S.mod===3}">Tripla</button><button class="kg" data-act="key" data-s="25">25</button><button class="kr" data-act="key" data-s="50">Bull</button><button class="ms" data-act="miss">Ohi</button></div>`;
 }
 function vGame(){
   const g=S.game,st=replay(g);S.st=st;
