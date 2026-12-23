@@ -106,6 +106,54 @@ ol.sel{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px}
 .kp .md[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .kp .ms{background:var(--p);color:var(--mute);font-size:20px}
 @media(max-width:600px){.game .wrap,.game{padding-top:12px;gap:10px}.rem{font-size:58px}.turn{padding:12px 14px}.lbl{margin-top:2px}.card{padding:8px 12px}.card .big{font-size:38px}.slots{margin-top:8px}.slot{min-height:46px}.co{margin-top:8px}.kp button{min-height:50px}}
+button{touch-action:manipulation}
+/* Puhelin pystyssä: koko peli yhdellä ruudulla, näppäimet täyttävät jäljelle jäävän tilan. */
+@media(max-width:600px){
+.ing .top{display:none}
+.wrap.game{display:flex;flex-direction:column;gap:6px;min-height:100dvh;padding:6px 8px max(6px,env(safe-area-inset-bottom))}
+.game>*,.game .turn,.game .talk{flex:none}
+.game .tu{display:contents}
+.game .cards{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px}
+.game .card{padding:4px 8px 5px;border-radius:10px}
+.game .card .nm{font-size:14px;line-height:1.25}
+.game .card .big{font-size:36px;margin:0}
+.game .card .row{gap:2px 6px;flex-wrap:nowrap}
+.game .card .meta{font-size:12px;line-height:1.2;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.game .lg{gap:3px;flex:none}.game .lg i{width:8px;height:8px}
+.game .turn{padding:6px 8px;border-radius:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center}
+.game .turn .who,.game .turn:not([aria-live])>p,.game .turn>.row{grid-column:1/-1}
+.game .turn[aria-live] .who{display:none}
+.game .lbl{margin:0;font-size:13px;line-height:1.2;text-align:right;order:2}
+.game .rem{font-size:32px;line-height:1;order:1}
+.m-x01 .lbl,.m-x01 .rem,.m-cricket .lbl,.m-cricket .rem{display:none}
+.game .slots{grid-column:1/-1;order:3;margin:0;gap:5px;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(56px,auto)}
+.game .slot{min-height:36px;font-size:24px;border-radius:8px}.game .slot.e{font-size:16px}
+.game .sum small{font-size:11px;line-height:1}.game .sum b{font-size:24px;line-height:1}
+.game .co{order:4;margin:0;min-height:26px;gap:5px;flex-wrap:nowrap;white-space:nowrap;font-size:14px;grid-column:1}
+.game .co .t{font-size:19px;padding:0 8px;line-height:26px}
+.game .last{order:5;margin:0;font-size:13px;line-height:1.2;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.game .in{flex:1 1 auto;display:grid;position:relative}
+.game .in:has(svg){min-height:150px}
+.game .in svg{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+.game .kp{gap:5px;grid-auto-rows:minmax(36px,1fr)}
+.game .kp button{min-height:0;padding:0;font-size:clamp(20px,3.6dvh,28px)}
+.game .kp .md,.game .kp .ms{font-size:18px}
+.game .kpc{grid-template-columns:repeat(4,minmax(0,1fr))}.kpc .w2{grid-column:span 2}
+.game .ctrl{gap:5px;flex-wrap:nowrap}
+.game .ctrl .btn{flex:1 1 0;padding:0 3px;font-size:14px;line-height:1.1;min-height:42px}
+.game .hint{display:none}
+@media(max-width:340px){.game .ctrl .btn{font-size:12.5px}}
+.game .talk{order:9;margin:0;gap:8px}
+.game .talk .btn{min-height:38px;padding:0 10px;font-size:14px}
+.game .talk p{font-size:12px;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.game .camsm{margin-top:5px;gap:8px}.game .camsm .camc{width:64px;border-radius:6px}.game .camsm p{margin:0;font-size:12px;line-height:1.25}.game .camsm p+p,.game .camsm b{display:none}
+.game .cr{border-radius:10px}
+.game .cr th,.game .cr td{padding:0 4px;line-height:1.1}
+.game .cr tr:first-child th{padding-block:3px}
+.game .cr tbody td{height:clamp(19px,3.4dvh,28px)}
+.game .cr .tg{font-size:18px}.game .cr .pts td{font-size:24px}.game .cr .pts td:first-child{font-size:12px}
+.game .mk{width:18px;height:18px;display:block;margin:auto}
+}
 .camgrid{display:grid;gap:clamp(20px,4vw,48px);align-items:start}
 @media(min-width:900px){.camgrid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.camgrid>div:first-child{position:sticky;top:16px}}
 .camc{display:block;width:100%;background:#000;border-radius:14px;touch-action:none;cursor:crosshair}
@@ -191,6 +239,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const PHONE=matchMedia('(max-width:600px)');
 const val=d=>d.s*d.m;
 const lab=d=>!d.s?'Ohi':d.s===25?(d.m===2?'Bull':'25'):(d.m===3?'T':d.m===2?'D':'')+d.s;
 const f1=x=>isFinite(x)?x.toFixed(1).replace('.',','):'–';
@@ -1215,7 +1264,7 @@ function legDots(g,st,i){
 function card(g,st,i){
   const p=g.players[i],ps=st.ps[i],on=i===st.cur&&!st.over;
   if(isR(g.mode)||g.mode==='kil'){
-    const big=g.mode==='kil'?st.lives[i]:st.sc[i],meta=g.mode==='kil'?(st.lives[i]<=0?'pudonnut':`D${st.num[i]} · ${st.lives[i]===1?'1 elämä':st.lives[i]+' elämää'}${st.kl[i]?' · tappaja':''}`):st.out[i]?'pudonnut':`${ps.hits} osumaa`;
+    const big=g.mode==='kil'?st.lives[i]:st.sc[i],meta=g.mode==='kil'?(st.lives[i]<=0?'pudonnut':`D${st.num[i]}${PHONE.matches?'':` · ${st.lives[i]===1?'1 elämä':st.lives[i]+' elämää'}`}${st.kl[i]?' · tappaja':''}`):st.out[i]?'pudonnut':`${ps.hits} osumaa`;
     return`<div class="card${on?' on':''}${(g.mode==='kil'?st.lives[i]<=0:st.out[i])?' dead':''}"><div class="nm">${esc(p.name)}</div><div class="big">${big}</div><div class="row"><span class="meta">${meta}</span></div></div>`}
   const big=g.mode==='x01'?st.rem[i]:g.mode==='co'?`${ps.co}/${ps.att}`:(st.tg[i]===25?'Bull':st.tg[i]);
   const meta=g.mode==='x01'?`ka ${f1(avg(ps))}${p.start?` · tasoitus ${p.start}`:''}`:g.mode==='co'?'lopetusta':`${ps.hits} osumaa`;
@@ -1231,7 +1280,7 @@ function crTable(g,st){
 function lastLine(g,st){
   const r=st.last;if(!r)return'';
   const what=g.mode==='kil'?(r.score?`vei ${r.score===1?'elämän':r.score+' elämää'}`:'ei osumaa'):isR(g.mode)?(r.win?'Shanghai!':r.halved?'puolitti pisteensä':(r.score>=0?'+':'')+r.score+(r.out?', putosi':'')):r.bust?'yli':g.mode==='co'?(r.hit?`lopetti ${r.score}`:'ei lopetusta'):g.mode==='x01'?r.score:g.mode==='cricket'?`${r.score} merkintää`:`${r.score} osumaa`;
-  return`<p class="last">Edellinen vuoro: ${esc(g.players[r.p].name)} ${what} · ${r.darts.map(lab).join(' ')}</p>`;
+  return`<p class="last">${PHONE.matches?"Edellinen":"Edellinen vuoro"}: ${esc(g.players[r.p].name)} ${what} · ${r.darts.map(lab).join(' ')}</p>`;
 }
 function turnPanel(g,st){
   if(st.over)return`<div class="turn"><div class="who"><b>${g.players.length>1?esc(g.players[st.winner].name)+' voitti ottelun':'Peli päättyi'}</b></div><p class="mute">Voit katsoa yhteenvedon tai perua viimeisen tikan.</p><div class="row"><button class="btn lt" data-act="summary">Näytä yhteenveto</button></div></div>`;
@@ -1264,6 +1313,7 @@ function turnPanel(g,st){
 }
 function keypad(){
   const pre=S.mod===3?'T':S.mod===2?'D':'';
+  if(PHONE.matches&&S.game&&S.game.mode==='cricket')return`<div class="kp kpc" role="group" aria-label="Pistenäppäimet">${[20,19,18,17,16,15].map(n=>`<button data-act="key" data-s="${n}">${pre}${n}</button>`).join('')}<button data-act="key" data-s="25">25</button><button data-act="key" data-s="50">Bull</button><button class="md" data-act="mod" data-v="2" aria-pressed="${S.mod===2}">Tupla</button><button class="md" data-act="mod" data-v="3" aria-pressed="${S.mod===3}">Tripla</button><button class="ms w2" data-act="miss">Ohi</button></div>`;
   return`<div class="kp" role="group" aria-label="Pistenäppäimet">${Array.from({length:20},(_,i)=>`<button data-act="key" data-s="${i+1}">${pre}${i+1}</button>`).join('')}
   <button class="md" data-act="mod" data-v="2" aria-pressed="${S.mod===2}">Tupla</button><button class="md" data-act="mod" data-v="3" aria-pressed="${S.mod===3}">Tripla</button><button data-act="key" data-s="25">25</button><button data-act="key" data-s="50">Bull</button><button class="ms" data-act="miss">Ohi</button></div>`;
 }
@@ -1271,16 +1321,17 @@ function vGame(){
   const g=S.game,st=replay(g);S.st=st;
   const pn=st.turn.length?pins(st.turn):st.last?pins(st.last.darts,true):'';
   const inp=S.input==='keys'?keypad():board('board',pn);
-  return`<div class="wrap game">
-  <section class="pl" aria-label="Pelaajat">${g.mode==='cricket'?crTable(g,st):`<div class="cards">${g.players.map((_,i)=>card(g,st,i)).join('')}</div>`}</section>
+  const ph=PHONE.matches,np=g.players.length;
+  return`<div class="wrap game m-${g.mode}">
+  <section class="pl" aria-label="Pelaajat">${g.mode==='cricket'?crTable(g,st):`<div class="cards" style="--n:${np>4?Math.ceil(np/2):np}">${g.players.map((_,i)=>card(g,st,i)).join('')}</div>`}</section>
   <section class="tu">${turnPanel(g,st)}${vTalk(st)}</section>
   <section class="in">${inp}</section>
   <section class="ct"><div class="ctrl">
-    <button class="btn" data-act="undo" ${g.darts.length?'':'disabled'}>Peru tikka</button>
-    ${st.over?'':'<button class="btn" data-act="miss">Ohi</button><button class="btn" data-act="endturn">Vuoro valmis</button>'}
-    <button class="btn" data-act="inputt">${S.input==='keys'?'Syötä taululta':'Syötä näppäimillä'}</button>
-    <button class="btn" data-act="quit">Lopeta peli</button></div>
-    <p class="mute sm">${S.input==='board'?'Napauta taulua kohdasta, johon tikka osui. Napautus taulun ulkopuolelle on ohi.':'Valitse tarvittaessa ensin tupla tai tripla, sitten numero.'} Ctrl+Z perii viimeisen tikan.</p>
+    <button class="btn" data-act="undo" ${g.darts.length?'':'disabled'}>${ph?'Peru':'Peru tikka'}</button>
+    ${st.over?'':(ph&&S.input==='keys'?'':'<button class="btn" data-act="miss">Ohi</button>')+'<button class="btn" data-act="endturn">Vuoro valmis</button>'}
+    <button class="btn" data-act="inputt">${ph?(S.input==='keys'?'Taulu':'Numerot'):S.input==='keys'?'Syötä taululta':'Syötä näppäimillä'}</button>
+    <button class="btn" data-act="${ph?'menu':'quit'}">${ph?'Valikko':'Lopeta peli'}</button></div>
+    <p class="mute sm hint">${S.input==='board'?'Napauta taulua kohdasta, johon tikka osui. Napautus taulun ulkopuolelle on ohi.':'Valitse tarvittaessa ensin tupla tai tripla, sitten numero.'} Ctrl+Z perii viimeisen tikan.</p>
     ${CAM.on?`<div class="camsm">${CAM.u.filter(u=>u.on).map(u=>`<canvas class="camc" id="camc${u.i}" aria-label="Kameran ${u.i+1} kuva"></canvas>`).join('')}<div><b>Kamera</b><p id="camst" class="mute sm" aria-live="polite">${esc(CAM.status)}</p><p class="mute sm">${CAM.cfg.use?'Väärän tunnistuksen korjaat: Peru tikka ja oikea kohta taulusta.':'Kamera ei syötä peliin (asetus pois).'}</p></div></div>`:''}
   </section></div>`;
 }
@@ -1349,6 +1400,7 @@ function dialog(){
   if(d){const f=famDialog(d);if(f)return f}
   if(!d)return legPending()?(st.over?summary(g,st):legDlg(g,st)):'';
   if(d.t==='summary'&&g&&st)return summary(g,st);
+  if(d.t==='menu')return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Valikko</h2><p>Peli jää talteen, kun käyt muualla. Palaat siihen Peli-napista.</p><div class="row"><button class="btn lt" data-act="x">Jatka peliä</button><button class="btn" data-act="nav-stats">Tilastot</button><button class="btn" data-act="nav-cam">Kamera</button><button class="btn" data-act="quit">Lopeta peli</button></div></div>`;
   if(d.t==='quit')return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Lopetetaanko peli?</h2><p>Keskeneräistä peliä ei tallenneta tilastoihin.</p><div class="row"><button class="btn pri" data-act="quitok">Lopeta peli</button><button class="btn" data-act="x">Jatka pelaamista</button></div></div>`;
   if(d.t==='ren'){const p=D.players.find(x=>x.id===d.id);if(!p)return'';return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Nimeä pelaaja</h2><form id="renf" class="newp"><label for="rname" class="vh">Uusi nimi</label><input id="rname" maxlength="24" value="${esc(p.name)}" autocomplete="off"><button class="btn lt">Tallenna</button><button class="btn" type="button" data-act="x">Peruuta</button></form></div>`}
   if(d.t==='delp'){const p=D.players.find(x=>x.id===d.id);if(!p)return'';return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Poistetaanko ${esc(p.name)}?</h2><p>Pelaaja ja hänen tilastokorttinsa poistuvat. Pelihistorian pelit säilyvät.</p><div class="row"><button class="btn pri" data-act="delpok">Poista pelaaja</button><button class="btn" data-act="x">Peruuta</button></div></div>`}
@@ -1506,6 +1558,7 @@ function render(){
   const tab=S.view==='stats'?'nav-stats':S.view==='cam'?'nav-cam':'nav-play';
   document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.act===tab?'page':'false'));
   $('#app').innerHTML=S.view==='stats'?vStats():S.view==='cam'?vCam():S.view==='game'&&S.game?vGame():vSetup();
+  document.body.classList.toggle('ing',S.view==='game'&&!!S.game);
   const ov=dialog();$('#ov').innerHTML=ov;
   if(ov&&ov!==lastDlg){const f=$('#ov input')||$('#ov .btn');f&&f.focus()}
   lastDlg=ov;
@@ -1531,8 +1584,8 @@ function act(a,b){
   const v=b.dataset.v,o=S.o;
   switch(a){
     case'nav-play':S.view=S.game?'game':'setup';break;
-    case'nav-stats':S.view='stats';break;
-    case'nav-cam':S.view='cam';break;
+    case'nav-stats':S.dlg=null;S.view='stats';break;
+    case'nav-cam':S.dlg=null;S.view='cam';break;
     case'camstart':camStart(+v||0);return;
     case'camstop':camStop(+v||0);return;
     case'calib':{const u=CAM.u[+v||0];u.calMode=0;u.tmp=[];u.tip=u.blob=null;uStatus(u,'Napauta kohtaa 1: lohkojen '+CAL_TXT[0]);break}
@@ -1589,6 +1642,7 @@ function act(a,b){
     case'close':S.dlg=null;S.ack=S.game?S.game.darts.length:-1;break;
     case'rematch':{const g=S.game;if(!g)return;S.game={id:nid(),mode:g.mode,o:newOpts(g.o),players:g.players.slice(1).concat(g.players.slice(0,1)),darts:[],start:Date.now()};S.dlg=null;S.ack=-1;S.mod=1;LS.set('darts.cur',S.game);break}
     case'newgame':S.game=null;S.st=null;S.dlg=null;S.view='setup';break;
+    case'menu':S.dlg={t:'menu'};break;
     case'quit':if(S.st&&S.st.over){S.game=null;S.st=null;S.view='setup'}else S.dlg={t:'quit'};break;
     case'quitok':S.game=null;S.st=null;S.dlg=null;S.view='setup';LS.set('darts.cur',null);break;
     case'inputt':S.input=S.input==='keys'?'board':'keys';break;
@@ -1655,6 +1709,7 @@ document.addEventListener('change',e=>{
 
 /* ---------- käynnistys ---------- */
 requestAnimationFrame(drawCam);
+PHONE.addEventListener('change',()=>render());
 /* Selain lataa äänilistan viiveellä. */
 try{speechSynthesis.addEventListener('voiceschanged',()=>{if(S.view==='setup'&&S.caller!=='off'&&!S.dlg&&!/^(INPUT|SELECT)$/.test(document.activeElement?.tagName||''))render()})}catch(e){}
 function boot(h){
