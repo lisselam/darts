@@ -2,7 +2,9 @@
 <html lang="fi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15110e">
+<!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Darts"><!--/pwa-->
 <title>Darts-laskuri</title>
 <meta name="claude:search" content="Darts-pistelaskuri kotipeleihin: lisää pelaajat, valitse X01 (301, 501, 701), Cricket, Around the Clock, lopetustreeni, Bob'27, Shanghai, Halve-It tai Killer, pelaa botteja tai omaa haamuasi vastaan ja syötä heitot napauttamalla tikkataulua, numeronäppäimillä tai puhumalla. Näyttää jäljellä olevat pisteet, lopetusehdotukset, keskiarvot pelaajakohtaiset tilastot, osumakartan ja oman tähtäyspisteen. Tiedot voi viedä varmuuskopioksi ja tuoda takaisin. Omalta koneelta avattuna yksi tai kaksi web-kameraa voi tunnistaa osumat kalibroinnin jälkeen. Tumma näkymä, jossa on piirretty tikkataulu. Tunnetaan myös nimillä dart counter, darts scoreboard ja tikkalaskuri.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +15,7 @@
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;line-height:1.05;margin:0}
 h1{font-size:clamp(36px,5vw,52px);font-weight:800}
 h2{font-size:23px;font-weight:700;margin:28px 0 10px;color:var(--sis)}
@@ -110,7 +112,7 @@ button{touch-action:manipulation}
 /* Puhelin pystyssä: koko peli yhdellä ruudulla, näppäimet täyttävät jäljelle jäävän tilan. */
 @media(max-width:600px){
 .ing .top{display:none}
-.wrap.game{display:flex;flex-direction:column;gap:6px;min-height:100dvh;padding:6px 8px calc(max(6px,env(safe-area-inset-bottom)) + var(--lift,0px))}
+.wrap.game{display:flex;flex-direction:column;gap:6px;min-height:calc(100dvh - env(safe-area-inset-top));padding:6px 8px calc(max(6px,env(safe-area-inset-bottom)) + var(--lift,0px))}
 .game>*,.game .turn,.game .talk{flex:none}
 .game .tu{display:contents}
 .game .cards{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px}
@@ -1548,7 +1550,7 @@ function dialog(){
   if(d){const f=famDialog(d);if(f)return f}
   if(!d)return legPending()?(st.over?summary(g,st):legDlg(g,st)):'';
   if(d.t==='summary'&&g&&st)return summary(g,st);
-  if(d.t==='menu')return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Valikko</h2><p>Peli jää talteen, kun käyt muualla. Palaat siihen Peli-napista.</p>${PHONE.matches?`<h3 class="dh3">Nosta alarivin nappeja</h3><p class="mute sm">Jos puhelimen teline peittää alareunan.</p><div class="chips">${chip('lift',0,S.lift,'Ei')}${chip('lift',24,S.lift,'Vähän')}${chip('lift',48,S.lift,'Enemmän')}${chip('lift',72,S.lift,'Paljon')}</div>`:''}<div class="row"><button class="btn lt" data-act="x">Jatka peliä</button><button class="btn" data-act="nav-stats">Tilastot</button><button class="btn" data-act="nav-cam">Kamera</button><button class="btn" data-act="quit">Lopeta peli</button></div></div>`;
+  if(d.t==='menu')return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Valikko</h2><p>Peli jää talteen, kun käyt muualla. Palaat siihen Peli-napista.</p>${PHONE.matches?`<h3 class="dh3">Nosta alarivin nappeja</h3><p class="mute sm">Jos puhelimen teline peittää alareunan.</p><div class="chips">${chip('lift',0,S.lift,'Ei')}${chip('lift',24,S.lift,'Vähän')}${chip('lift',48,S.lift,'Enemmän')}${chip('lift',72,S.lift,'Paljon')}</div>`:''}<div class="row"><button class="btn lt" data-act="x">Jatka peliä</button>${canFull()?`<button class="btn" data-act="full">${document.fullscreenElement?'Poistu kokonäytöstä':'Kokonäyttö'}</button>`:''}<button class="btn" data-act="nav-stats">Tilastot</button><button class="btn" data-act="nav-cam">Kamera</button><button class="btn" data-act="quit">Lopeta peli</button></div></div>`;
   if(d.t==='inp'&&g)return dlgBox('Syöttötapa',`<div class="pick">${INP.map(([k,n,x])=>{const no=k==='total'&&g.mode!=='x01';return`<button data-act="input" data-v="${k}" aria-pressed="${inp()===k}" ${no?'disabled':''}><b>${n}</b><span>${no?'vain X01-peleissä':x}</span></button>`}).join('')}${SR&&st&&!st.over?`<button data-act="talk" aria-pressed="${VO.on}"><b>${VO.on?'Lopeta kuuntelu':'Syötä puhumalla'}</b><span>${VO.on?'kuuntelu päällä':'sano tikat ääneen'}</span></button>`:''}</div>${SR&&st&&!st.over?'<p class="mute sm">Puhesyöttö toimii muiden tapojen rinnalla. Selain lähettää puheen omaan palveluunsa tunnistettavaksi.</p>':''}<div class="row"><button class="btn" data-act="x">Sulje</button></div>`);
   if(d.t==='cod')return dlgBox('Lopetus '+d.v,`<p>Monennella tikalla peli meni poikki?</p><div class="row">${d.n.map(k=>`<button class="btn lt" data-act="codn" data-v="${k}">${k}. tikalla</button>`).join('')}<button class="btn" data-act="x">Peruuta</button></div>`);
   if(d.t==='newp')return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Uusi pelaaja</h2><p class="mute sm">Tallennetulle pelaajalle kertyy tilastot. Vieraalle ei.</p><form id="newp" class="newp"><label for="pname" class="vh">Uuden pelaajan nimi</label><input id="pname" maxlength="24" placeholder="Nimi" autocomplete="off" enterkeyhint="done"><button class="btn lt">Tallenna</button><button class="btn" type="button" data-act="x">Peruuta</button></form></div>`;
@@ -1722,6 +1724,14 @@ function render(){
   botTick();
 }
 
+/* Kokonäyttö: nappi näkyy vain, jos selain sallii sen eikä sovellus ole jo auki kokonäytöllä kuvakkeesta. */
+const canFull=()=>!!document.fullscreenEnabled&&(!!document.fullscreenElement||!matchMedia('(display-mode:fullscreen)').matches);
+function fullToggle(){
+  const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:'hide'});
+  p&&p.catch(()=>{});
+}
+document.addEventListener('fullscreenchange',()=>{if(S.dlg&&S.dlg.t==='menu')render()});
+
 /* ---------- toiminnot ---------- */
 function afterChange(speak){
   S.tv='';
@@ -1803,6 +1813,7 @@ function act(a,b){
     case'close':S.dlg=null;S.ack=S.game?S.game.darts.length:-1;break;
     case'rematch':{const g=S.game;if(!g)return;S.game={id:nid(),mode:g.mode,o:newOpts(g.o),players:g.players.slice(1).concat(g.players.slice(0,1)),darts:[],start:Date.now()};S.dlg=null;S.ack=-1;S.mod=1;S.tv='';LS.set('darts.cur',S.game);break}
     case'newgame':S.game=null;S.st=null;S.dlg=null;S.view='setup';break;
+    case'full':S.dlg=null;fullToggle();break;
     case'menu':S.dlg={t:'menu'};break;
     case'quit':if(S.st&&S.st.over){S.game=null;S.st=null;S.view='setup'}else S.dlg={t:'quit'};break;
     case'quitok':S.game=null;S.st=null;S.dlg=null;S.view='setup';LS.set('darts.cur',null);break;
