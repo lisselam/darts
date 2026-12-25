@@ -263,8 +263,24 @@ th{font-weight:600;color:var(--mute)}
 .slot.s1{background:#efe1bf;color:var(--dk)}.slot.s2{background:#18884a;color:#fff}.slot.s3{background:#d42f2a;color:#fff}.slot.s0{color:var(--mute)}
 .slot.e svg{width:40px;fill:none;stroke:currentColor;stroke-width:1.6;opacity:.45}
 .slot.nx{box-shadow:inset 0 0 0 1.5px var(--sis)}.slot.nx svg{opacity:1;color:var(--sis)}
-.sum b{color:var(--sis)}
-@media(max-width:600px){.game .card:has(.pb){padding-bottom:10px}.game .cards[style*="--n:1"] .big,.game .cards[style*="--n:2"] .big{font-size:46px}.game .slot{min-height:40px}}
+.sum b{color:var(--sis)}.sum[hidden]{display:none}
+.nh{display:flex;align-items:center;gap:6px}.nh .nm{flex:1;min-width:0}.nh .meta{margin:0}
+.cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:4px 0 0;text-align:center}
+.cs div{display:flex;flex-direction:column-reverse}.cs dt{font-size:12px;line-height:1.2;color:var(--mute)}.card.on .cs dt{color:#5d5244}
+.cs dd{margin:0;font:700 20px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.slot.tv{grid-column:1/-1;background:#efe1bf;color:var(--dk);font-size:32px}.slot.tv.e{background:var(--p2);color:var(--mute);font-size:18px}
+.co .warn{color:#ff9d8f}.co b{font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.kpt{grid-template-columns:repeat(3,minmax(0,1fr))}.kpt .ok{background:#18884a;border-color:#18884a;color:#fff}.kpt button:disabled{opacity:.4}
+.pick button[aria-pressed=true]{border-color:var(--sis);box-shadow:inset 0 0 0 1px var(--sis)}.pick button:disabled{opacity:.5}
+@media(max-width:600px){.game .card:has(.pb){padding-bottom:10px}.game .cards[style*="--n:1"] .big,.game .cards[style*="--n:2"] .big{font-size:62px;line-height:.95}.game .slot{min-height:40px}
+.game .card{padding:6px 8px 7px}.game .card .big{font-size:42px;line-height:1}
+.game .cards[style*="--n:1"] .nm,.game .cards[style*="--n:2"] .nm{font-size:17px}
+.game .cards[style*="--n:3"] .cs,.game .cards[style*="--n:4"] .cs{grid-template-columns:none;gap:0;margin-top:2px}
+.game .cards[style*="--n:3"] .cs div,.game .cards[style*="--n:4"] .cs div{flex-direction:row;justify-content:space-between;align-items:baseline}
+.game .cards[style*="--n:3"] dd,.game .cards[style*="--n:4"] dd{font-size:16px;line-height:1.15}
+.game .two .card{padding:2px 7px 5px}.game .two .card:has(.pb){padding-bottom:5px}.game .two .pb{height:3px}.game .two .card .big{font-size:29px;line-height:.95}.game .two .card .nm{font-size:13px;line-height:1.15}.game .two .cs{margin:0}.game .cards.two dd{font-size:14px;line-height:1.02}.game .two .cs dt{font-size:11px;line-height:1.02}.game .two .card .row:not(:has(*)){display:none}
+.game .kpt button{font-size:30px}.game .kpt .ms,.game .kpt .ok{font-size:20px}
+.game .slot.tv{font-size:28px}.game .slot.tv.e{font-size:16px}.game .co b{font-size:19px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -366,6 +382,13 @@ const MODES={
       if(!st.inn[p]){if(d.m===2)st.inn[p]=true;else v=0}
       const n=st.rem[p]-v;
       if(n<0||(out!=='single'&&n===1)||(n===0&&((out==='double'&&d.m!==2)||(out==='master'&&d.m<2)))){st.rem[p]=st.tRem;st.inn[p]=st.tIn;return'bust'}
+      st.rem[p]=n;return n===0?'win':null;
+    },
+    /* Koko vuoro yhtenä lukuna: d.t = pisteet, d.n = heitetyt tikat. */
+    total(g,st,d){
+      const p=st.cur,n=st.tRem-d.t;
+      if(n<0||(g.o.out!=='single'&&n===1))return'bust';
+      if(d.t)st.inn[p]=true;
       st.rem[p]=n;return n===0?'win':null;
     },
     score(g,st){return st.tRem-st.rem[st.cur]}
@@ -505,28 +528,28 @@ const MODEDESC={
 function replay(g){
   const n=g.players.length,M=MODES[g.mode];
   const st={n,leg:0,starter:0,cur:0,turn:[],legsWon:Array(n).fill(0),over:false,winner:-1,turns:[],last:null,closedAt:-1,
-    ps:g.players.map(()=>({pts:0,darts:0,f9p:0,f9d:0,t180:0,t140:0,t100:0,hiCo:0,best:0,dad:0,co:0,marks:0,hits:0,legs:0,att:0,dsucc:0})),
+    ps:g.players.map(()=>({pts:0,darts:0,f9p:0,f9d:0,t180:0,t140:0,t100:0,hiCo:0,best:0,dad:0,co:0,cok:0,marks:0,hits:0,legs:0,att:0,dsucc:0})),
     ld:Array(n).fill(0),lt:Array(n).fill(0)};
   M.leg(g,st);
   g.darts.forEach((d,i)=>{
     if(st.over)return;
     if(!st.turn.length)M.turnStart(g,st);
     st.turn.push(d);
-    const r=M.dart(g,st,d);
-    if(r||st.turn.length===3)closeTurn(g,st,r,i+1);
+    const r=d.t!=null&&M.total?M.total(g,st,d):M.dart(g,st,d);
+    if(r||d.t!=null||st.turn.length===3)closeTurn(g,st,r,i+1);
   });
   return st;
 }
 function closeTurn(g,st,r,at){
-  const p=st.cur,ps=st.ps[p],M=MODES[g.mode],sc=M.score(g,st),dn=st.turn.length;
-  const rec={p,leg:st.leg,darts:st.turn,score:sc,bust:r==='bust',win:r==='win',rb:g.mode==='x01'?st.tRem:null};
+  const p=st.cur,ps=st.ps[p],M=MODES[g.mode],sc=M.score(g,st),dn=st.turn.reduce((a,d)=>a+(d.n||1),0),tot=st.turn[0].t!=null;
+  const rec={p,leg:st.leg,darts:st.turn,score:sc,bust:r==='bust',tot,win:r==='win',rb:g.mode==='x01'?st.tRem:null};
   st.turns.push(rec);st.last=rec;st.closedAt=at;
   ps.darts+=dn;st.ld[p]+=dn;
   if(g.mode==='x01'){
     ps.pts+=sc;
     if(st.lt[p]<3){ps.f9p+=sc;ps.f9d+=dn}
     if(sc===180)ps.t180++;else if(sc>=140)ps.t140++;else if(sc>=100)ps.t100++;
-    if(r==='win'){ps.co++;ps.hiCo=Math.max(ps.hiCo,sc)}
+    if(r==='win'){ps.co++;if(!tot)ps.cok++;ps.hiCo=Math.max(ps.hiCo,sc)}
   }
   st.lt[p]++;st.turn=[];
   if(r==='win'){
@@ -1335,9 +1358,9 @@ function vSetup(){
     ${ph?`<div class="addp"><button class="btn" data-act="dlgnew" ${full?'disabled':''}>Uusi pelaaja</button><button class="btn" data-act="guest" ${full?'disabled':''}>Vieras</button><button class="btn" type="button" data-act="dlgbot" ${full?'disabled':''}>Botti tai haamu</button></div>`:`<form class="newp" id="newp"><label for="pname" class="vh">Uuden pelaajan nimi</label><input id="pname" maxlength="24" placeholder="Uuden pelaajan nimi" autocomplete="off" ${full?'disabled':''}><button class="btn" ${full?'disabled':''}>Tallenna pelaaja</button><button class="btn" type="button" data-act="guest" ${full?'disabled':''}>Vieras</button><button class="btn" type="button" data-act="dlgbot" ${full?'disabled':''}>Botti tai haamu</button></form>
     <p class="mute sm">Tallennetuille pelaajille kertyy tilastot. Vieraan tuloksia ei tallenneta.${sel.length>1?' <button class="btn" data-act="shuffle">Arvo järjestys</button>':''}</p>`}
     ${ph?'':'<h2>Asetukset</h2>'}
-    ${fold('set','Asetukset',`Kuuluttaja ${{off:'pois',fi:'suomi',en:'englanti'}[S.caller]} · ${S.input==='keys'?'näppäimet':'taulu'}`,`<div class="opt"><span>Kuuluttaja</span><div class="chips">${chip('caller','off',S.caller,'Pois')}${chip('caller','fi',S.caller,'Suomi')}${chip('caller','en',S.caller,'Englanti')}</div></div>
+    ${fold('set','Asetukset',`Kuuluttaja ${{off:'pois',fi:'suomi',en:'englanti'}[S.caller]} · ${{keys:'näppäimet',board:'taulu',total:'vuoron pisteet'}[S.input]}`,`<div class="opt"><span>Kuuluttaja</span><div class="chips">${chip('caller','off',S.caller,'Pois')}${chip('caller','fi',S.caller,'Suomi')}${chip('caller','en',S.caller,'Englanti')}</div></div>
     ${vVoice()}
-    <div class="opt"><span>Syöttötapa</span><div class="chips">${chip('input','board',S.input,'Taulu')}${chip('input','keys',S.input,'Näppäimet')}</div></div>`)}
+    <div class="opt"><span>Syöttötapa</span><div class="chips">${chip('input','board',S.input,'Taulu')}${chip('input','keys',S.input,'Näppäimet')}${chip('input','total',S.input,'Pisteet')}</div></div>`)}
     ${ph?'':`<div class="opt"><span>Kamera</span><button class="btn" data-act="nav-cam">${CAM.on?'Kamera päällä':'Kameran asetukset'}</button><span class="mute sm">${CAM.on?(CAM.ready?'Tunnistaa tikat pelissä':'Kalibroimatta'):CAM.cfg.u.some(x=>x.pts)?'Kalibroitu, ei päällä':''}</span></div>`}
     ${o.mode==='kil'&&sel.length<2?'<p class="mute sm">Killer vaatii vähintään kaksi pelaajaa. Lisää pelaaja, vieras tai botti.</p>':''}<div class="gobar"><button class="btn pri go" data-act="go" ${sel.length&&!(o.mode==='kil'&&sel.length<2)?'':'disabled'}>Aloita peli</button></div>
   </div></div>`;
@@ -1347,15 +1370,19 @@ function legDots(g,st,i){
   if(g.o.legs<2)return'';
   return`<span class="lg" aria-label="${st.legsWon[i]} legiä">${Array.from({length:g.o.legs},(_,k)=>`<i class="${k<st.legsWon[i]?'w':''}"></i>`).join('')}</span>`;
 }
+/* Pelaajan ruudun kolme tietoa: keskiarvo tai osumat, edellinen vuoro ja tämän legin tikat. */
+function cStats(g,st,i){
+  const ps=st.ps[i],r=st.turns.findLast(t=>t.p===i&&t.leg===st.leg),n=st.ld[i]+(i===st.cur&&!st.over?st.turn.length:0);
+  return`<dl class="cs">${[g.mode==='x01'?['ka',f1(avg(ps))]:['osumat',ps.hits],['ed.',r?(r.bust?'yli':r.score):'–'],['tikat',n]].map(([l,v])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+}
 function card(g,st,i){
   const p=g.players[i],ps=st.ps[i],on=i===st.cur&&!st.over;
   if(isR(g.mode)||g.mode==='kil'){
-    const big=g.mode==='kil'?st.lives[i]:st.sc[i],meta=g.mode==='kil'?(st.lives[i]<=0?'pudonnut':`D${st.num[i]}${PHONE.matches?'':` · ${st.lives[i]===1?'1 elämä':st.lives[i]+' elämää'}`}${st.kl[i]?' · tappaja':''}`):st.out[i]?'pudonnut':`${ps.hits} osumaa`;
-    return`<div class="card${on?' on':''}${(g.mode==='kil'?st.lives[i]<=0:st.out[i])?' dead':''}"><div class="nm">${esc(p.name)}</div><div class="big">${big}</div><div class="row">${g.mode==='kil'?`<span class="lg" aria-hidden="true">${[0,1,2].map(k=>`<i class="${k<st.lives[i]?'w':''}"></i>`).join('')}</span>`:''}<span class="meta">${meta}</span></div></div>`}
+    const big=g.mode==='kil'?st.lives[i]:st.sc[i],meta=g.mode==='kil'?(st.lives[i]<=0?'pudonnut':`D${st.num[i]}${PHONE.matches?'':` · ${st.lives[i]===1?'1 elämä':st.lives[i]+' elämää'}`}${st.kl[i]?' · tappaja':''}`):st.out[i]?'pudonnut':'';
+    return`<div class="card${on?' on':''}${(g.mode==='kil'?st.lives[i]<=0:st.out[i])?' dead':''}"><div class="nm">${esc(p.name)}</div><div class="big">${big}</div><div class="row">${g.mode==='kil'?`<span class="lg" aria-hidden="true">${[0,1,2].map(k=>`<i class="${k<st.lives[i]?'w':''}"></i>`).join('')}</span>`:''}${meta?`<span class="meta">${meta}</span>`:''}</div>${isR(g.mode)&&!st.out[i]?cStats(g,st,i):''}</div>`}
   const big=g.mode==='x01'?st.rem[i]:g.mode==='co'?`${ps.co}/${ps.att}`:(st.tg[i]===25?'Bull':st.tg[i]);
-  const meta=g.mode==='x01'?`ka ${f1(avg(ps))}${p.start?` · tasoitus ${p.start}`:''}`:g.mode==='co'?'lopetusta':`${ps.hits} osumaa`;
-  const bar=g.mode==='x01'?`<i class="pb" style="--k:${(1-st.rem[i]/(p.start||g.o.start)).toFixed(3)}"></i>`:'';
-  return`<div class="card${on?' on':''}"><div class="nm">${esc(p.name)}</div><div class="big">${big}</div><div class="row">${legDots(g,st,i)}<span class="meta">${meta}</span></div>${bar}</div>`;
+    const bar=g.mode==='x01'?`<i class="pb" style="--k:${(1-st.rem[i]/(p.start||g.o.start)).toFixed(3)}"></i>`:'';
+  return`<div class="card${on?' on':''}"><div class="nh"><div class="nm">${esc(p.name)}</div>${p.start?`<span class="meta" title="Tasoitettu aloitus">${p.start}</span>`:''}${legDots(g,st,i)}</div><div class="big">${big}</div>${g.mode==='co'?'<div class="row"><span class="meta">lopetusta</span></div>':cStats(g,st,i)}${bar}</div>`;
 }
 const MK=['','<svg class="mk" viewBox="0 0 28 28"><path d="M7 21L21 7"/></svg>','<svg class="mk" viewBox="0 0 28 28"><path d="M7 21L21 7M7 7l14 14"/></svg>','<svg class="mk" viewBox="0 0 28 28"><circle cx="14" cy="14" r="11.5"/><path d="M9 19L19 9M9 9l10 10"/></svg>'];
 function crTable(g,st){
@@ -1367,7 +1394,7 @@ function crTable(g,st){
 function lastLine(g,st){
   const r=st.last;if(!r)return'';
   const what=g.mode==='kil'?(r.score?`vei ${r.score===1?'elämän':r.score+' elämää'}`:'ei osumaa'):isR(g.mode)?(r.win?'Shanghai!':r.halved?'puolitti pisteensä':(r.score>=0?'+':'')+r.score+(r.out?', putosi':'')):r.bust?'yli':g.mode==='co'?(r.hit?`lopetti ${r.score}`:'ei lopetusta'):g.mode==='x01'?r.score:g.mode==='cricket'?`${r.score} merkintää`:`${r.score} osumaa`;
-  return`<p class="last">${PHONE.matches?"Edellinen":"Edellinen vuoro"}: ${esc(g.players[r.p].name)} ${what} · ${r.darts.map(lab).join(' ')}</p>`;
+  return`<p class="last">${PHONE.matches?"Edellinen":"Edellinen vuoro"}: ${esc(g.players[r.p].name)} ${what}${r.tot?'':' · '+r.darts.map(lab).join(' ')}</p>`;
 }
 function turnPanel(g,st){
   if(st.over)return`<div class="turn"><div class="who"><b>${g.players.length>1?esc(g.players[st.winner].name)+' voitti ottelun':'Peli päättyi'}</b></div><p class="mute">Voit katsoa yhteenvedon tai perua viimeisen tikan.</p><div class="row"><button class="btn lt" data-act="summary">Näytä yhteenveto</button></div></div>`;
@@ -1392,11 +1419,42 @@ function turnPanel(g,st){
     else{lbl='Tappaja · osu vastustajan tuplaan';main=st.num.map((n,i)=>i!==p&&st.lives[i]>0?'D'+n:'').filter(Boolean).join(' ')}
   }else if(g.mode==='cricket'){lbl='Pisteet';main=st.pts[st.cur];tot=t.length?st.tMk:0}
   else{lbl='Kohde';const tg=st.tg[st.cur];main=tg===25?'Bull':tg;tot=t.length?st.tH:0}
-  const slots=[0,1,2].map(i=>t[i]?`<div class="slot ${!t[i].s?'s0':t[i].m===3||t[i].s===25&&t[i].m===2?'s3':t[i].m===2||t[i].s===25?'s2':'s1'}">${lab(t[i])}</div>`:`<div class="slot e${i===t.length?' nx':''}" aria-label="Tikka ${i+1}"><svg viewBox="0 0 40 14" aria-hidden="true"><path d="M1 7h12M13 5h12v4H13zM25 7h5M28 7l5-5h6l-3 5 3 5h-6z"/></svg></div>`).join('');
+  const tt=inp()==='total'&&p.bot==null;let ti;
+  if(tt&&S.tv){ti=totInfo(g,totBase(st));hint=ti.err?`<span class="warn">${ti.err}</span>`:ti.bust?'<span class="warn">Yli, pisteet eivät muutu</span>':ti.left?`<span class="mute">Jää</span><b>${ti.left}</b>`:'<span class="mute">Peli poikki!</span>'}
+  const tv=tt&&(!t.length||S.tv);
+  const slots=tv?`<div class="slot tv${S.tv?'':' e'}" aria-label="Vuoron pisteet">${S.tv||'Syötä vuoron pisteet'}</div>`:[0,1,2].map(i=>t[i]?`<div class="slot ${!t[i].s?'s0':t[i].m===3||t[i].s===25&&t[i].m===2?'s3':t[i].m===2||t[i].s===25?'s2':'s1'}">${lab(t[i])}</div>`:`<div class="slot e${i===t.length?' nx':''}" aria-label="Tikka ${i+1}"><svg viewBox="0 0 40 14" aria-hidden="true"><path d="M1 7h12M13 5h12v4H13zM25 7h5M28 7l5-5h6l-3 5 3 5h-6z"/></svg></div>`).join('');
   return`<div class="turn" aria-live="polite"><div class="who"><b>${esc(p.name)}</b><span class="mute">${g.o.legs>1?`Legi ${st.leg+1} · `:''}${p.bot==='h'?'haamu heittää…':p.bot!=null?'botti heittää…':'heittovuorossa'}</span></div>
   <div class="lbl">${lbl}</div><div class="rem">${main}</div>
-  <div class="slots">${slots}<div class="sum"><small>${g.mode==='kil'?'Elämiä':isR(g.mode)?'Pisteet':g.mode==='x01'||g.mode==='co'?'Vuoro':g.mode==='cricket'?'Merk.':'Osumat'}</small><b>${tot}</b></div></div>
+  <div class="slots">${slots}<div class="sum"${tv?' hidden':''}><small>${g.mode==='kil'?'Elämiä':isR(g.mode)?'Pisteet':g.mode==='x01'||g.mode==='co'?'Vuoro':g.mode==='cricket'?'Merk.':'Osumat'}</small><b>${tot}</b></div></div>
   <div class="co">${hint}</div>${lastLine(g,st)}</div>`;
+}
+/* Syöttötapa: board, keys tai total. Pistemäärä sopii vain X01:een, muissa peleissä tarvitaan yksittäiset osumat. */
+const inp=()=>S.input==='total'&&S.game&&S.game.mode!=='x01'?'keys':S.input;
+const INP=[['keys','Numeronäppäimet','tikka kerrallaan'],['board','Taulu','napauta osumakohtaa'],['total','Vuoron pisteet','koko vuoro kerralla']];
+let TOTS=null;
+function totOk(v,din){
+  if(!TOTS){const V=[0,...ALL.map(val)],D2=ALL.filter(d=>d.m===2).map(val),a=new Set,b=new Set([0]);
+    V.forEach(x=>V.forEach(y=>{V.forEach(z=>a.add(x+y+z));D2.forEach(z=>b.add(x+y+z))}));TOTS=[a,b]}
+  return TOTS[din?1:0].has(v);
+}
+/* Tarkistaa syötetyn luvun: err = ei voi kirjata, bust = yli, left = jäljelle jäävä. */
+function totInfo(g,st){
+  if(!S.tv)return{err:' '};
+  const v=+S.tv,out=g.o.out,left=st.tRemNow-v;
+  if(!totOk(v,!st.inNow))return{v,err:st.inNow?`${v} ei onnistu kolmella tikalla`:`${v} ei onnistu tuplalla aloittaen`};
+  if(left<0||(left===1&&out!=='single'))return{v,bust:true};
+  if(!left){const n=[1,2,3].filter(k=>checkout(v,k,out));return n.length?{v,left,n}:{v,err:`${v} ei ole lopetus`}}
+  return{v,left};
+}
+/* Vuoron alkutilanne, vaikka kamera olisi jo kirjannut osan tikoista. */
+function totBase(st){if(!st.inn)return st;const c=st.cur,t=st.turn.length;st.tRemNow=t?st.tRem:st.rem[c];st.inNow=t?st.tIn:st.inn[c];return st}
+function totPut(v,n){
+  const g=S.game,st=S.st;if(!g||!st||st.over||isBotTurn())return;
+  g.darts.length-=st.turn.length;S.dlg=null;throwDart({s:0,m:0,t:v,n});
+}
+function totpad(){
+  const i=S.st.over||isBotTurn()?{err:' '}:totInfo(S.game,S.st);
+  return`<div class="kp kpt" role="group" aria-label="Vuoron pistemäärä">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="tdig" data-v="${n}">${n}</button>`).join('')}<button class="ms" data-act="tdel" ${S.tv?'':'disabled'}>Pyyhi</button><button data-act="tdig" data-v="0">0</button><button class="ok" data-act="tok" ${i.err?'disabled':''}>${i.bust?'Yli':i.left===0?'Lopetus':'Kirjaa'}</button></div>`;
 }
 function keypad(){
   const pre=S.mod===3?'T':S.mod===2?'D':'';
@@ -1407,18 +1465,19 @@ function keypad(){
 function vGame(){
   const g=S.game,st=replay(g);S.st=st;
   const pn=st.turn.length?pins(st.turn):st.last?pins(st.last.darts,true):'';
-  const inp=S.input==='keys'?keypad():board('board',pn);
+  const im=inp();totBase(st);
+  const pad=im==='total'?totpad():im==='keys'?keypad():board('board',pn),tf=im==='total'&&!st.turn.length;
   const ph=PHONE.matches,np=g.players.length;
   return`<div class="wrap game m-${g.mode}">
-  <section class="pl" aria-label="Pelaajat">${g.mode==='cricket'?crTable(g,st):`<div class="cards" style="--n:${np>4?Math.ceil(np/2):np}">${g.players.map((_,i)=>card(g,st,i)).join('')}</div>`}</section>
+  <section class="pl" aria-label="Pelaajat">${g.mode==='cricket'?crTable(g,st):`<div class="cards${np>4?' two':''}" style="--n:${np>4?Math.ceil(np/2):np}">${g.players.map((_,i)=>card(g,st,i)).join('')}</div>`}</section>
   <section class="tu">${turnPanel(g,st)}${vTalk(st)}</section>
-  <section class="in">${inp}</section>
+  <section class="in">${pad}</section>
   <section class="ct"><div class="ctrl">
     <button class="btn" data-act="undo" ${g.darts.length?'':'disabled'}>${ph?'Peru':'Peru tikka'}</button>
-    ${st.over?'':(ph&&S.input==='keys'?'':'<button class="btn" data-act="miss">Ohi</button>')+'<button class="btn" data-act="endturn">Vuoro valmis</button>'}
-    <button class="btn" data-act="inputt">${ph?(S.input==='keys'?'Taulu':'Numerot'):S.input==='keys'?'Syötä taululta':'Syötä näppäimillä'}</button>
+    ${st.over||tf?'':(ph&&im!=='board'?'':'<button class="btn" data-act="miss">Ohi</button>')+'<button class="btn" data-act="endturn">Vuoro valmis</button>'}
+    <button class="btn" data-act="inputt">Syöttötapa</button>
     <button class="btn" data-act="${ph?'menu':'quit'}">${ph?'Valikko':'Lopeta peli'}</button></div>
-    <p class="mute sm hint">${S.input==='board'?'Napauta taulua kohdasta, johon tikka osui. Napautus taulun ulkopuolelle on ohi.':'Valitse tarvittaessa ensin tupla tai tripla, sitten numero.'} Ctrl+Z perii viimeisen tikan.</p>
+    <p class="mute sm hint">${im==='total'?'Kirjoita koko vuoron pisteet näppäimistöllä ja paina Enter.':im==='board'?'Napauta taulua kohdasta, johon tikka osui. Napautus taulun ulkopuolelle on ohi.':'Valitse tarvittaessa ensin tupla tai tripla, sitten numero.'} Ctrl+Z peruu viimeisen kirjauksen.</p>
     ${CAM.on?`<div class="camsm">${CAM.u.filter(u=>u.on).map(u=>`<canvas class="camc" id="camc${u.i}" aria-label="Kameran ${u.i+1} kuva"></canvas>`).join('')}<div><b>Kamera</b><p id="camst" class="mute sm" aria-live="polite">${esc(CAM.status)}</p><p class="mute sm">${CAM.cfg.use?'Väärän tunnistuksen korjaat: Peru tikka ja oikea kohta taulusta.':'Kamera ei syötä peliin (asetus pois).'}</p></div></div>`:''}
   </section></div>`;
 }
@@ -1463,7 +1522,7 @@ function vCam(){
 
 function statRows(mode){
   const L=['Legit',ps=>ps.legs],B=['Paras legi (tikkaa)',ps=>ps.best||'–'];
-  if(mode==='x01')return[L,['Keskiarvo (3 tikkaa)',ps=>f1(avg(ps))],['9 ensimmäistä',ps=>f1(ps.f9d?ps.f9p/ps.f9d*3:NaN)],['Lopetus-%',ps=>ps.dad?Math.round(ps.co/ps.dad*100)+' %':'–'],['Paras lopetus',ps=>ps.hiCo||'–'],['180',ps=>ps.t180],['140–179',ps=>ps.t140],['100–139',ps=>ps.t100],B];
+  if(mode==='x01')return[L,['Keskiarvo (3 tikkaa)',ps=>f1(avg(ps))],['9 ensimmäistä',ps=>f1(ps.f9d?ps.f9p/ps.f9d*3:NaN)],['Lopetus-%',ps=>ps.dad?Math.round(ps.cok/ps.dad*100)+' %':'–'],['Paras lopetus',ps=>ps.hiCo||'–'],['180',ps=>ps.t180],['140–179',ps=>ps.t140],['100–139',ps=>ps.t100],B];
   if(mode==='co')return[['Lopetukset',ps=>`${ps.co}/${ps.att}`],['Onnistumis-%',ps=>ps.att?Math.round(ps.co/ps.att*100)+' %':'–'],['Tikkaa per lopetus',ps=>f1(ps.co?ps.dsucc/ps.co:NaN)],['Tuplaprosentti',ps=>ps.dad?Math.round(ps.co/ps.dad*100)+' %':'–'],['Suurin lopetus',ps=>ps.hiCo||'–']];
   if(mode==='bob'||mode==='sh'||mode==='hi')return[['Loppupisteet',ps=>ps.fin??'–'],['Osumat',ps=>ps.hits],['Tikkoja',ps=>ps.darts],['Osuma-%',ps=>ps.darts?Math.round(ps.hits/ps.darts*100)+' %':'–']];
   if(mode==='kil')return[['Viedyt elämät',ps=>ps.kills||0],['Elämiä jäljellä',ps=>ps.left??'–'],['Tikkoja',ps=>ps.darts]];
@@ -1488,6 +1547,8 @@ function dialog(){
   if(!d)return legPending()?(st.over?summary(g,st):legDlg(g,st)):'';
   if(d.t==='summary'&&g&&st)return summary(g,st);
   if(d.t==='menu')return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Valikko</h2><p>Peli jää talteen, kun käyt muualla. Palaat siihen Peli-napista.</p><div class="row"><button class="btn lt" data-act="x">Jatka peliä</button><button class="btn" data-act="nav-stats">Tilastot</button><button class="btn" data-act="nav-cam">Kamera</button><button class="btn" data-act="quit">Lopeta peli</button></div></div>`;
+  if(d.t==='inp'&&g)return dlgBox('Syöttötapa',`<div class="pick">${INP.map(([k,n,x])=>{const no=k==='total'&&g.mode!=='x01';return`<button data-act="input" data-v="${k}" aria-pressed="${inp()===k}" ${no?'disabled':''}><b>${n}</b><span>${no?'vain X01-peleissä':x}</span></button>`}).join('')}</div><div class="row"><button class="btn" data-act="x">Sulje</button></div>`);
+  if(d.t==='cod')return dlgBox('Lopetus '+d.v,`<p>Monennella tikalla peli meni poikki?</p><div class="row">${d.n.map(k=>`<button class="btn lt" data-act="codn" data-v="${k}">${k}. tikalla</button>`).join('')}<button class="btn" data-act="x">Peruuta</button></div>`);
   if(d.t==='newp')return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Uusi pelaaja</h2><p class="mute sm">Tallennetulle pelaajalle kertyy tilastot. Vieraalle ei.</p><form id="newp" class="newp"><label for="pname" class="vh">Uuden pelaajan nimi</label><input id="pname" maxlength="24" placeholder="Nimi" autocomplete="off" enterkeyhint="done"><button class="btn lt">Tallenna</button><button class="btn" type="button" data-act="x">Peruuta</button></form></div>`;
   if(d.t==='bot'){const gh=D.players.map(p=>({p,f:playerProfile(p.id)})).filter(x=>x.f);
     return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Lisää vastustaja</h2><h3 class="dh3">Botti</h3><div class="pick">${LV.map((l,i)=>`<button data-act="addbot" data-v="${i}"><b>${l.n}</b><span>keskiarvo n. ${l.avg}</span></button>`).join('')}</div>
@@ -1507,7 +1568,7 @@ function vStats(){
   const A={};D.players.forEach(p=>A[p.id]={p,games:0,wins:0,pts:0,darts:0,t180:0,hiCo:0,co:0,dad:0,bestAvg:NaN,xa:[],cm:0,cd:0,kc:0,ka:0});
   games.forEach(g=>{let st;try{st=replay(g)}catch(e){return}
     g.players.forEach((pp,i)=>{const a=A[pp.id];if(!a)return;const ps=st.ps[i];a.games++;if(st.winner===i)a.wins++;
-      if(g.mode==='x01'&&ps.darts){a.pts+=ps.pts;a.darts+=ps.darts;a.t180+=ps.t180;a.hiCo=Math.max(a.hiCo,ps.hiCo);a.co+=ps.co;a.dad+=ps.dad;const v=avg(ps);a.xa.push(v);if(!(a.bestAvg>=v))a.bestAvg=v}
+      if(g.mode==='x01'&&ps.darts){a.pts+=ps.pts;a.darts+=ps.darts;a.t180+=ps.t180;a.hiCo=Math.max(a.hiCo,ps.hiCo);a.co+=ps.cok;a.dad+=ps.dad;const v=avg(ps);a.xa.push(v);if(!(a.bestAvg>=v))a.bestAvg=v}
       if(g.mode==='cricket'){a.cm+=ps.marks;a.cd+=ps.darts}
       if(g.mode==='co'){a.kc+=ps.co;a.ka+=ps.att}})});
   const cards=D.players.slice().sort((a,b)=>a.name.localeCompare(b.name,'fi')).map(p=>{const a=A[p.id],tr=a.xa.slice(0,10).reverse(),mx=Math.max(...tr,1);
@@ -1614,7 +1675,7 @@ function vHeat(games){
     st.turns.forEach(t=>{
       if(t.p!==i)return;
       if(H.f==='score'&&!(g.mode==='x01'&&t.rb>170))return;
-      t.darts.forEach(d=>{if(d.x!=null)pts.push({x:d.x,y:d.y,cam:!!d.cam});else noPos++});
+      t.darts.forEach(d=>{if(d.x!=null)pts.push({x:d.x,y:d.y,cam:!!d.cam});else noPos+=d.n||1});
     });
   });
   const cam=pts.filter(p=>p.cam).length;
@@ -1660,6 +1721,7 @@ function render(){
 
 /* ---------- toiminnot ---------- */
 function afterChange(speak){
+  S.tv='';
   const g=S.game,st=replay(g);S.st=st;
   if(st.over){g.end=Date.now();g.winner=st.winner;saveGame(g);LS.set('darts.cur',null)}
   else LS.set('darts.cur',g);
@@ -1706,7 +1768,7 @@ function act(a,b){
     case'dlgbot':S.dlg={t:'bot'};break;
     case'dlgnew':S.dlg={t:'newp'};break;
     case'caller':S.caller=v;if(v!=='off')say(v==='en'?'Game on!':'Peli alkaa!',['start']);break;
-    case'input':S.input=v;break;
+    case'input':S.input=v;S.tv='';if(S.view==='game')S.dlg=null;break;
     case'add':if(S.sel.length<8)S.sel.push({id:b.dataset.id});break;
     case'addbot':{if(S.sel.length>=8)break;const l=LV[+v],same=S.sel.filter(s=>s.bot===+v).length;S.sel.push({id:'bot-'+nid(),guest:true,bot:+v,name:'Botti '+l.n+(same?' '+(same+1):'')});S.dlg=null;break}
     case'addghost':{if(S.sel.length>=8)break;const p=D.players.find(x=>x.id===b.dataset.id),f=p&&playerProfile(p.id);if(!f)break;
@@ -1718,7 +1780,7 @@ function act(a,b){
     case'go':{const pl=selList();if(!pl.length)return;
       const hs=o.mode==='x01'&&o.hc?hcStarts(pl,o.start):[];
       S.game={id:nid(),mode:o.mode,o:newOpts(o),players:pl.map((p,i)=>({id:p.id,name:p.name,guest:!!p.guest,...(p.bot!=null?{bot:p.bot,sg:p.sg,bx:p.bx,by:p.by}:{}),...(hs[i]&&hs[i]!==o.start?{start:hs[i]}:{})})),darts:[],start:Date.now()};
-      S.view='game';S.ack=-1;S.dlg=null;S.resume=null;S.mod=1;LS.set('darts.cur',S.game);
+      S.view='game';S.ack=-1;S.dlg=null;S.resume=null;S.mod=1;S.tv='';LS.set('darts.cur',S.game);
       if(o.mode==='x01')say(S.caller==='en'?`${pl[0].name} to throw first. Game on!`:`${pl[0].name} aloittaa. Peli alkaa!`,['start']);break}
     case'resume':S.game=S.resume;S.resume=null;S.view='game';S.ack=-1;break;
     case'drop':S.resume=null;LS.set('darts.cur',null);break;
@@ -1734,12 +1796,18 @@ function act(a,b){
     case'ack':S.ack=S.game?S.game.darts.length:-1;break;
     case'summary':S.dlg={t:'summary'};break;
     case'close':S.dlg=null;S.ack=S.game?S.game.darts.length:-1;break;
-    case'rematch':{const g=S.game;if(!g)return;S.game={id:nid(),mode:g.mode,o:newOpts(g.o),players:g.players.slice(1).concat(g.players.slice(0,1)),darts:[],start:Date.now()};S.dlg=null;S.ack=-1;S.mod=1;LS.set('darts.cur',S.game);break}
+    case'rematch':{const g=S.game;if(!g)return;S.game={id:nid(),mode:g.mode,o:newOpts(g.o),players:g.players.slice(1).concat(g.players.slice(0,1)),darts:[],start:Date.now()};S.dlg=null;S.ack=-1;S.mod=1;S.tv='';LS.set('darts.cur',S.game);break}
     case'newgame':S.game=null;S.st=null;S.dlg=null;S.view='setup';break;
     case'menu':S.dlg={t:'menu'};break;
     case'quit':if(S.st&&S.st.over){S.game=null;S.st=null;S.view='setup'}else S.dlg={t:'quit'};break;
     case'quitok':S.game=null;S.st=null;S.dlg=null;S.view='setup';LS.set('darts.cur',null);break;
-    case'inputt':S.input=S.input==='keys'?'board':'keys';break;
+    case'inputt':S.dlg={t:'inp'};break;
+    case'tdig':{if(!S.st||S.st.over||isBotTurn()||legPending())return;const n=String(+((S.tv||'')+v));if(+n>180)return;S.tv=n;break}
+    case'tdel':S.tv=(S.tv||'').slice(0,-1);break;
+    case'tok':{const g=S.game,st=S.st;if(!g||!st||st.over||isBotTurn()||legPending()||inp()!=='total')return;const i=totInfo(g,totBase(st));if(i.err)return;
+      if(i.left===0&&i.n.length>1){S.dlg={t:'cod',v:i.v,n:i.n};break}
+      totPut(i.v,i.left===0?i.n[0]:3);return}
+    case'codn':{const d=S.dlg;if(!d||d.t!=='cod')return;totPut(d.v,+v);return}
     case'ren':S.dlg={t:'ren',id:b.dataset.id};break;
     case'delp':S.dlg={t:'delp',id:b.dataset.id};break;
     case'delpok':{const id=S.dlg&&S.dlg.id;if(id){del('player',id);S.sel=S.sel.filter(s=>s.id!==id)}S.dlg=null;break}
@@ -1770,7 +1838,12 @@ document.addEventListener('submit',e=>{
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&S.dlg){act('x',{dataset:{}});return}
-  if(S.view==='game'&&S.game&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&document.activeElement?.tagName!=='INPUT'){e.preventDefault();act('undo',{dataset:{}})}
+  if(S.view==='game'&&S.game&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&document.activeElement?.tagName!=='INPUT'){e.preventDefault();act('undo',{dataset:{}});return}
+  if(S.view==='game'&&S.game&&!S.dlg&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&inp()==='total'){
+    if(/^[0-9]$/.test(e.key))act('tdig',{dataset:{v:e.key}});
+    else if(e.key==='Backspace')act('tdel',{dataset:{}});
+    else if(e.key==='Enter'&&(!document.activeElement||document.activeElement===document.body)){e.preventDefault();act('tok',{dataset:{}})}
+  }
 });
 
 document.addEventListener('pointerdown',e=>{
