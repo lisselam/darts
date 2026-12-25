@@ -199,6 +199,16 @@ th{font-weight:600;color:var(--mute)}
 .figs b{font:700 32px/1 "Barlow Condensed",sans-serif}
 .figs small{color:var(--mute);font-size:13px}
 .figs .hl b{color:var(--red)}
+.tons{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.tons h4{margin:0 0 10px;font-size:15px}
+.tons .tb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tons .tb div{display:flex;flex-direction:column}
+.tons .tb b{font:700 28px/1 "Barlow Condensed",sans-serif}
+.tons small{color:var(--mute);font-size:13px}
+.tons ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0}
+.tons li{border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:14px;color:var(--mute)}
+.tons li b{color:var(--ink)}
+.tons li.mx{border-color:var(--red)}
 .trend{display:flex;align-items:flex-end;gap:4px;height:64px;margin-top:16px;border-bottom:1px solid var(--line)}
 .trend i{flex:1;background:var(--sis);border-radius:3px 3px 0 0;min-height:2px}
 .heat{display:grid;gap:clamp(16px,3vw,40px);align-items:start;margin-top:14px}
@@ -1589,21 +1599,28 @@ function dialog(){
   return'';
 }
 
+const tonN=(t,lo,hi)=>Object.keys(t).reduce((n,k)=>n+(+k>=lo&&+k<=hi?t[k]:0),0);
+function vTons(t){
+  const L=Object.keys(t).map(Number).sort((a,b)=>b-a);if(!L.length)return'';
+  return`<div class="tons"><h4>100 pistettä tai enemmän</h4><div class="tb">${[['100–139',100,139],['140–179',140,179],['180',180,180]].map(([l,a,b])=>`<div><b>${tonN(t,a,b)}</b><small>${l}</small></div>`).join('')}</div>
+    <ul>${L.map(k=>`<li${k===180?' class="mx"':''}><b>${k}</b> × ${t[k]}</li>`).join('')}</ul></div>`;
+}
 function vStats(){
   const games=D.games.slice().sort((a,b)=>(b.end||0)-(a.end||0));
-  const A={};D.players.forEach(p=>A[p.id]={p,games:0,wins:0,pts:0,darts:0,t180:0,hiCo:0,co:0,dad:0,bestAvg:NaN,xa:[],cm:0,cd:0,kc:0,ka:0});
+  const A={};D.players.forEach(p=>A[p.id]={p,games:0,wins:0,pts:0,darts:0,tons:{},hiCo:0,co:0,dad:0,bestAvg:NaN,xa:[],cm:0,cd:0,kc:0,ka:0});
   games.forEach(g=>{let st;try{st=replay(g)}catch(e){return}
     g.players.forEach((pp,i)=>{const a=A[pp.id];if(!a)return;const ps=st.ps[i];a.games++;if(st.winner===i)a.wins++;
-      if(g.mode==='x01'&&ps.darts){a.pts+=ps.pts;a.darts+=ps.darts;a.t180+=ps.t180;a.hiCo=Math.max(a.hiCo,ps.hiCo);a.co+=ps.cok;a.dad+=ps.dad;const v=avg(ps);a.xa.push(v);if(!(a.bestAvg>=v))a.bestAvg=v}
+      if(g.mode==='x01'&&ps.darts){a.pts+=ps.pts;a.darts+=ps.darts;st.turns.forEach(t=>{if(t.p===i&&t.score>=100)a.tons[t.score]=(a.tons[t.score]||0)+1});a.hiCo=Math.max(a.hiCo,ps.hiCo);a.co+=ps.cok;a.dad+=ps.dad;const v=avg(ps);a.xa.push(v);if(!(a.bestAvg>=v))a.bestAvg=v}
       if(g.mode==='cricket'){a.cm+=ps.marks;a.cd+=ps.darts}
       if(g.mode==='co'){a.kc+=ps.co;a.ka+=ps.att}})});
   const cards=D.players.slice().sort((a,b)=>a.name.localeCompare(b.name,'fi')).map(p=>{const a=A[p.id],tr=a.xa.slice(0,10).reverse(),mx=Math.max(...tr,1);
     return`<article class="pc"><h3>${esc(p.name)}</h3>
     <div class="figs"><div class="hl"><b>${f1(a.darts?a.pts/a.darts*3:NaN)}</b><small>X01-keskiarvo</small></div><div><b>${a.games?`${a.wins}/${a.games}`:'–'}</b><small>Voitot / pelit</small></div>
     <div><b>${f1(a.bestAvg)}</b><small>Paras pelin keskiarvo</small></div><div><b>${a.hiCo||'–'}</b><small>Paras lopetus</small></div>
-    <div><b>${a.t180}</b><small>180:t</small></div><div><b>${a.dad?Math.round(a.co/a.dad*100)+' %':'–'}</b><small>Lopetus-%</small></div>
+    <div><b>${tonN(a.tons,100,180)}</b><small>Vuorot 100+</small></div><div><b>${a.dad?Math.round(a.co/a.dad*100)+' %':'–'}</b><small>Lopetus-%</small></div>
     <div><b>${f1(a.cd?a.cm/a.cd*3:NaN)}</b><small>Cricket MPR</small></div>
     <div><b>${a.ka?Math.round(a.kc/a.ka*100)+' %':'–'}</b><small>Lopetustreeni${a.ka?` (${a.kc}/${a.ka})`:''}</small></div></div>
+    ${vTons(a.tons)}
     ${tr.length>1?`<div class="trend" role="img" aria-label="Keskiarvo viimeisimmissä X01-peleissä: ${tr.map(f1).join(', ')}">${tr.map(v=>`<i style="height:${Math.max(3,v/mx*100)}%" title="${f1(v)}"></i>`).join('')}</div><p class="mute sm">Keskiarvo ${tr.length} viimeisimmässä X01-pelissä</p>`:''}
     <div class="row" style="margin-top:12px"><button class="btn" data-act="ren" data-id="${esc(p.id)}">Nimeä</button>${canDel()?`<button class="btn" data-act="delp" data-id="${esc(p.id)}">Poista</button>`:''}</div></article>`}).join('');
   const hist=games.slice(0,60).map(g=>`<tr><td>${g.end?new Date(g.end).toLocaleDateString('fi-FI'):''}</td><td>${esc(modeName(g))}</td><td>${esc(g.players.map(p=>p.name).join(', '))}</td><td>${g.winner>=0&&g.players[g.winner]?esc(g.players[g.winner].name):'–'}</td><td class="n">${canDel()?`<button class="btn" data-act="delg" data-id="${esc(g.id)}" aria-label="Poista peli">Poista</button>`:''}</td></tr>`).join('');
