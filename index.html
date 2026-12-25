@@ -1300,8 +1300,9 @@ function voHeard(alts){
   if(p.end&&!closed){VO.msg='Vuoro valmis.';act('endturn',{dataset:{}})}
 }
 function vTalk(st){
-  if(!SR||st.over)return'';
-  return`<div class="talk"><button class="btn" data-act="talk" aria-pressed="${VO.on}">${VO.on?'Lopeta kuuntelu':'Syötä puhumalla'}</button><p id="vost" class="mute sm" aria-live="polite">${esc(VO.msg||'Selain lähettää puheen omaan palveluunsa tunnistettavaksi.')}</p></div>`;
+  /* Rivi näkyy vain kuuntelun aikana tai kun kuuntelu loppui virheeseen. Käynnistys on Syöttötapa-valikossa. */
+  if(!SR||st.over||!VO.on&&!VO.msg)return'';
+  return`<div class="talk"><button class="btn" data-act="${VO.on?'talk':'talkx'}">${VO.on?'Lopeta kuuntelu':'Selvä'}</button><p id="vost" class="mute sm" aria-live="polite">${esc(VO.msg)}</p></div>`;
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&VO.on)voOff('Kuuntelu lopetettiin, kun sivu meni taustalle.')});
 
@@ -1547,7 +1548,7 @@ function dialog(){
   if(!d)return legPending()?(st.over?summary(g,st):legDlg(g,st)):'';
   if(d.t==='summary'&&g&&st)return summary(g,st);
   if(d.t==='menu')return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Valikko</h2><p>Peli jää talteen, kun käyt muualla. Palaat siihen Peli-napista.</p><div class="row"><button class="btn lt" data-act="x">Jatka peliä</button><button class="btn" data-act="nav-stats">Tilastot</button><button class="btn" data-act="nav-cam">Kamera</button><button class="btn" data-act="quit">Lopeta peli</button></div></div>`;
-  if(d.t==='inp'&&g)return dlgBox('Syöttötapa',`<div class="pick">${INP.map(([k,n,x])=>{const no=k==='total'&&g.mode!=='x01';return`<button data-act="input" data-v="${k}" aria-pressed="${inp()===k}" ${no?'disabled':''}><b>${n}</b><span>${no?'vain X01-peleissä':x}</span></button>`}).join('')}</div><div class="row"><button class="btn" data-act="x">Sulje</button></div>`);
+  if(d.t==='inp'&&g)return dlgBox('Syöttötapa',`<div class="pick">${INP.map(([k,n,x])=>{const no=k==='total'&&g.mode!=='x01';return`<button data-act="input" data-v="${k}" aria-pressed="${inp()===k}" ${no?'disabled':''}><b>${n}</b><span>${no?'vain X01-peleissä':x}</span></button>`}).join('')}${SR&&st&&!st.over?`<button data-act="talk" aria-pressed="${VO.on}"><b>${VO.on?'Lopeta kuuntelu':'Syötä puhumalla'}</b><span>${VO.on?'kuuntelu päällä':'sano tikat ääneen'}</span></button>`:''}</div>${SR&&st&&!st.over?'<p class="mute sm">Puhesyöttö toimii muiden tapojen rinnalla. Selain lähettää puheen omaan palveluunsa tunnistettavaksi.</p>':''}<div class="row"><button class="btn" data-act="x">Sulje</button></div>`);
   if(d.t==='cod')return dlgBox('Lopetus '+d.v,`<p>Monennella tikalla peli meni poikki?</p><div class="row">${d.n.map(k=>`<button class="btn lt" data-act="codn" data-v="${k}">${k}. tikalla</button>`).join('')}<button class="btn" data-act="x">Peruuta</button></div>`);
   if(d.t==='newp')return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Uusi pelaaja</h2><p class="mute sm">Tallennetulle pelaajalle kertyy tilastot. Vieraalle ei.</p><form id="newp" class="newp"><label for="pname" class="vh">Uuden pelaajan nimi</label><input id="pname" maxlength="24" placeholder="Nimi" autocomplete="off" enterkeyhint="done"><button class="btn lt">Tallenna</button><button class="btn" type="button" data-act="x">Peruuta</button></form></div>`;
   if(d.t==='bot'){const gh=D.players.map(p=>({p,f:playerProfile(p.id)})).filter(x=>x.f);
@@ -1763,7 +1764,8 @@ function act(a,b){
     case'legs':o.legs=+v;break;
     case'range':o.range=v;break;
     case'rounds':o.rounds=+v;break;
-    case'talk':voToggle();return;
+    case'talk':S.dlg=null;voToggle();return;
+    case'talkx':VO.msg='';break;
     case'fold':S.fold={...S.fold,[v]:!foldOn(v)};break;
     case'dlgbot':S.dlg={t:'bot'};break;
     case'dlgnew':S.dlg={t:'newp'};break;
