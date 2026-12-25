@@ -223,6 +223,25 @@ th{font-weight:600;color:var(--mute)}
 .pick button{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--p2);border:1px solid var(--line);padding:0 14px;min-height:48px;text-align:left}
 .pick b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pick span{color:var(--mute);font-size:14px;flex:none}
 .dlg .dh3{font-size:21px;color:var(--sis);margin-top:16px}
+/* Pelitilan värit: --c ja --l tulevat vuorossa olevalta pelaajalta, korteissa pelaajalta itseltään. Numeronäppäimet pysyvät neutraaleina. */
+.top{position:relative;z-index:1}
+.game{position:relative;isolation:isolate}
+.game::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(130% 62% at 50% 0,var(--c),transparent 78%);opacity:.42}
+.game .card{border-color:var(--c);border-top-width:3px;background:var(--p)}
+.game .card .big{color:var(--l)}
+.game .card.on{background:linear-gradient(155deg,var(--c) 35%,rgba(0,0,0,.28)),var(--c);border-color:var(--l);color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+.game .card.on .big{color:#fff}.game .card.on .meta,.game .card.on .cs dt{color:#fff}
+.game .card .pb::after,.game .lg i.w{background:var(--l)}.game .lg i.w{border-color:var(--l)}
+.game .card .pb{background:rgba(255,255,255,.13)}
+.game .card.on .pb::after,.game .card.on .lg i.w{background:#fff}.game .card.on .lg i.w{border-color:#fff}.game .card.on .pb{background:rgba(0,0,0,.3)}
+.game .turn{border-color:var(--c)}
+.game .turn .who b,.game .sum b,.game .co b{color:var(--l)}
+.game .slot.nx{box-shadow:inset 0 0 0 2px var(--l)}.game .slot.nx svg{color:var(--l)}
+.game .co .t{background:var(--c)}
+.game .btn.end{background:var(--c);border-color:var(--l);color:#fff}
+.game .cr th{border-top:3px solid var(--c)}.game .cr th:first-child{border-top-color:transparent}
+.game .cr th.on{background:var(--c);color:#fff}.game .cr th.on small{color:#fff}
+.game .cr td.pc1{color:var(--l)}
 /* Puhelin: Peli-välilehti yhdelle ruudulle, aloitusnappi aina näkyvissä. */
 @media(max-width:600px){
 .top{flex-wrap:wrap;gap:0 10px;padding:5px 12px}
@@ -1370,6 +1389,9 @@ function vSetup(){
   </div></div>`;
 }
 
+/* Pelaajien värit: [täyttö valkoiselle tekstille, vaalea sävy tummalle pohjalle]. Järjestys tunnisteen mukaan, jotta väri säilyy uusintaottelussa. */
+const PCOL=[['#c42b27','#ff8278'],['#1d63c4','#7db4ff'],['#157a42','#5fd394'],['#b04e08','#ffa45c'],['#7a3fc0','#c49bff'],['#0d7078','#5fd3dc'],['#b82a72','#ff8cc0'],['#7a6000','#e8c84a']];
+const pcol=(g,i)=>{const id=g.players[i].id,r=g.players.filter((p,j)=>p.id<id||p.id===id&&j<i).length,c=PCOL[r%8];return`--c:${c[0]};--l:${c[1]}`};
 function legDots(g,st,i){
   if(g.o.legs<2)return'';
   return`<span class="lg" aria-label="${st.legsWon[i]} legiä">${Array.from({length:g.o.legs},(_,k)=>`<i class="${k<st.legsWon[i]?'w':''}"></i>`).join('')}</span>`;
@@ -1383,17 +1405,17 @@ function card(g,st,i){
   const p=g.players[i],ps=st.ps[i],on=i===st.cur&&!st.over;
   if(isR(g.mode)||g.mode==='kil'){
     const big=g.mode==='kil'?st.lives[i]:st.sc[i],meta=g.mode==='kil'?(st.lives[i]<=0?'pudonnut':`D${st.num[i]}${PHONE.matches?'':` · ${st.lives[i]===1?'1 elämä':st.lives[i]+' elämää'}`}${st.kl[i]?' · tappaja':''}`):st.out[i]?'pudonnut':'';
-    return`<div class="card${on?' on':''}${(g.mode==='kil'?st.lives[i]<=0:st.out[i])?' dead':''}"><div class="nm">${esc(p.name)}</div><div class="big">${big}</div><div class="row">${g.mode==='kil'?`<span class="lg" aria-hidden="true">${[0,1,2].map(k=>`<i class="${k<st.lives[i]?'w':''}"></i>`).join('')}</span>`:''}${meta?`<span class="meta">${meta}</span>`:''}</div>${isR(g.mode)&&!st.out[i]?cStats(g,st,i):''}</div>`}
+    return`<div style="${pcol(g,i)}" class="card${on?' on':''}${(g.mode==='kil'?st.lives[i]<=0:st.out[i])?' dead':''}"><div class="nm">${esc(p.name)}</div><div class="big">${big}</div><div class="row">${g.mode==='kil'?`<span class="lg" aria-hidden="true">${[0,1,2].map(k=>`<i class="${k<st.lives[i]?'w':''}"></i>`).join('')}</span>`:''}${meta?`<span class="meta">${meta}</span>`:''}</div>${isR(g.mode)&&!st.out[i]?cStats(g,st,i):''}</div>`}
   const big=g.mode==='x01'?st.rem[i]:g.mode==='co'?`${ps.co}/${ps.att}`:(st.tg[i]===25?'Bull':st.tg[i]);
     const bar=g.mode==='x01'?`<i class="pb" style="--k:${(1-st.rem[i]/(p.start||g.o.start)).toFixed(3)}"></i>`:'';
-  return`<div class="card${on?' on':''}"><div class="nh"><div class="nm">${esc(p.name)}</div>${p.start?`<span class="meta" title="Tasoitettu aloitus">${p.start}</span>`:''}${legDots(g,st,i)}</div><div class="big">${big}</div>${g.mode==='co'?'<div class="row"><span class="meta">lopetusta</span></div>':cStats(g,st,i)}${bar}</div>`;
+  return`<div style="${pcol(g,i)}" class="card${on?' on':''}"><div class="nh"><div class="nm">${esc(p.name)}</div>${p.start?`<span class="meta" title="Tasoitettu aloitus">${p.start}</span>`:''}${legDots(g,st,i)}</div><div class="big">${big}</div>${g.mode==='co'?'<div class="row"><span class="meta">lopetusta</span></div>':cStats(g,st,i)}${bar}</div>`;
 }
 const MK=['','<svg class="mk" viewBox="0 0 28 28"><path d="M7 21L21 7"/></svg>','<svg class="mk" viewBox="0 0 28 28"><path d="M7 21L21 7M7 7l14 14"/></svg>','<svg class="mk" viewBox="0 0 28 28"><circle cx="14" cy="14" r="11.5"/><path d="M9 19L19 9M9 9l10 10"/></svg>'];
 function crTable(g,st){
   const pl=g.players;
-  const head=`<tr><th><span class="vh">Kohde</span></th>${pl.map((p,i)=>`<th class="${i===st.cur&&!st.over?'on':''}">${esc(p.name)}<small>MPR ${f1(st.ps[i].darts?st.ps[i].marks/st.ps[i].darts*3:NaN)}${g.o.legs>1?' · legit '+st.legsWon[i]:''}</small></th>`).join('')}</tr>`;
-  const rows=CT.map(t=>`<tr class="${st.mk.every(m=>m[t]>=3)?'cl':''}"><td class="tg">${t===25?'B':t}</td>${pl.map((_,i)=>`<td aria-label="${st.mk[i][t]} merkintää">${MK[Math.min(3,st.mk[i][t])]}</td>`).join('')}</tr>`).join('');
-  return`<div class="scroll"><table class="cr">${head}${rows}<tr class="pts"><td class="mute sm">Pist.</td>${pl.map((_,i)=>`<td>${st.pts[i]}</td>`).join('')}</tr></table></div>`;
+  const head=`<tr><th><span class="vh">Kohde</span></th>${pl.map((p,i)=>`<th style="${pcol(g,i)}" class="${i===st.cur&&!st.over?'on':''}">${esc(p.name)}<small>MPR ${f1(st.ps[i].darts?st.ps[i].marks/st.ps[i].darts*3:NaN)}${g.o.legs>1?' · legit '+st.legsWon[i]:''}</small></th>`).join('')}</tr>`;
+  const rows=CT.map(t=>`<tr class="${st.mk.every(m=>m[t]>=3)?'cl':''}"><td class="tg">${t===25?'B':t}</td>${pl.map((_,i)=>`<td style="${pcol(g,i)}" class="pc1" aria-label="${st.mk[i][t]} merkintää">${MK[Math.min(3,st.mk[i][t])]}</td>`).join('')}</tr>`).join('');
+  return`<div class="scroll"><table class="cr">${head}${rows}<tr class="pts"><td class="mute sm">Pist.</td>${pl.map((_,i)=>`<td style="${pcol(g,i)}" class="pc1">${st.pts[i]}</td>`).join('')}</tr></table></div>`;
 }
 function lastLine(g,st){
   const r=st.last;if(!r)return'';
@@ -1472,13 +1494,13 @@ function vGame(){
   const im=inp();totBase(st);
   const pad=im==='total'?totpad():im==='keys'?keypad():board('board',pn),tf=im==='total'&&!st.turn.length;
   const ph=PHONE.matches,np=g.players.length;
-  return`<div class="wrap game m-${g.mode}">
+  return`<div class="wrap game m-${g.mode}" style="${pcol(g,st.over?st.winner:st.cur)}">
   <section class="pl" aria-label="Pelaajat">${g.mode==='cricket'?crTable(g,st):`<div class="cards${np>4?' two':''}" style="--n:${np>4?Math.ceil(np/2):np}">${g.players.map((_,i)=>card(g,st,i)).join('')}</div>`}</section>
   <section class="tu">${turnPanel(g,st)}${vTalk(st)}</section>
   <section class="in">${pad}</section>
   <section class="ct"><div class="ctrl">
     <button class="btn" data-act="undo" ${g.darts.length?'':'disabled'}>${ph?'Peru':'Peru tikka'}</button>
-    ${st.over||tf?'':(ph&&im!=='board'?'':'<button class="btn" data-act="miss">Ohi</button>')+'<button class="btn" data-act="endturn">Vuoro valmis</button>'}
+    ${st.over||tf?'':(ph&&im!=='board'?'':'<button class="btn" data-act="miss">Ohi</button>')+'<button class="btn end" data-act="endturn">Vuoro valmis</button>'}
     <button class="btn" data-act="inputt">Syöttötapa</button>
     <button class="btn" data-act="${ph?'menu':'quit'}">${ph?'Valikko':'Lopeta peli'}</button></div>
     <p class="mute sm hint">${im==='total'?'Kirjoita koko vuoron pisteet näppäimistöllä ja paina Enter.':im==='board'?'Napauta taulua kohdasta, johon tikka osui. Napautus taulun ulkopuolelle on ohi.':'Valitse tarvittaessa ensin tupla tai tripla, sitten numero.'} Ctrl+Z peruu viimeisen kirjauksen.</p>
