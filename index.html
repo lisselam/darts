@@ -198,7 +198,7 @@ th{font-weight:600;color:var(--mute)}
 #ov{position:fixed;inset:0;background:rgba(10,8,6,.8);display:grid;place-items:center;padding:16px;z-index:9}
 .dlg{background:var(--p);border:1px solid var(--line);border-radius:20px;padding:22px;width:min(680px,100%);max-height:calc(100dvh - 32px);overflow:auto}
 #ov:has(.bb,.coinw,.wheel){padding-bottom:calc(16px + var(--lift,0px))}#ov:has(.bb,.coinw,.wheel) .dlg{width:min(480px,100%);max-height:calc(100dvh - 32px - var(--lift,0px));text-align:center}#ov:has(.bb,.coinw,.wheel) .row{justify-content:center}
-.fn{color:var(--l)}.bnow{margin:0 0 8px;min-height:1.4em}
+.pick.firstp{grid-template-columns:minmax(0,1fr)}.pick.firstp button{min-height:72px;padding:10px 14px;min-width:0;width:100%;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}.pick.firstp b{font-size:19px;flex:none;max-width:100%}.pick.firstp span{white-space:normal;flex:none;max-width:100%}.fn{color:var(--l)}.bnow{margin:0 0 8px;min-height:1.4em}
 .bb{display:block;width:min(100%,46dvh - var(--lift,0px)*.4);aspect-ratio:1;margin:0 auto;border-radius:14px;touch-action:manipulation}#bboard{cursor:crosshair}.bb.many{width:min(100%,36dvh - var(--lift,0px)*.85)}
 .bres{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;margin-top:8px;font-size:15px}.bopt{justify-content:center;margin-top:10px}
 .coinw{perspective:900px;padding:26px 0 18px}.coin{position:relative;width:min(210px,34dvh);aspect-ratio:1;margin:0 auto;transform-style:preserve-3d;animation:coin 2.4s cubic-bezier(.2,.6,.3,1) both}
@@ -701,8 +701,9 @@ function firstTick(){
 const firstName=(d,i)=>`<span class="fn" style="${pcol({players:d.pl},i)}">${esc(d.pl[i].name)}</span>`;
 function firstEnd(d){
   const r=firstOrder(d);
-  return `<div class="row">${r?'<button class="btn pri" data-act="firstok">Aloita peli</button>':''}${d.t==='bull'&&d.log.some(x=>!x.b)?'<button class="btn" data-act="bundo">Peru heitto</button>':''}<button class="btn" data-act="x">Peruuta</button></div>`;
+  return `<div class="row">${r?'<button class="btn pri" data-act="firstok">Aloita peli</button>':''}${d.t==='bull'&&d.log.some(x=>!x.b)?'<button class="btn" data-act="bundo">Peru heitto</button>':''}<button class="btn" data-act="firstgo" data-v="back">Takaisin</button></div>`;
 }
+const firstDlg=d=>dlgBox('Kuka aloittaa?',`<div class="pick firstp"><button data-act="firstgo" data-v="bull"><b>Heitä bulliin</b><span>Lähin aloittaa. Merkitse osumat tauluun.</span></button><button data-act="firstgo" data-v="draw"><b>${d.pl.length===2?'Kolikonheitto':'Hyrrä'}</b><span>${d.pl.length===2?'Kolikko':'Hyrrä'} arpoo aloittajan.</span></button><button data-act="firstgo" data-v="order"><b>Listan järjestys</b><span>${esc(d.pl[0].name)} aloittaa.</span></button></div><div class="row"><button class="btn" data-act="x">Peruuta</button></div>`);
 const firstRest=(d,r)=>r.length>2?`<p class="mute sm">Sitten ${r.slice(1).map(i=>esc(d.pl[i].name)).join(', ')}.</p>`:'';
 function bullDlg(d){
   const st=bullSt(d.pl.length,d.log),done=!!st.order,far=st.h.some(x=>x.r!==Infinity&&x.r>105),z=done?!far:d.zoom,v=z?112:225,k=v/225;
@@ -1220,9 +1221,8 @@ const S={view:'setup',game:null,st:null,resume:null,dlg:null,ack:-1,mod:1,
   sel:Array.isArray(PR.sel)?PR.sel:[],caller:PR.caller||'off',voice:PR.voice2&&typeof PR.voice2==='object'?PR.voice2:{},
   /* Nosto erikseen selaimelle (lift) ja kokonäytölle (liftF): ruudun alareuna on niissä eri kohdassa. */
   lift:[0,24,48,72].includes(PR.lift)?PR.lift:0,liftF:[0,24,48,72].includes(PR.liftF)?PR.liftF:[0,24,48,72].includes(PR.lift)?PR.lift:0,
-  first:['order','bull','draw'].includes(PR.first)?PR.first:'order',
   input:PR.input||(matchMedia('(max-width:700px)').matches?'keys':'board')};
-const savePrefs=()=>LS.set('darts.prefs',{o:S.o,sel:S.sel,caller:S.caller,voice2:S.voice,input:S.input,first:S.first,lift:S.lift,liftF:S.liftF});
+const savePrefs=()=>LS.set('darts.prefs',{o:S.o,sel:S.sel,caller:S.caller,voice2:S.voice,input:S.input,lift:S.lift,liftF:S.liftF});
 function selList(){return S.sel.map(s=>{if(s.guest)return s;const p=D.players.find(x=>x.id===s.id);return p?{id:p.id,name:p.name}:null}).filter(Boolean)}
 function setSel(v){S.sel=v.map(p=>p.guest?{...p}:{id:p.id})}
 const MNAME={bob:"Bob's 27",hi:'Halve-It',kil:'Killer',sk:'Sektorikierros'};
@@ -1483,12 +1483,11 @@ function vSetup(){
     <div class="opt"><span>Kierroksia</span><div class="chips">${[10,20,30].map(v=>chip('rounds',v,o.rounds||10,v)).join('')}</div></div>`
     :o.mode==='sh'?`<div class="opt"><span>Numerot</span><div class="chips">${chip('rounds',7,o.rounds===20?20:7,'1–7')}${chip('rounds',20,o.rounds===20?20:7,'1–20')}</div></div>`
     :isR(o.mode)||o.mode==='kil'||(ph&&o.mode==='x01')?'':legs}
-    ${ph?`<div class="plh"><h2>Pelaajat</h2>${sel.length>1?'<button class="lnk" data-act="shuffle">Arvo järjestys</button>':''}</div>`:'<h2>Pelaajat <span class="mute sm">heittojärjestyksessä</span></h2>'}
+    ${ph?`<div class="plh"><h2>Pelaajat</h2></div>`:'<h2>Pelaajat <span class="mute sm">heittojärjestyksessä</span></h2>'}
     ${(()=>{S._hs=o.mode==='x01'&&o.hc?hcStarts(sel,o.start):[];return''})()}<ol class="sel">${sel.map((p,i)=>`<li><span class="no">${i+1}</span><span class="nm">${esc(p.name)}${p.guest&&p.bot==null?' <span class="mute sm">vieras</span>':''}${o.mode==='x01'&&o.hc?` <span class="mute sm">${S._hs[i]?`aloittaa ${S._hs[i]} · ka ${f1(hcAvg(p))}`:'aloittaa '+o.start+' · ei keskiarvoa'}</span>`:''}</span>${i?`<button class="ic" data-act="up" data-i="${i}" aria-label="Siirrä ${esc(p.name)} ylemmäs">↑</button>`:''}<button class="ic" data-act="rm" data-i="${i}" aria-label="Poista ${esc(p.name)} pelistä">×</button></li>`).join('')||'<li class="mute">Lisää vähintään yksi pelaaja.</li>'}</ol>
     ${free.length?`<div class="chips">${free.map(p=>`<button class="chip" data-act="add" data-id="${esc(p.id)}" ${full?'disabled':''}>+ ${esc(p.name)}</button>`).join('')}</div>`:''}
     ${ph?`<div class="addp"><button class="btn" data-act="dlgnew" ${full?'disabled':''}>Uusi pelaaja</button><button class="btn" data-act="guest" ${full?'disabled':''}>Vieras</button><button class="btn" type="button" data-act="dlgbot" ${full?'disabled':''}>Botti tai haamu</button></div>`:`<form class="newp" id="newp"><label for="pname" class="vh">Uuden pelaajan nimi</label><input id="pname" maxlength="24" placeholder="Uuden pelaajan nimi" autocomplete="off" ${full?'disabled':''}><button class="btn" ${full?'disabled':''}>Tallenna pelaaja</button><button class="btn" type="button" data-act="guest" ${full?'disabled':''}>Vieras</button><button class="btn" type="button" data-act="dlgbot" ${full?'disabled':''}>Botti tai haamu</button></form>
-    <p class="mute sm">Tallennetuille pelaajille kertyy tilastot. Vieraan tuloksia ei tallenneta.${sel.length>1?' <button class="btn" data-act="shuffle">Arvo järjestys</button>':''}</p>`}
-    ${sel.length>1?`<div class="opt"><span>Aloittaja</span><div class="chips">${chip('first','order',S.first,'Listan 1.')}${chip('first','bull',S.first,'Lähin bull')}${chip('first','draw',S.first,sel.length===2?'Kolikko':'Hyrrä')}</div></div>`:''}
+    <p class="mute sm">Tallennetuille pelaajille kertyy tilastot. Vieraan tuloksia ei tallenneta.</p>`}
     ${ph?'':'<h2>Asetukset</h2>'}
     ${fold('set','Asetukset',`Kuuluttaja ${{off:'pois',fi:'suomi',en:'englanti'}[S.caller]} · ${{keys:'näppäimet',board:'taulu',total:'vuoron pisteet'}[S.input]}`,`<div class="opt"><span>Kuuluttaja</span><div class="chips">${chip('caller','off',S.caller,'Pois')}${chip('caller','fi',S.caller,'Suomi')}${chip('caller','en',S.caller,'Englanti')}</div></div>
     ${vVoice()}
@@ -1690,6 +1689,7 @@ function dialog(){
   const d=S.dlg,g=S.game,st=S.st;
   if(d){const f=famDialog(d);if(f)return f}
   if(!d)return legPending()?(st.over?summary(g,st):legDlg(g,st)):'';
+  if(d.t==='first')return firstDlg(d);
   if(d.t==='bull')return bullDlg(d);
   if(d.t==='draw')return drawDlg(d);
   if(d.t==='summary'&&g&&st)return summary(g,st);
@@ -1954,11 +1954,10 @@ function act(a,b){
     case'guest':{const k=S.sel.filter(s=>s.guest).length+1;if(S.sel.length<8)S.sel.push({id:'guest-'+nid(),guest:true,name:'Vieras '+k});break}
     case'up':{const vs=selList(),i=+b.dataset.i;[vs[i-1],vs[i]]=[vs[i],vs[i-1]];setSel(vs);break}
     case'rm':{const vs=selList();vs.splice(+b.dataset.i,1);setSel(vs);break}
-    case'shuffle':{const vs=selList();for(let i=vs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[vs[i],vs[j]]=[vs[j],vs[i]]}setSel(vs);break}
-    case'first':S.first=v;break;
     case'go':{const pl=selList();if(!pl.length)return;
-      if(pl.length>1&&S.first!=='order'){S.dlg=S.first==='bull'?{t:'bull',pl,log:[],zoom:true}:drawNew(pl);break}
+      if(pl.length>1){S.dlg={t:'first',pl};break}
       startGame(pl);break}
+    case'firstgo':{const pl=S.dlg&&S.dlg.pl;if(!pl)return;if(v==='order'){startGame(pl);break}S.dlg=v==='bull'?{t:'bull',pl,log:[],zoom:true}:v==='draw'?drawNew(pl):{t:'first',pl};break}
     case'bmiss':bullPut(null);return;
     case'bzoom':S.dlg={...S.dlg,zoom:!S.dlg.zoom};break;
     case'bundo':{const d=S.dlg;if(!d||d.t!=='bull')return;let k=d.log.length-1;while(k>=0&&d.log[k].b)k--;d.log.length=Math.max(0,k);break}
