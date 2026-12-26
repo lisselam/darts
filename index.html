@@ -110,6 +110,7 @@ ol.sel{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px}
 .kp.kpa{grid-template-columns:repeat(var(--k),minmax(0,1fr))}
 .kp.kpa button{min-height:150px;font-size:60px}
 .kp.kpa .now{border:2px solid var(--l,var(--ink))}
+.kp.kpa .hit{background:var(--c,var(--p));border-color:transparent;color:#fff;opacity:.6}
 .kp.kpa .ms{grid-column:1/-1;min-height:64px;font-size:24px}
 @media(max-width:600px){.game .wrap,.game{padding-top:12px;gap:10px}.rem{font-size:58px}.turn{padding:12px 14px}.lbl{margin-top:2px}.card{padding:8px 12px}.card .big{font-size:38px}.slots{margin-top:8px}.slot{min-height:46px}.co{margin-top:8px}.kp button{min-height:50px}}
 button{touch-action:manipulation}
@@ -1501,8 +1502,9 @@ function totpad(){
 function keypad(){
   const pre=S.mod===3?'T':S.mod===2?'D':'';
   if(S.game&&S.game.mode==='atc'){
-    const t=S.st.tg[S.st.cur],L=t===25?[25]:[t,t+1,t+2].filter(n=>n<=21).map(n=>n===21?25:n);
-    return`<div class="kp kpa" style="--k:${L.length}" role="group" aria-label="Pistenäppäimet">${L.map((n,i)=>`<button class="${i?'':'now'}" data-act="key" data-s="${n}"${i?'':' aria-label="'+(n===25?'Bull':n)+', nykyinen kohde"'}>${n===25?'Bull':n}</button>`).join('')}<button class="ms" data-act="miss">Ohi</button></div>`;
+    /* Samat kolme kohdetta koko vuoron ajan: vuoron alun kohde ja kaksi seuraavaa. */
+    const st=S.st,t=st.tg[st.cur],now=t===25?21:t,a=now-(st.turn.length?st.tH:0),L=[a,a+1,a+2].filter(n=>n<=21),nm=n=>n===21?'Bull':n;
+    return`<div class="kp kpa" style="--k:${L.length}" role="group" aria-label="Pistenäppäimet">${L.map(n=>`<button class="${n===now?'now':n<now?'hit':''}" data-act="key" data-s="${n===21?25:n}"${n<now?` disabled aria-label="${nm(n)}, osuttu"`:n===now?` aria-label="${nm(n)}, nykyinen kohde"`:''}>${nm(n)}</button>`).join('')}<button class="ms" data-act="miss">Ohi</button></div>`;
   }
   if(PHONE.matches&&S.game&&S.game.mode==='cricket')return`<div class="kp kpc" role="group" aria-label="Pistenäppäimet">${[20,19,18,17,16,15].map(n=>`<button data-act="key" data-s="${n}">${pre}${n}</button>`).join('')}<button data-act="key" data-s="25">25</button><button data-act="key" data-s="50">Bull</button><button class="md" data-act="mod" data-v="2" aria-pressed="${S.mod===2}">Tupla</button><button class="md" data-act="mod" data-v="3" aria-pressed="${S.mod===3}">Tripla</button><button class="ms w2" data-act="miss">Ohi</button></div>`;
   return`<div class="kp" role="group" aria-label="Pistenäppäimet">${Array.from({length:20},(_,i)=>`<button data-act="key" data-s="${i+1}">${pre}${i+1}</button>`).join('')}
@@ -1523,7 +1525,7 @@ function vGame(){
     ${st.over||tf?'':(ph&&im!=='board'?'':'<button class="btn" data-act="miss">Ohi</button>')+'<button class="btn end" data-act="endturn">Vuoro valmis</button>'}
     <button class="btn" data-act="inputt">Syöttötapa</button>
     <button class="btn" data-act="${ph?'menu':'quit'}">${ph?'Valikko':'Lopeta peli'}</button></div>
-    <p class="mute sm hint">${im==='total'?'Kirjoita koko vuoron pisteet näppäimistöllä ja paina Enter.':im==='board'?'Napauta taulua kohdasta, johon tikka osui. Napautus taulun ulkopuolelle on ohi.':g.mode==='atc'?'Näkyvissä ovat seuraavat kolme kohdetta. Ensimmäinen on nyt vuorossa.':'Valitse tarvittaessa ensin tupla tai tripla, sitten numero.'} Ctrl+Z peruu viimeisen kirjauksen.</p>
+    <p class="mute sm hint">${im==='total'?'Kirjoita koko vuoron pisteet näppäimistöllä ja paina Enter.':im==='board'?'Napauta taulua kohdasta, johon tikka osui. Napautus taulun ulkopuolelle on ohi.':g.mode==='atc'?'Näkyvissä ovat tämän vuoron kohteet. Kehystetty on seuraavaksi vuorossa.':'Valitse tarvittaessa ensin tupla tai tripla, sitten numero.'} Ctrl+Z peruu viimeisen kirjauksen.</p>
     ${CAM.on?`<div class="camsm">${CAM.u.filter(u=>u.on).map(u=>`<canvas class="camc" id="camc${u.i}" aria-label="Kameran ${u.i+1} kuva"></canvas>`).join('')}<div><b>Kamera</b><p id="camst" class="mute sm" aria-live="polite">${esc(CAM.status)}</p><p class="mute sm">${CAM.cfg.use?'Väärän tunnistuksen korjaat: Peru tikka ja oikea kohta taulusta.':'Kamera ei syötä peliin (asetus pois).'}</p></div></div>`:''}
   </section></div>`;
 }
