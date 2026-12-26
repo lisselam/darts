@@ -197,6 +197,15 @@ th{font-weight:600;color:var(--mute)}
 #ov:empty{display:none}
 #ov{position:fixed;inset:0;background:rgba(10,8,6,.8);display:grid;place-items:center;padding:16px;z-index:9}
 .dlg{background:var(--p);border:1px solid var(--line);border-radius:20px;padding:22px;width:min(680px,100%);max-height:calc(100dvh - 32px);overflow:auto}
+#ov:has(.bb,.coinw,.wheel){padding-bottom:calc(16px + var(--lift,0px))}#ov:has(.bb,.coinw,.wheel) .dlg{width:min(480px,100%);max-height:calc(100dvh - 32px - var(--lift,0px));text-align:center}#ov:has(.bb,.coinw,.wheel) .row{justify-content:center}
+.fn{color:var(--l)}.bnow{margin:0 0 8px;min-height:1.4em}
+.bb{display:block;width:min(100%,46dvh - var(--lift,0px)*.4);aspect-ratio:1;margin:0 auto;border-radius:14px;touch-action:manipulation}#bboard{cursor:crosshair}.bb.many{width:min(100%,36dvh - var(--lift,0px)*.85)}
+.bres{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;margin-top:8px;font-size:15px}.bopt{justify-content:center;margin-top:10px}
+.coinw{perspective:900px;padding:26px 0 18px}.coin{position:relative;width:min(210px,34dvh);aspect-ratio:1;margin:0 auto;transform-style:preserve-3d;animation:coin 2.4s cubic-bezier(.2,.6,.3,1) both}
+.cf{position:absolute;inset:0;border-radius:50%;display:grid;place-content:center;gap:2px;padding:20px;backface-visibility:hidden;background:var(--c);border:9px double #e8c84a;color:#fff;overflow-wrap:anywhere}.cf b{font:700 28px/1.05 "Barlow Condensed",sans-serif}.cf span{font-size:14px}.f1{transform:rotateX(180deg)}
+.wheel{display:block;width:min(100%,340px,50dvh);margin:6px auto}.wheel .off{opacity:.35}.hand{animation:hand 4.2s cubic-bezier(.12,.7,.15,1) both}
+@keyframes coin{0%{transform:translateY(0) rotateX(0)}45%{transform:translateY(-24px) scale(1.12) rotateX(calc(var(--a)*.72))}100%{transform:translateY(0) rotateX(var(--a))}}
+@keyframes hand{from{transform:rotate(0)}to{transform:rotate(var(--a))}}
 .dlg h2{margin:0 0 6px;font-size:36px;color:var(--ink)}
 .dlg .row{margin-top:18px}
 .score{font:800 40px/1.1 "Barlow Condensed",sans-serif;color:var(--sis)}
@@ -647,6 +656,78 @@ function botTick(){
   },st.turn.length?850:1200);
 }
 
+/* ---------- kuka aloittaa ---------- */
+/* Lähin bull lasketaan aina heitoista alusta, joten peruminen on vain heiton poisto.
+   Jos parhaat osuvat samaan bulliin (keskusta tai 25) tai kaikki ohi taulun, he heittävät uudelleen käänteisessä järjestyksessä. */
+function bullSt(n,log){
+  let ord=Array.from({length:n},(_,i)=>i),tail=[],i=0,round=1;
+  for(;;){
+    const h=log.slice(i,i+ord.length).map((t,k)=>{const r=t.x==null?Infinity:Math.hypot(t.x,t.y);return{p:ord[k],x:t.x,y:t.y,r,c:r<=R.bi?0:r<=R.bo?1:2}});
+    if(h.length<ord.length)return{h,cur:ord[h.length],round,n:ord.length};
+    i+=ord.length;
+    const same=(a,b)=>a.c===b.c&&(a.c<2||a.r===b.r),so=[...h].sort((a,b)=>a.c-b.c||(a.r===b.r?0:a.r-b.r));
+    const tie=h.filter(x=>same(x,so[0]));
+    if(tie.length<2)return{h,round,order:[...so.map(x=>x.p),...tail]};
+    tail=[...so.filter(x=>!same(x,so[0])).map(x=>x.p),...tail];ord=tie.map(x=>x.p).reverse();round++;
+  }
+}
+function bullPut(p,bot){
+  const d=S.dlg;if(!d||d.t!=='bull')return;const st=bullSt(d.pl.length,d.log);
+  if(st.order||(!bot&&d.pl[st.cur].bot!=null))return;
+  d.log.push({x:p?p[0]:null,y:p?p[1]:null,...(bot?{b:1}:{})});render();
+}
+function drawNew(pl){
+  const n=pl.length,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  return{t:'draw',pl,w:Math.floor(Math.random()*n),j:Math.random()*.7-.35,t0:Date.now(),dur:calm?0:n===2?2400:4200};
+}
+const drawDone=d=>Date.now()-d.t0>=d.dur;
+/* Aloitusjärjestys: bullissa etäisyyden mukaan, arvonnassa voittajasta eteenpäin listan järjestyksessä. */
+function firstOrder(d){
+  if(d.t==='bull')return bullSt(d.pl.length,d.log).order||null;
+  if(d.t==='draw'&&drawDone(d))return d.pl.map((_,i)=>(d.w+i)%d.pl.length);
+  return null;
+}
+let firstT=0;
+function firstTick(){
+  clearTimeout(firstT);const d=S.dlg;if(!d)return;
+  if(d.t==='draw'&&!drawDone(d))firstT=setTimeout(()=>{if(S.dlg===d)render()},d.dur-(Date.now()-d.t0)+30);
+  if(d.t==='bull'){
+    const st=bullSt(d.pl.length,d.log),p=d.pl[st.cur];if(st.order||!p||p.bot==null)return;
+    firstT=setTimeout(()=>{if(S.dlg!==d&&!(S.dlg&&S.dlg.log===d.log))return;
+      const sg=p.sg!=null?p.sg:(LV[p.bot]||LV[1]).s,[a,b]=gauss(),q=[Math.round(((p.bx||0)+a*sg)*10)/10,Math.round(((p.by||0)+b*sg)*10)/10];
+      bullPut(Math.hypot(...q)>225?null:q,true)},1100);
+  }
+}
+const firstName=(d,i)=>`<span class="fn" style="${pcol({players:d.pl},i)}">${esc(d.pl[i].name)}</span>`;
+function firstEnd(d){
+  const r=firstOrder(d);
+  return `<div class="row">${r?'<button class="btn pri" data-act="firstok">Aloita peli</button>':''}${d.t==='bull'&&d.log.some(x=>!x.b)?'<button class="btn" data-act="bundo">Peru heitto</button>':''}<button class="btn" data-act="x">Peruuta</button></div>`;
+}
+const firstRest=(d,r)=>r.length>2?`<p class="mute sm">Sitten ${r.slice(1).map(i=>esc(d.pl[i].name)).join(', ')}.</p>`:'';
+function bullDlg(d){
+  const st=bullSt(d.pl.length,d.log),done=!!st.order,far=st.h.some(x=>x.r!==Infinity&&x.r>105),z=done?!far:d.zoom,v=z?112:225,k=v/225;
+  const pin=st.h.filter(x=>x.x!=null).map(x=>`<g style="${pcol({players:d.pl},x.p)}"><circle cx="${x.x}" cy="${x.y}" r="${11*k}" fill="var(--c)" stroke="#fff" stroke-width="${2.5*k}"/><text x="${x.x}" y="${x.y+5*k}" text-anchor="middle" font-size="${14*k}" font-weight="700" fill="#fff">${esc([...d.pl[x.p].name][0]||'')}</text></g>`).join('');
+  const cur=done?null:d.pl[st.cur],bot=cur&&cur.bot!=null;
+  const dist=x=>x.r===Infinity?'ohi taulun':x.c===0?'bull':x.c===1?'25':Math.round(x.r)+' mm';
+  return dlgBox(done?`${firstName(d,st.order[0])} aloittaa`:'Lähimmäs bullia',`<p class="bnow" aria-live="polite">${done?'':`${st.round>1&&!st.h.length?'Tasatilanne, uusi heitto. ':''}${firstName(d,st.cur)} ${bot?'heittää…':'heittää yhden tikan. Merkitse osuma taululle.'}`}</p>${done?firstRest(d,st.order):''}
+  <svg id="${done?'bdone':'bboard'}" class="bb${d.pl.length>4?" many":""}" role="img" aria-label="Tikkataulu${done?'':': napauta kohtaa, johon tikka osui'}" viewBox="${-v} ${-v} ${2*v} ${2*v}">${BOARD}${pin}</svg>
+  ${st.h.length?`<div class="bres">${st.h.map(x=>`<span>${firstName(d,x.p)} ${dist(x)}</span>`).join('')}</div>`:''}
+  ${done?'':`<div class="chips bopt"><button class="chip" data-act="bzoom">${d.zoom?'Koko taulu':'Lähikuva'}</button><button class="chip" data-act="bmiss" ${bot?'disabled':''}>Ohi taulun</button></div>`}${firstEnd(d)}`);
+}
+function drawDlg(d){
+  const n=d.pl.length,done=drawDone(d),pc=i=>pcol({players:d.pl},i),an=`animation-duration:${d.dur}ms;animation-delay:${-(Date.now()-d.t0)}ms`;
+  let pic;
+  if(n===2)pic=`<div class="coinw"><div class="coin" style="--a:${2160+(d.w?180:0)}deg;${an}">${[0,1].map(i=>`<div class="cf f${i}" style="${pc(i)}"><span>${i?'Klaava':'Kruuna'}</span><b>${esc(d.pl[i].name)}</b></div>`).join('')}</div></div>`;
+  else{
+    const w=360/n;
+    pic=`<svg class="wheel" viewBox="-160 -160 320 320" aria-hidden="true">${d.pl.map((p,i)=>{const[x1,y1]=pt(150,i*w),[x2,y2]=pt(150,(i+1)*w),[tx,ty]=pt(104,(i+.5)*w),nm=[...p.name],t=nm.length>10?nm.slice(0,9).join('')+'…':p.name;
+      return`<g style="${pc(i)}" class="${done&&i!==d.w?'off':''}"><path d="M0 0L${x1} ${y1}A150 150 0 0 1 ${x2} ${y2}Z" fill="var(--c)" stroke="#15110e" stroke-width="3"/><text x="${tx}" y="${ty+6}" text-anchor="middle" font-size="${n>6?15:18}" font-weight="700" fill="#fff">${esc(t)}</text></g>`}).join('')}
+      <g class="hand" style="--a:${1800+(d.w+.5+d.j)*w}deg;${an}"><path d="M0 -76L13 -44L5 -44L5 40L-5 40L-5 -44L-13 -44Z" fill="#f4ecdc" stroke="#15110e" stroke-width="2"/></g><circle r="13" fill="#f4ecdc" stroke="#15110e" stroke-width="3"/></svg>`;
+  }
+  const r=done?firstOrder(d):null;
+  return dlgBox(done?`${firstName(d,d.w)} aloittaa`:n===2?'Kolikko lentää…':'Hyrrä pyörii…',`${pic}<div aria-live="polite">${r?firstRest(d,r):''}</div>${firstEnd(d)}`);
+}
+
 /* ---------- tallennus: tili (db) tai tämä selain ---------- */
 let D=LS.get('darts.data',{players:[],games:[]});
 let db=null,col=null,pend=[];
@@ -1061,6 +1142,7 @@ function camEvent(ev){
   const live=CAM.cfg.use&&S.view==='game'&&S.game&&S.st&&!S.st.over&&!S.dlg&&!isBotTurn();
   if(ev.t==='dart'){
     CAM.log.unshift(lab(ev));CAM.log.length=Math.min(CAM.log.length,8);setStatus('Tunnistettu: '+lab(ev)+(CAM.u.filter(u=>u.on&&u.mask).length>1?` (${ev.how})`:''));
+    if(CAM.cfg.use&&S.dlg&&S.dlg.t==='bull'){bullPut(ev.x!=null&&Math.hypot(ev.x,ev.y)<=225?[ev.x,ev.y]:null);return}
     if(live&&!legPending()){throwDart({s:ev.s,m:ev.m,x:ev.x,y:ev.y,cam:1});return}
   }else{
     setStatus('Tikat poistettu');
@@ -1138,8 +1220,9 @@ const S={view:'setup',game:null,st:null,resume:null,dlg:null,ack:-1,mod:1,
   sel:Array.isArray(PR.sel)?PR.sel:[],caller:PR.caller||'off',voice:PR.voice2&&typeof PR.voice2==='object'?PR.voice2:{},
   /* Nosto erikseen selaimelle (lift) ja kokonäytölle (liftF): ruudun alareuna on niissä eri kohdassa. */
   lift:[0,24,48,72].includes(PR.lift)?PR.lift:0,liftF:[0,24,48,72].includes(PR.liftF)?PR.liftF:[0,24,48,72].includes(PR.lift)?PR.lift:0,
+  first:['order','bull','draw'].includes(PR.first)?PR.first:'order',
   input:PR.input||(matchMedia('(max-width:700px)').matches?'keys':'board')};
-const savePrefs=()=>LS.set('darts.prefs',{o:S.o,sel:S.sel,caller:S.caller,voice2:S.voice,input:S.input,lift:S.lift,liftF:S.liftF});
+const savePrefs=()=>LS.set('darts.prefs',{o:S.o,sel:S.sel,caller:S.caller,voice2:S.voice,input:S.input,first:S.first,lift:S.lift,liftF:S.liftF});
 function selList(){return S.sel.map(s=>{if(s.guest)return s;const p=D.players.find(x=>x.id===s.id);return p?{id:p.id,name:p.name}:null}).filter(Boolean)}
 function setSel(v){S.sel=v.map(p=>p.guest?{...p}:{id:p.id})}
 const MNAME={bob:"Bob's 27",hi:'Halve-It',kil:'Killer',sk:'Sektorikierros'};
@@ -1405,6 +1488,7 @@ function vSetup(){
     ${free.length?`<div class="chips">${free.map(p=>`<button class="chip" data-act="add" data-id="${esc(p.id)}" ${full?'disabled':''}>+ ${esc(p.name)}</button>`).join('')}</div>`:''}
     ${ph?`<div class="addp"><button class="btn" data-act="dlgnew" ${full?'disabled':''}>Uusi pelaaja</button><button class="btn" data-act="guest" ${full?'disabled':''}>Vieras</button><button class="btn" type="button" data-act="dlgbot" ${full?'disabled':''}>Botti tai haamu</button></div>`:`<form class="newp" id="newp"><label for="pname" class="vh">Uuden pelaajan nimi</label><input id="pname" maxlength="24" placeholder="Uuden pelaajan nimi" autocomplete="off" ${full?'disabled':''}><button class="btn" ${full?'disabled':''}>Tallenna pelaaja</button><button class="btn" type="button" data-act="guest" ${full?'disabled':''}>Vieras</button><button class="btn" type="button" data-act="dlgbot" ${full?'disabled':''}>Botti tai haamu</button></form>
     <p class="mute sm">Tallennetuille pelaajille kertyy tilastot. Vieraan tuloksia ei tallenneta.${sel.length>1?' <button class="btn" data-act="shuffle">Arvo järjestys</button>':''}</p>`}
+    ${sel.length>1?`<div class="opt"><span>Aloittaja</span><div class="chips">${chip('first','order',S.first,'Listan 1.')}${chip('first','bull',S.first,'Lähin bull')}${chip('first','draw',S.first,sel.length===2?'Kolikko':'Hyrrä')}</div></div>`:''}
     ${ph?'':'<h2>Asetukset</h2>'}
     ${fold('set','Asetukset',`Kuuluttaja ${{off:'pois',fi:'suomi',en:'englanti'}[S.caller]} · ${{keys:'näppäimet',board:'taulu',total:'vuoron pisteet'}[S.input]}`,`<div class="opt"><span>Kuuluttaja</span><div class="chips">${chip('caller','off',S.caller,'Pois')}${chip('caller','fi',S.caller,'Suomi')}${chip('caller','en',S.caller,'Englanti')}</div></div>
     ${vVoice()}
@@ -1606,6 +1690,8 @@ function dialog(){
   const d=S.dlg,g=S.game,st=S.st;
   if(d){const f=famDialog(d);if(f)return f}
   if(!d)return legPending()?(st.over?summary(g,st):legDlg(g,st)):'';
+  if(d.t==='bull')return bullDlg(d);
+  if(d.t==='draw')return drawDlg(d);
   if(d.t==='summary'&&g&&st)return summary(g,st);
   if(d.t==='menu')return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Valikko</h2><p>Peli jää talteen, kun käyt muualla. Palaat siihen Peli-napista.</p>${PHONE.matches?`<h3 class="dh3">Nosta alarivin nappeja</h3><p class="mute sm">Jos puhelimen teline peittää alareunan. ${isFull()?'Tämä koskee kokonäyttöä':'Tämä koskee selainnäkymää'}, ja ${isFull()?'selainnäkymällä':'kokonäytöllä'} on oma asetuksensa.</p><div class="chips">${chip('lift',0,S[liftKey()],'Ei')}${chip('lift',24,S[liftKey()],'Vähän')}${chip('lift',48,S[liftKey()],'Enemmän')}${chip('lift',72,S[liftKey()],'Paljon')}</div>`:''}<div class="row"><button class="btn lt" data-act="x">Jatka peliä</button>${canFull()?`<button class="btn" data-act="full">${document.fullscreenElement?'Poistu kokonäytöstä':'Kokonäyttö'}</button>`:''}<button class="btn" data-act="nav-stats">Tilastot</button><button class="btn" data-act="nav-cam">Kamera</button><button class="btn" data-act="quit">Lopeta peli</button></div></div>`;
   if(d.t==='inp'&&g)return dlgBox('Syöttötapa',`<div class="pick">${INP.map(([k,n,x])=>{const no=k==='total'&&g.mode!=='x01';return`<button data-act="input" data-v="${k}" aria-pressed="${inp()===k}" ${no?'disabled':''}><b>${n}</b><span>${no?'vain X01-peleissä':x}</span></button>`}).join('')}${SR&&st&&!st.over?`<button data-act="talk" aria-pressed="${VO.on}"><b>${VO.on?'Lopeta kuuntelu':'Syötä puhumalla'}</b><span>${VO.on?'kuuntelu päällä':'sano tikat ääneen'}</span></button>`:''}</div>${SR&&st&&!st.over?'<p class="mute sm">Puhesyöttö toimii muiden tapojen rinnalla. Selain lähettää puheen omaan palveluunsa tunnistettavaksi.</p>':''}<div class="row"><button class="btn" data-act="x">Sulje</button></div>`);
@@ -1786,7 +1872,7 @@ function render(){
   lastDlg=ov;
   if(S.dlg&&S.dlg.t==='fam')qrDraw();
   applyLift();
-  botTick();
+  botTick();firstTick();
 }
 
 /* Kokonäyttö: nappi näkyy vain, jos selain sallii sen eikä sovellus ole jo auki kokonäytöllä kuvakkeesta. */
@@ -1816,6 +1902,12 @@ function throwDart(d,fromBot){
   const g=S.game;if(!g||(S.st&&S.st.over))return;
   if(!fromBot&&isBotTurn())return;
   g.darts.push(d);S.mod=1;afterChange(true);
+}
+function startGame(pl){
+      const hs=S.o.mode==='x01'&&S.o.hc?hcStarts(pl,S.o.start):[];
+      S.game={id:nid(),mode:S.o.mode,o:newOpts(S.o),players:pl.map((p,i)=>({id:p.id,name:p.name,guest:!!p.guest,...(p.bot!=null?{bot:p.bot,sg:p.sg,bx:p.bx,by:p.by}:{}),...(hs[i]&&hs[i]!==S.o.start?{start:hs[i]}:{})})),darts:[],start:Date.now()};
+      S.view='game';S.ack=-1;S.dlg=null;S.resume=null;S.mod=1;S.tv='';LS.set('darts.cur',S.game);
+      if(S.o.mode==='x01')say(S.caller==='en'?`${pl[0].name} to throw first. Game on!`:`${pl[0].name} aloittaa. Peli alkaa!`,['start']);
 }
 function act(a,b){
   if(/^(fam|join|rotok|leaveok)/.test(a)){famAct(a,b);return}
@@ -1863,11 +1955,14 @@ function act(a,b){
     case'up':{const vs=selList(),i=+b.dataset.i;[vs[i-1],vs[i]]=[vs[i],vs[i-1]];setSel(vs);break}
     case'rm':{const vs=selList();vs.splice(+b.dataset.i,1);setSel(vs);break}
     case'shuffle':{const vs=selList();for(let i=vs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[vs[i],vs[j]]=[vs[j],vs[i]]}setSel(vs);break}
+    case'first':S.first=v;break;
     case'go':{const pl=selList();if(!pl.length)return;
-      const hs=o.mode==='x01'&&o.hc?hcStarts(pl,o.start):[];
-      S.game={id:nid(),mode:o.mode,o:newOpts(o),players:pl.map((p,i)=>({id:p.id,name:p.name,guest:!!p.guest,...(p.bot!=null?{bot:p.bot,sg:p.sg,bx:p.bx,by:p.by}:{}),...(hs[i]&&hs[i]!==o.start?{start:hs[i]}:{})})),darts:[],start:Date.now()};
-      S.view='game';S.ack=-1;S.dlg=null;S.resume=null;S.mod=1;S.tv='';LS.set('darts.cur',S.game);
-      if(o.mode==='x01')say(S.caller==='en'?`${pl[0].name} to throw first. Game on!`:`${pl[0].name} aloittaa. Peli alkaa!`,['start']);break}
+      if(pl.length>1&&S.first!=='order'){S.dlg=S.first==='bull'?{t:'bull',pl,log:[],zoom:true}:drawNew(pl);break}
+      startGame(pl);break}
+    case'bmiss':bullPut(null);return;
+    case'bzoom':S.dlg={...S.dlg,zoom:!S.dlg.zoom};break;
+    case'bundo':{const d=S.dlg;if(!d||d.t!=='bull')return;let k=d.log.length-1;while(k>=0&&d.log[k].b)k--;d.log.length=Math.max(0,k);break}
+    case'firstok':{const d=S.dlg,r=d&&firstOrder(d);if(!r)return;startGame(r.map(i=>d.pl[i]));break}
     case'resume':S.game=S.resume;S.resume=null;S.view='game';S.ack=-1;break;
     case'drop':S.resume=null;LS.set('darts.cur',null);break;
     case'key':{let s=+b.dataset.s,m=S.mod;if(b.dataset.m)m=+b.dataset.m;else if(s===50){s=25;m=2}else if(s===25||S.game&&S.game.mode==='atc')m=1;throwDart({s,m});return}
@@ -1906,6 +2001,8 @@ function act(a,b){
   savePrefs();render();
 }
 document.addEventListener('click',e=>{
+  const bb=e.target.closest('#bboard');
+  if(bb){const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(bb.getScreenCTM().inverse());bullPut([Math.round(q.x*10)/10,Math.round(q.y*10)/10]);return}
   const svg=e.target.closest('#board');
   if(svg){
     if(!S.game||(S.st&&S.st.over))return;
