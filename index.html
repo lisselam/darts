@@ -119,7 +119,7 @@ button{touch-action:manipulation}
 /* Puhelin pystyssä: koko peli yhdellä ruudulla, näppäimet täyttävät jäljelle jäävän tilan. */
 @media(max-width:600px){
 .ing .top{display:none}
-.wrap.game{display:flex;flex-direction:column;gap:6px;min-height:calc(100dvh - env(safe-area-inset-top));padding:6px 8px calc(max(6px,env(safe-area-inset-bottom)) + var(--lift,0px))}
+.wrap.game{display:flex;flex-direction:column;gap:6px;min-height:calc(100dvh - env(safe-area-inset-top));padding:6px 8px max(env(safe-area-inset-bottom),calc(6px + var(--lift,0px)))}
 .game>*,.game .turn,.game .talk{flex:none}
 .game .tu{display:contents}
 .game .cards{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px}
@@ -289,7 +289,7 @@ th{font-weight:600;color:var(--mute)}
 .lnk{background:none;border:0;padding:0 4px;color:var(--mute);font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .setup .sel{gap:5px;margin:4px 0 8px}.setup .sel li{min-height:46px;padding-left:12px}
 .addp{display:grid;grid-template-columns:auto auto auto;gap:6px;margin-top:8px}.addp .btn{padding:0 4px;font-size:15px}
-.gobar{position:sticky;bottom:0;margin:12px -12px 0;padding:10px 12px calc(max(10px,env(safe-area-inset-bottom)) + var(--lift,0px));background:linear-gradient(transparent,var(--bg) 14px)}
+.gobar{position:sticky;bottom:0;margin:12px -12px 0;padding:10px 12px max(env(safe-area-inset-bottom),calc(10px + var(--lift,0px)));background:linear-gradient(transparent,var(--bg) 14px)}
 .go{margin:0}
 .dlg{padding:18px 16px}.dlg h2{font-size:30px}
 }
@@ -1136,9 +1136,10 @@ const PR=LS.get('darts.prefs',{});
 const S={view:'setup',game:null,st:null,resume:null,dlg:null,ack:-1,mod:1,
   o:Object.assign({mode:'x01',start:501,out:'double',din:false,cut:false,legs:1},PR.o),
   sel:Array.isArray(PR.sel)?PR.sel:[],caller:PR.caller||'off',voice:PR.voice2&&typeof PR.voice2==='object'?PR.voice2:{},
-  lift:[0,24,48,72].includes(PR.lift)?PR.lift:0,
+  /* Nosto erikseen selaimelle (lift) ja kokonäytölle (liftF): ruudun alareuna on niissä eri kohdassa. */
+  lift:[0,24,48,72].includes(PR.lift)?PR.lift:0,liftF:[0,24,48,72].includes(PR.liftF)?PR.liftF:[0,24,48,72].includes(PR.lift)?PR.lift:0,
   input:PR.input||(matchMedia('(max-width:700px)').matches?'keys':'board')};
-const savePrefs=()=>LS.set('darts.prefs',{o:S.o,sel:S.sel,caller:S.caller,voice2:S.voice,input:S.input,lift:S.lift});
+const savePrefs=()=>LS.set('darts.prefs',{o:S.o,sel:S.sel,caller:S.caller,voice2:S.voice,input:S.input,lift:S.lift,liftF:S.liftF});
 function selList(){return S.sel.map(s=>{if(s.guest)return s;const p=D.players.find(x=>x.id===s.id);return p?{id:p.id,name:p.name}:null}).filter(Boolean)}
 function setSel(v){S.sel=v.map(p=>p.guest?{...p}:{id:p.id})}
 const MNAME={bob:"Bob's 27",hi:'Halve-It',kil:'Killer',sk:'Sektorikierros'};
@@ -1606,7 +1607,7 @@ function dialog(){
   if(d){const f=famDialog(d);if(f)return f}
   if(!d)return legPending()?(st.over?summary(g,st):legDlg(g,st)):'';
   if(d.t==='summary'&&g&&st)return summary(g,st);
-  if(d.t==='menu')return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Valikko</h2><p>Peli jää talteen, kun käyt muualla. Palaat siihen Peli-napista.</p>${PHONE.matches?`<h3 class="dh3">Nosta alarivin nappeja</h3><p class="mute sm">Jos puhelimen teline peittää alareunan.</p><div class="chips">${chip('lift',0,S.lift,'Ei')}${chip('lift',24,S.lift,'Vähän')}${chip('lift',48,S.lift,'Enemmän')}${chip('lift',72,S.lift,'Paljon')}</div>`:''}<div class="row"><button class="btn lt" data-act="x">Jatka peliä</button>${canFull()?`<button class="btn" data-act="full">${document.fullscreenElement?'Poistu kokonäytöstä':'Kokonäyttö'}</button>`:''}<button class="btn" data-act="nav-stats">Tilastot</button><button class="btn" data-act="nav-cam">Kamera</button><button class="btn" data-act="quit">Lopeta peli</button></div></div>`;
+  if(d.t==='menu')return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Valikko</h2><p>Peli jää talteen, kun käyt muualla. Palaat siihen Peli-napista.</p>${PHONE.matches?`<h3 class="dh3">Nosta alarivin nappeja</h3><p class="mute sm">Jos puhelimen teline peittää alareunan. ${isFull()?'Tämä koskee kokonäyttöä':'Tämä koskee selainnäkymää'}, ja ${isFull()?'selainnäkymällä':'kokonäytöllä'} on oma asetuksensa.</p><div class="chips">${chip('lift',0,S[liftKey()],'Ei')}${chip('lift',24,S[liftKey()],'Vähän')}${chip('lift',48,S[liftKey()],'Enemmän')}${chip('lift',72,S[liftKey()],'Paljon')}</div>`:''}<div class="row"><button class="btn lt" data-act="x">Jatka peliä</button>${canFull()?`<button class="btn" data-act="full">${document.fullscreenElement?'Poistu kokonäytöstä':'Kokonäyttö'}</button>`:''}<button class="btn" data-act="nav-stats">Tilastot</button><button class="btn" data-act="nav-cam">Kamera</button><button class="btn" data-act="quit">Lopeta peli</button></div></div>`;
   if(d.t==='inp'&&g)return dlgBox('Syöttötapa',`<div class="pick">${INP.map(([k,n,x])=>{const no=k==='total'&&g.mode!=='x01';return`<button data-act="input" data-v="${k}" aria-pressed="${inp()===k}" ${no?'disabled':''}><b>${n}</b><span>${no?'vain X01-peleissä':x}</span></button>`}).join('')}${SR&&st&&!st.over?`<button data-act="talk" aria-pressed="${VO.on}"><b>${VO.on?'Lopeta kuuntelu':'Syötä puhumalla'}</b><span>${VO.on?'kuuntelu päällä':'sano tikat ääneen'}</span></button>`:''}</div>${SR&&st&&!st.over?'<p class="mute sm">Puhesyöttö toimii muiden tapojen rinnalla. Selain lähettää puheen omaan palveluunsa tunnistettavaksi.</p>':''}<div class="row"><button class="btn" data-act="x">Sulje</button></div>`);
   if(d.t==='cod')return dlgBox('Lopetus '+d.v,`<p>Monennella tikalla peli meni poikki?</p><div class="row">${d.n.map(k=>`<button class="btn lt" data-act="codn" data-v="${k}">${k}. tikalla</button>`).join('')}<button class="btn" data-act="x">Peruuta</button></div>`);
   if(d.t==='newp')return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Uusi pelaaja</h2><p class="mute sm">Tallennetulle pelaajalle kertyy tilastot. Vieraalle ei.</p><form id="newp" class="newp"><label for="pname" class="vh">Uuden pelaajan nimi</label><input id="pname" maxlength="24" placeholder="Nimi" autocomplete="off" enterkeyhint="done"><button class="btn lt">Tallenna</button><button class="btn" type="button" data-act="x">Peruuta</button></form></div>`;
@@ -1784,17 +1785,23 @@ function render(){
   if(ov&&ov!==lastDlg){const f=$('#ov input')||$('#ov .btn');f&&f.focus()}
   lastDlg=ov;
   if(S.dlg&&S.dlg.t==='fam')qrDraw();
-  document.documentElement.style.setProperty('--lift',S.lift+'px');document.documentElement.classList.toggle('lifted',S.lift>0);
+  applyLift();
   botTick();
 }
 
 /* Kokonäyttö: nappi näkyy vain, jos selain sallii sen eikä sovellus ole jo auki kokonäytöllä kuvakkeesta. */
+const FULLMQ=matchMedia('(display-mode:fullscreen),(display-mode:standalone)');
+const isFull=()=>!!document.fullscreenElement||FULLMQ.matches||navigator.standalone===true;
+const liftKey=()=>isFull()?'liftF':'lift';
+function applyLift(){const l=S[liftKey()],e=document.documentElement;e.style.setProperty('--lift',l+'px');e.classList.toggle('lifted',l>0)}
+const fullChanged=()=>{applyLift();if(S.dlg&&S.dlg.t==='menu')render()};
+FULLMQ.addEventListener?.('change',fullChanged);
 const canFull=()=>!!document.fullscreenEnabled&&(!!document.fullscreenElement||!matchMedia('(display-mode:fullscreen)').matches);
 function fullToggle(){
   const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:'hide'});
   p&&p.catch(()=>{});
 }
-document.addEventListener('fullscreenchange',()=>{if(S.dlg&&S.dlg.t==='menu')render()});
+document.addEventListener('fullscreenchange',fullChanged);
 
 /* ---------- toiminnot ---------- */
 function afterChange(speak){
@@ -1846,7 +1853,7 @@ function act(a,b){
     case'dlgbot':S.dlg={t:'bot'};break;
     case'dlgnew':S.dlg={t:'newp'};break;
     case'caller':S.caller=v;if(v!=='off')say(v==='en'?'Game on!':'Peli alkaa!',['start']);break;
-    case'lift':S.lift=+v;break;
+    case'lift':S[liftKey()]=+v;break;
     case'input':S.input=v;S.tv='';if(S.view==='game')S.dlg=null;break;
     case'add':if(S.sel.length<8)S.sel.push({id:b.dataset.id});break;
     case'addbot':{if(S.sel.length>=8)break;const l=LV[+v],same=S.sel.filter(s=>s.bot===+v).length;S.sel.push({id:'bot-'+nid(),guest:true,bot:+v,name:'Botti '+l.n+(same?' '+(same+1):'')});S.dlg=null;break}
