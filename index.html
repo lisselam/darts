@@ -107,6 +107,10 @@ ol.sel{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px}
 .kp .md{font-size:20px}
 .kp .md[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .kp .ms{background:var(--p);color:var(--mute);font-size:20px}
+.kp.kpa{grid-template-columns:repeat(var(--k),minmax(0,1fr))}
+.kp.kpa button{min-height:150px;font-size:60px}
+.kp.kpa .now{border:2px solid var(--l,var(--ink))}
+.kp.kpa .ms{grid-column:1/-1;min-height:64px;font-size:24px}
 @media(max-width:600px){.game .wrap,.game{padding-top:12px;gap:10px}.rem{font-size:58px}.turn{padding:12px 14px}.lbl{margin-top:2px}.card{padding:8px 12px}.card .big{font-size:38px}.slots{margin-top:8px}.slot{min-height:46px}.co{margin-top:8px}.kp button{min-height:50px}}
 button{touch-action:manipulation}
 /* Puhelin pystyssä: koko peli yhdellä ruudulla, näppäimet täyttävät jäljelle jäävän tilan. */
@@ -141,6 +145,8 @@ button{touch-action:manipulation}
 .game .kp button{min-height:0;padding:0;font-size:clamp(20px,3.6dvh,28px)}
 .game .kp .md,.game .kp .ms{font-size:18px}
 .game .kpc{grid-template-columns:repeat(4,minmax(0,1fr))}.kpc .w2{grid-column:span 2}
+.game .kp.kpa{grid-template-columns:repeat(var(--k),minmax(0,1fr));grid-template-rows:minmax(44px,1fr) clamp(44px,11dvh,96px)}
+.game .kp.kpa button{min-height:0;font-size:clamp(34px,7dvh,56px)}.game .kp.kpa .ms{min-height:0;font-size:22px}
 .game .ctrl{gap:5px;flex-wrap:nowrap}
 .game .ctrl .btn{flex:1 1 0;padding:0 3px;font-size:14px;line-height:1.1;min-height:42px}
 .game .hint{display:none}
@@ -1494,6 +1500,10 @@ function totpad(){
 }
 function keypad(){
   const pre=S.mod===3?'T':S.mod===2?'D':'';
+  if(S.game&&S.game.mode==='atc'){
+    const t=S.st.tg[S.st.cur],L=t===25?[25]:[t,t+1,t+2].filter(n=>n<=21).map(n=>n===21?25:n);
+    return`<div class="kp kpa" style="--k:${L.length}" role="group" aria-label="Pistenäppäimet">${L.map((n,i)=>`<button class="${i?'':'now'}" data-act="key" data-s="${n}"${i?'':' aria-label="'+(n===25?'Bull':n)+', nykyinen kohde"'}>${n===25?'Bull':n}</button>`).join('')}<button class="ms" data-act="miss">Ohi</button></div>`;
+  }
   if(PHONE.matches&&S.game&&S.game.mode==='cricket')return`<div class="kp kpc" role="group" aria-label="Pistenäppäimet">${[20,19,18,17,16,15].map(n=>`<button data-act="key" data-s="${n}">${pre}${n}</button>`).join('')}<button data-act="key" data-s="25">25</button><button data-act="key" data-s="50">Bull</button><button class="md" data-act="mod" data-v="2" aria-pressed="${S.mod===2}">Tupla</button><button class="md" data-act="mod" data-v="3" aria-pressed="${S.mod===3}">Tripla</button><button class="ms w2" data-act="miss">Ohi</button></div>`;
   return`<div class="kp" role="group" aria-label="Pistenäppäimet">${Array.from({length:20},(_,i)=>`<button data-act="key" data-s="${i+1}">${pre}${i+1}</button>`).join('')}
   <button class="md" data-act="mod" data-v="2" aria-pressed="${S.mod===2}">Tupla</button><button class="md" data-act="mod" data-v="3" aria-pressed="${S.mod===3}">Tripla</button><button data-act="key" data-s="25">25</button><button data-act="key" data-s="50">Bull</button><button class="ms" data-act="miss">Ohi</button></div>`;
@@ -1513,7 +1523,7 @@ function vGame(){
     ${st.over||tf?'':(ph&&im!=='board'?'':'<button class="btn" data-act="miss">Ohi</button>')+'<button class="btn end" data-act="endturn">Vuoro valmis</button>'}
     <button class="btn" data-act="inputt">Syöttötapa</button>
     <button class="btn" data-act="${ph?'menu':'quit'}">${ph?'Valikko':'Lopeta peli'}</button></div>
-    <p class="mute sm hint">${im==='total'?'Kirjoita koko vuoron pisteet näppäimistöllä ja paina Enter.':im==='board'?'Napauta taulua kohdasta, johon tikka osui. Napautus taulun ulkopuolelle on ohi.':'Valitse tarvittaessa ensin tupla tai tripla, sitten numero.'} Ctrl+Z peruu viimeisen kirjauksen.</p>
+    <p class="mute sm hint">${im==='total'?'Kirjoita koko vuoron pisteet näppäimistöllä ja paina Enter.':im==='board'?'Napauta taulua kohdasta, johon tikka osui. Napautus taulun ulkopuolelle on ohi.':g.mode==='atc'?'Näkyvissä ovat seuraavat kolme kohdetta. Ensimmäinen on nyt vuorossa.':'Valitse tarvittaessa ensin tupla tai tripla, sitten numero.'} Ctrl+Z peruu viimeisen kirjauksen.</p>
     ${CAM.on?`<div class="camsm">${CAM.u.filter(u=>u.on).map(u=>`<canvas class="camc" id="camc${u.i}" aria-label="Kameran ${u.i+1} kuva"></canvas>`).join('')}<div><b>Kamera</b><p id="camst" class="mute sm" aria-live="polite">${esc(CAM.status)}</p><p class="mute sm">${CAM.cfg.use?'Väärän tunnistuksen korjaat: Peru tikka ja oikea kohta taulusta.':'Kamera ei syötä peliin (asetus pois).'}</p></div></div>`:''}
   </section></div>`;
 }
@@ -1838,7 +1848,7 @@ function act(a,b){
       if(o.mode==='x01')say(S.caller==='en'?`${pl[0].name} to throw first. Game on!`:`${pl[0].name} aloittaa. Peli alkaa!`,['start']);break}
     case'resume':S.game=S.resume;S.resume=null;S.view='game';S.ack=-1;break;
     case'drop':S.resume=null;LS.set('darts.cur',null);break;
-    case'key':{let s=+b.dataset.s,m=S.mod;if(s===50){s=25;m=2}else if(s===25)m=1;throwDart({s,m});return}
+    case'key':{let s=+b.dataset.s,m=S.mod;if(s===50){s=25;m=2}else if(s===25||S.game&&S.game.mode==='atc')m=1;throwDart({s,m});return}
     case'mod':S.mod=S.mod===+v?1:+v;break;
     case'miss':throwDart({s:0,m:0});return;
     case'endturn':{const g=S.game,st=S.st;if(!g||!st||st.over||isBotTurn())return;const k=3-st.turn.length;for(let i=0;i<k;i++)g.darts.push({s:0,m:0});S.mod=1;afterChange(true);return}
