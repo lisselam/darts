@@ -223,7 +223,7 @@ ol.sel{list-style:none;padding:0;margin:0}
 .dlg .opt,.dlg .grp{background:var(--p2)}.dlg .grp .opt{background:none}.opt.wd{padding-bottom:12px}.opt.wd .chips{width:100%}.opt.wd .chip{flex:1;padding:0 1px}.dlg .row{margin-top:16px}.dlg .row .btn{flex:1 1 40%}.dlg .row .btn.pri{flex:1 1 100%}
 .score{font:800 40px/1.1 var(--f);color:var(--sis)}
 .wn{display:grid;justify-items:center;text-align:center;gap:8px;margin:-22px -20px 14px;padding:22px 20px 16px;background:repeating-conic-gradient(from 0deg at 50% 62px,rgba(255,255,255,.055) 0 9deg,transparent 0 18deg),linear-gradient(170deg,var(--c),transparent 95%);border-radius:26px 26px 0 0}.wn .av{width:76px;height:76px;font-size:40px;box-shadow:0 0 0 4px var(--gold)}.wn h2{margin:0;font-size:32px}.wn p{margin:0;color:var(--ink)}
-#ov:has(.bb,.coinw,.wheel) .dlg{text-align:center}#ov:has(.bb,.coinw,.wheel) .row{justify-content:center}
+#ov:has(.bb,.coinw) .dlg{text-align:center}#ov:has(.bb,.coinw) .row{justify-content:center}
 .pick.firstp button{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:68px}.pick.firstp b{font-size:18px}.pick.firstp span{text-align:left}.fn{color:var(--l)}.bnow{margin:0 0 8px;min-height:1.4em}
 .bb{display:block;width:min(100%,46dvh - var(--lift)*.4);aspect-ratio:1;margin:0 auto;border-radius:14px;touch-action:manipulation}#bboard{cursor:crosshair}.bb.many{width:min(100%,36dvh - var(--lift)*.85)}
 .bres{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;margin-top:8px;font-size:15px}.bopt{justify-content:center;margin-top:10px}
@@ -231,8 +231,9 @@ ol.sel{list-style:none;padding:0;margin:0}
 @media(orientation:landscape) and (max-height:480px){.dlg:has(.coinw) .row .btn.pri{flex:1 1 40%}.coinw{height:calc(46dvh - var(--lift)*.7)}}
 @media(orientation:landscape) and (max-height:480px){.pick:has([data-act=input]){grid-template-columns:1fr 1fr}.pick [data-act=input]{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:52px}.pick [data-act=input]:nth-child(2){border-top:0}.pick:has([data-act=input]) span{text-align:left}.pick [data-act=talk]{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:52px}.dlg:has([data-act=input]) .row{margin-top:8px}}
 .cleg{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px;margin:8px 0 0;font-size:15px;color:var(--mute)}.cleg span{display:inline-flex;align-items:center;gap:6px;overflow-wrap:anywhere}.cleg b{color:var(--l);font-weight:700}.cleg i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c)}.cleg .off{opacity:.45}
-.wheel{display:block;width:min(100%,340px,46dvh - var(--lift)*.75);margin:6px auto}.wheel .off{opacity:.35}.hand{animation:hand 4.2s cubic-bezier(.12,.7,.15,1) both}
-@keyframes hand{from{transform:rotate(0)}to{transform:rotate(var(--a))}}
+.coinw.whl{height:min(368px,46dvh - var(--lift)*.72);margin:8px 0 4px}.coinw.whl+div{text-wrap:balance}.dlg:has(.whl)>h2{line-height:35px}.dlg:has(.whl.lg)>h2{font-size:20px}
+/* matalalla vaakanäytöllä pyörä vasemmalle, teksti ja napit oikealle */
+@media(orientation:landscape) and (max-height:480px){#ov .dlg:has(.whl){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:16px;align-items:center;width:min(620px,100%)}.dlg:has(.whl)>*{grid-column:2}.dlg:has(.whl)>h2{grid-row:2}.dlg .coinw.whl{grid-column:1;grid-row:1/6;height:min(330px,100dvh - 76px - var(--lift));margin:0}.dlg:has(.whl)>.coinw+div{grid-row:3}.dlg:has(.whl)>.row{grid-row:4}.dlg:has(.whl) .row .btn.pri,.dlg:has(.whl) .row .btn{flex:1 1 40%;padding-inline:6px;white-space:nowrap}}
 .sw{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:8px;flex:1 1 100%}.sw button{aspect-ratio:1;min-height:0;padding:0;border:0;border-radius:50%;background:var(--c);color:#fff;font:700 18px/1 var(--f)}.sw [aria-pressed=true]{box-shadow:0 0 0 3px var(--p),0 0 0 6px var(--ink)}
 /* tilastot */
 .hd{padding:14px 6px 0}.hd .ht{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}.hd p{margin:0;color:var(--mute);font-size:15px;line-height:1.3}.hd .n1x{font:800 72px/1 var(--f)}.hd .ht p:last-child{text-align:right}.up{color:var(--good);font-weight:600}.dn{color:var(--bad);font-weight:600}
@@ -744,7 +745,7 @@ function bullPut(p,bot){
 }
 function drawNew(pl){
   const n=pl.length,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  return{t:'draw',pl,w:Math.floor(Math.random()*n),j:Math.random()*.7-.35,t0:Date.now(),dur:calm?0:n===2?KT.end:4200};
+  return{t:'draw',pl,w:Math.floor(Math.random()*n),j:Math.random()*.7-.35,t0:Date.now(),dur:calm?0:n===2?KT.end:WT.end};
 }
 const drawDone=d=>Date.now()-d.t0>=d.dur;
 /* Aloitusjärjestys: bullissa etäisyyden mukaan, arvonnassa voittajasta eteenpäin listan järjestyksessä. */
@@ -777,22 +778,22 @@ function coinPose(d,t){
 const goldGrad=(x,r,flip)=>{const g=x.createLinearGradient(-r*.7,-r*.7,r*.7,r*.7);[['#fff4c2',0],['#ecc452',.32],['#b98423',.62],['#8a5c12',.84],['#dcae45',1]].forEach(([c,p])=>g.addColorStop(flip?1-p:p,c));return g};
 /* Teksti kaarelle: ylös myötäpäivään, alas vastapäivään, molemmat luettavissa pystyssä. Mitat sadasosina säteestä,
    koska selain pyöristää alle pikselin kokoisen fontin mitat väärin. */
-function arcText(x,t,r,size,down,max){
+function arcText(x,t,r,size,down,max,ink='#3d2806',hl='rgba(255,246,205,.85)',min=12){
   x.save();x.scale(.01,.01);
   const F=getComputedStyle(document.documentElement).getPropertyValue('--f');let k=[...t],W;
   const set=()=>{x.font=`700 ${size}px ${F}`;W=k.map(c=>x.measureText(c).width+size*.07);return W.reduce((a,b)=>a+b,0)/r};
-  let w=set();while(w>max&&size>12){size*=.94;w=set()}
+  let w=set();while(w>max&&size>min){size*=.94;w=set()}
   while(w>max&&k.length>2){k=k.slice(0,-2).concat('…');w=set()}
   x.textAlign='center';x.textBaseline='middle';let p=-w/2;
-  k.forEach((c,i)=>{const m=p+W[i]/r/2;p+=W[i]/r;x.save();x.rotate(down?-m:m);x.translate(0,down?r:-r);x.fillStyle='rgba(255,246,205,.85)';x.fillText(c,.9,1.3);x.fillStyle='#3d2806';x.fillText(c,0,0);x.restore()});
+  k.forEach((c,i)=>{const m=p+W[i]/r/2;p+=W[i]/r;x.save();x.rotate(down?-m:m);x.translate(0,down?r:-r);x.fillStyle=hl;x.fillText(c,.9,1.3);x.fillStyle=ink;x.fillText(c,0,0);x.restore()});
   x.restore();
 }
-function coinFace(p,col,i,S){
+function coinFace(p,col,i,S,top=i?'KLAAVA':'KRUUNA'){
   const cv=document.createElement('canvas');cv.width=cv.height=S;const x=cv.getContext('2d'),disc=(r,f)=>{x.beginPath();x.arc(0,0,r,0,7);x.fillStyle=f;x.fill()},ring=(r,w,c)=>{x.beginPath();x.arc(0,0,r,0,7);x.lineWidth=w;x.strokeStyle=c;x.stroke()};
   x.translate(S/2,S/2);x.scale(S/2,S/2);
   disc(1,goldGrad(x,1));ring(.955,.075,goldGrad(x,1,true));ring(.993,.014,'rgba(70,44,6,.7)');ring(.912,.014,'rgba(70,44,6,.6)');ring(.897,.012,'rgba(255,246,205,.7)');
   for(let k=0;k<72;k++){const a=k*Math.PI/36,X=.957*Math.cos(a),Y=.957*Math.sin(a);x.beginPath();x.arc(X+.005,Y+.006,.017,0,7);x.fillStyle='rgba(70,44,6,.6)';x.fill();x.beginPath();x.arc(X,Y,.014,0,7);x.fillStyle='#fff0b4';x.fill()}
-  arcText(x,i?'KLAAVA':'KRUUNA',77,16.5,false,2.3);arcText(x,p.name,77,20,true,2.5);
+  arcText(x,top,77,16.5,false,2.3);arcText(x,p.name,77,20,true,2.5);
   for(const s of[-1,1]){x.beginPath();x.arc(s*.765,0,.034,0,7);x.fillStyle='#3d2806';x.fill()}
   /* keskusta: pelaajan väri ja tikkataulun sektorit */
   disc(.635,col[0]);
@@ -808,18 +809,22 @@ function coinFace(p,col,i,S){
   x.fillStyle='rgba(0,0,0,.5)';x.fillText(L,2,y+3);x.fillStyle=G;x.fillText(L,0,y);
   return cv;
 }
+/* Piirtopinta ruudun päälle ja piirtoalueen paikka siinä. Kortin korkeus voi muuttua kesken: kuva liukuu uuteen paikkaan eikä hyppää. */
+function fxFit(box,T,t){
+  const b=box.getBoundingClientRect(),dpr=Math.min(2.5,devicePixelRatio||1),vw=document.documentElement.clientWidth,vh=innerHeight,W=Math.min(vw,640),cv=CN.cv;
+  const left=Math.round(clamp01((b.left+b.width/2-W/2)/Math.max(1,vw-W))*(vw-W)),y=b.top+b.height/2,pw=Math.round(W*dpr),ph=Math.round(vh*dpr);
+  CN.y=CN.y==null||t>T.end+T.idle||CN.vh!==vh?y:CN.y+(y-CN.y)*.22;CN.vh=vh;
+  if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}
+  cv.style.cssText=`left:${left}px;width:${W}px;height:${vh}px`;
+  const x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.clearRect(0,0,pw,ph);
+  return{b,dpr,vh,cx:b.left+b.width/2-left,y:CN.y,cv,x};
+}
 function coinDraw(d,t){
   const box=$('#ov .coinw');if(!box)return;
-  const b=box.getBoundingClientRect(),dpr=Math.min(2.5,devicePixelRatio||1),vw=document.documentElement.clientWidth,vh=innerHeight,W=Math.min(vw,640),cv=CN.cv;
-  const R=Math.min(b.height,b.width)*.46,left=Math.round(clamp01((b.left+b.width/2-W/2)/Math.max(1,vw-W))*(vw-W)),cy0=b.top+b.height/2;
-  /* kortin korkeus voi muuttua heiton aikana: kolikko liukuu uuteen paikkaan eikä hyppää */
-  CN.y=CN.y==null||t>KT.end+KT.idle||CN.vh!==vh?cy0:CN.y+(cy0-CN.y)*.22;CN.vh=vh;
-  const pw=Math.round(W*dpr),ph=Math.round(vh*dpr);if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}
-  cv.style.cssText=`left:${left}px;width:${W}px;height:${vh}px`;
+  const {b,dpr,vh,cx,cv,x}=fxFit(box,KT,t),R=Math.min(b.height,b.width)*.46;
   const col=d.pl.map((_,i)=>pcx({players:d.pl},i)),S=Math.round(R*2*dpr),key=S+d.pl.map((p,i)=>p.name+col[i]).join();
   if(CN.key!==key){CN.key=key;CN.tex=d.pl.map((p,i)=>coinFace(p,col[i],i,S))}
-  const x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,pw,ph);
-  const P=coinPose(d,t),cx=b.left+b.width/2-left,cT=Math.cos(P.cam),sT=Math.sin(P.cam),cam=v=>[v[0],v[1]*cT-v[2]*sT,v[1]*sT+v[2]*cT];
+  const P=coinPose(d,t),cT=Math.cos(P.cam),sT=Math.sin(P.cam),cam=v=>[v[0],v[1]*cT-v[2]*sT,v[1]*sT+v[2]*cT];
   const ax=[Math.cos(d.j*.6),Math.sin(d.j*.6)],aw=[Math.cos(d.j*.6+P.f),Math.sin(d.j*.6+P.f)],O=v=>rot3(rot3(v,ax,P.a),aw,P.e);
   const nw=O([0,0,1]),n=cam(nw),lean=Math.hypot(nw[0],nw[1]),rise=Math.max(0,Math.min(560,CN.y-R*1.02-14)),room=clamp01(rise/(R*2.5));
   const sc=R*mix(.76,1,P.rev)*(1+mix(.55,.28,room)*P.h),up=rise*P.h+R*.76*lean*sT*(1-clamp01(P.h*6))*(1-P.rev),py=CN.y-up,base=py=>x.setTransform(dpr,0,0,dpr,cx*dpr,py*dpr);
@@ -854,18 +859,134 @@ function coinDraw(d,t){
 }
 function coinOff(){if(!CN)return;cancelAnimationFrame(CN.raf);CN.cv.remove();CN=null}
 function coinFrame(){
-  const d=S.dlg;if(!CN)return;CN.raf=0;if(!d||d.t!=='draw'||d.pl.length!==2){coinOff();return}
-  /* vähennetyssä liikkeessä kesto on 0: vain valmis kolikko */
-  const t=d.dur?Date.now()-d.t0:KT.end+KT.idle+1;coinDraw(d,t);
-  if(t<=KT.end+KT.idle)CN.raf=requestAnimationFrame(coinFrame);
+  const d=S.dlg;if(!CN)return;CN.raf=0;if(!d||d.t!=='draw'){coinOff();return}
+  /* vähennetyssä liikkeessä kesto on 0: vain valmis kolikko tai pyörä */
+  const two=d.pl.length===2,T=two?KT:WT,t=d.dur?Date.now()-d.t0:T.end+T.idle+1;(two?coinDraw:wheelDraw)(d,t);
+  if(t<=T.end+T.idle)CN.raf=requestAnimationFrame(coinFrame);
 }
 function coinRun(){
-  const d=S.dlg;if(!d||d.t!=='draw'||d.pl.length!==2){coinOff();return}
+  const d=S.dlg;if(!d||d.t!=='draw'){coinOff();return}
   if(!CN){const cv=document.createElement('canvas');cv.id='coinfx';cv.setAttribute('aria-hidden','true');document.body.append(cv);CN={cv,raf:0,y:null,key:'',tex:[]}}
   if(!CN.raf)coinFrame();
 }
 const coinSync=()=>{if(CN&&!CN.raf)coinFrame()};
 addEventListener('resize',coinSync);document.addEventListener('scroll',coinSync,true);
+/* ---------- onnenpyörä: aloittajan arvonta, kun pelaajia on 3–8 ----------
+   Kaikki on ajan funktiota kuten kolikossa. Tikka on osoitin: pyörän nastat taivuttavat sitä, ja lopuksi se iskeytyy voittajan sektoriin.
+   Mitat ovat osuuksia kehän säteestä F, kulmat asteita. */
+const WT={pull:300,spin:3700,back:300,lift:330,stab:90,end:4720,idle:3200};
+const WR=.885,PEG=.836,PIV=1.2,TIP=.8,rad=a=>a*Math.PI/180;
+const wheelPegs=n=>Math.max(2,Math.round(18/n));
+/* pyörän kulma: pieni vastaliike, nopea kiihdytys, pitkä hidastus, nytkähdys takaisin ja lopuksi voittaja keskelle ylös */
+function wheelAng(d,t){
+  const w=360/d.pl.length,E=2520-(d.w+.5+d.j)*w,o=1.5,a=.09,q=1.9,g=a/2+(1-a)/(q+1);
+  if(t<WT.pull)return -13*ease(t/WT.pull);
+  let u=(t-WT.pull)/WT.spin;
+  if(u<1){const G=u<a?u*u/2/a:a/2+(1-a)/(q+1)*(1-Math.pow((1-u)/(1-a),q+1));return -13+(E+o+13)*G/g}
+  u=(t-WT.pull-WT.spin)/WT.back;
+  if(u<1)return E+o*Math.exp(-3.2*u)*Math.cos(u*7.5);
+  return E+d.j*w*ease((t-WT.pull-WT.spin-WT.back)/WT.lift);
+}
+/* osoittimen taipuma: nasta työntää kärkeä, kunnes kärki livahtaa sen yli ja napsahtaa takaisin */
+function wheelFlap(d,t){
+  if(t<WT.pull)return 0;
+  const s=360/d.pl.length/wheelPegs(d.pl.length),free=11.5,T=WT.pull+WT.spin,L=T+WT.back,mod=a=>(a%s+s)%s,bend=b=>Math.atan2(PEG*Math.sin(rad(b)),PIV-PEG*Math.cos(rad(b)))*180/Math.PI;
+  /* kärki on jo päässyt nastan yli: vaimeneva värähdys siitä hetkestä, kun se irtosi */
+  const snap=(at,A)=>{let lo=WT.pull,hi=at;for(let i=0;i<16;i++){const m=(lo+hi)/2;if(wheelAng(d,m)<A)lo=m;else hi=m}const r=t-hi;return bend(free)*Math.exp(-r/75)*Math.cos(r/15)};
+  if(t>=T){const E=wheelAng(d,T),b=mod(E);if(b>=free)return snap(T,E-b+free);
+    const c=E-b,h=u=>bend(Math.max(0,wheelAng(d,u)-c));return t<L?h(t):h(L)*(1-ease((t-L)/140))}
+  const A=wheelAng(d,t),b=mod(A),v=(wheelAng(d,t+4)-wheelAng(d,t-4))/8*1000,k=clamp01((v-260)/420);
+  return mix(b<free?bend(b):snap(t,A-b+free),17+4*Math.sin(t*.9)+2*Math.sin(t*.37),k);
+}
+function wheelFace(d,col,S){
+  const cv=document.createElement('canvas');cv.width=cv.height=S;const x=cv.getContext('2d'),n=d.pl.length,w=2*Math.PI/n,m=n*wheelPegs(n)*2,T=-Math.PI/2;
+  const arc=(r,W,c)=>{x.beginPath();x.arc(0,0,r,0,7);x.lineWidth=W;x.strokeStyle=c;x.stroke()};
+  x.translate(S/2,S/2);x.scale(S/2,S/2);
+  d.pl.forEach((p,i)=>{x.beginPath();x.moveTo(0,0);x.arc(0,0,.995,T+i*w,T+(i+1)*w);x.closePath();x.fillStyle=col[i][0];x.fill()});
+  for(let k=0;k<m;k+=2){x.beginPath();x.moveTo(0,0);x.arc(0,0,.885,T+k*2*Math.PI/m,T+(k+1)*2*Math.PI/m);x.fillStyle='rgba(0,0,0,.13)';x.fill()}
+  arc(.525,.05,'rgba(255,255,255,.13)');
+  const g=x.createRadialGradient(0,0,.1,0,0,1);g.addColorStop(0,'rgba(255,255,255,.16)');g.addColorStop(.55,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.34)');x.beginPath();x.arc(0,0,1,0,7);x.fillStyle=g;x.fill();
+  arc(.943,.115,'rgba(20,12,4,.55)');arc(.883,.012,'#e8c25a');arc(.992,.016,'#b98423');
+  for(let i=0;i<n;i++){const c=Math.cos(T+i*w),s=Math.sin(T+i*w);x.beginPath();x.moveTo(0,0);x.lineTo(c,s);x.lineWidth=.026;x.strokeStyle='rgba(30,18,4,.55)';x.stroke();x.lineWidth=.014;x.strokeStyle='#f0cf72';x.stroke()}
+  d.pl.forEach((p,i)=>{x.save();x.rotate((i+.5)*w);arcText(x,p.name,72,n>5?13.5:n>3?16:18,false,w*.86,'#fff','rgba(0,0,0,.55)',10.5);x.restore()});
+  for(let k=0;k<m/2;k++){const a=T+k*4*Math.PI/m,X=PEG/WR*Math.cos(a),Y=PEG/WR*Math.sin(a),r=k%(m/2/n)?.02:.028,q=x.createRadialGradient(X-r*.35,Y-r*.35,0,X,Y,r);
+    x.beginPath();x.arc(X+.007,Y+.01,r*1.1,0,7);x.fillStyle='rgba(0,0,0,.5)';x.fill();q.addColorStop(0,'#fffbe0');q.addColorStop(.5,'#ecc452');q.addColorStop(1,'#8a5c12');x.beginPath();x.arc(X,Y,r,0,7);x.fillStyle=q;x.fill()}
+  return cv;
+}
+/* valmiiksi pehmennetty kuva nopeaan vauhtiin: BLUR asteen pyyhkäisy */
+const BLUR=6;
+function wheelBlur(f){
+  const c=document.createElement('canvas'),S=c.width=c.height=f.width,x=c.getContext('2d');x.translate(S/2,S/2);
+  for(let i=0;i<10;i++){x.globalAlpha=1/(i+1);x.drawImage(f,-S/2,-S/2);x.rotate(rad(-BLUR/10))}
+  return c;
+}
+/* kiinteä kehä, lampun hehku ja navan bull */
+function wheelParts(F,dpr){
+  const mk=(s,f)=>{const c=document.createElement('canvas');c.width=c.height=Math.ceil(s*dpr);const x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.scale(c.width/2,c.width/2);f(x);return c},ring=(x,r,w,c)=>{x.beginPath();x.arc(0,0,r,0,7);x.lineWidth=w;x.strokeStyle=c;x.stroke()},disc=(x,r,c)=>{x.beginPath();x.arc(0,0,r,0,7);x.fillStyle=c;x.fill()};
+  return{
+    frame:mk(2*F,x=>{ring(x,.942,.114,goldGrad(x,1));ring(x,.944,.07,'#2a1708');ring(x,.944,.058,'#3b210c');ring(x,.98,.01,'rgba(255,246,205,.75)');ring(x,.995,.01,'rgba(70,44,6,.7)');ring(x,.905,.008,'rgba(255,246,205,.55)');ring(x,.889,.012,'rgba(40,24,4,.8)')}),
+    lamp:mk(.34*F,x=>{const g=x.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(255,255,240,1)');g.addColorStop(.13,'rgba(255,240,180,1)');g.addColorStop(.2,'rgba(255,205,95,.55)');g.addColorStop(.5,'rgba(255,180,60,.14)');g.addColorStop(1,'rgba(255,170,50,0)');disc(x,1,g)}),
+    hub:mk(.6*F,x=>{disc(x,1,goldGrad(x,1));ring(x,.985,.03,'rgba(70,44,6,.7)');ring(x,.86,.03,'rgba(255,246,205,.7)');disc(x,.8,'#3d2806');disc(x,.75,'#1d7a46');
+      for(let k=0;k<20;k+=2){x.beginPath();x.moveTo(0,0);x.arc(0,0,.75,k*Math.PI/10,(k+1)*Math.PI/10);x.fillStyle='rgba(0,0,0,.14)';x.fill()}
+      ring(x,.42,.05,'#e8c25a');disc(x,.4,'#cf2a2a');const g=x.createRadialGradient(-.25,-.3,.05,0,0,.8);g.addColorStop(0,'rgba(255,255,255,.4)');g.addColorStop(.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.4)');disc(x,.8,g)})};
+}
+/* tikka kärki alaspäin, kärki origossa, mitat osuuksina F:stä */
+function wheelDart(x,c,l){
+  const box=(a,b,w,v,f)=>{x.beginPath();x.moveTo(-w,-a);x.lineTo(w,-a);x.lineTo(v,-b);x.lineTo(-v,-b);x.closePath();x.fillStyle=f;x.fill()},gr=(w,...c)=>{const g=x.createLinearGradient(-w,0,w,0);c.forEach((k,i)=>g.addColorStop(i/(c.length-1),k));return g};
+  box(0,.13,.002,.011,gr(.011,'#8d949c','#f4f7fa','#6b727a'));
+  box(.12,.145,.012,.027,gr(.027,'#8a5c12','#fff0b4','#7a5210'));box(.145,.3,.027,.03,gr(.03,'#8a5c12','#ecc452','#fff4c2','#c08a28','#6d480c'));box(.3,.325,.03,.014,gr(.03,'#8a5c12','#fff0b4','#7a5210'));
+  for(let k=0;k<6;k++){x.fillStyle='rgba(60,36,4,.5)';x.fillRect(-.03,-(.172+k*.02),.06,.007)}
+  box(.32,.4,.012,.012,gr(.012,'#1c1a19','#77706a','#1c1a19'));
+  const wing=s=>{x.beginPath();x.moveTo(0,-.36);x.lineTo(s*.088,-.425);x.lineTo(s*.088,-.525);x.lineTo(0,-.495);x.closePath()};
+  for(const s of[-1,1]){wing(s);x.fillStyle=c;x.fill();x.fillStyle=s<0?'rgba(255,255,255,.2)':'rgba(0,0,0,.2)';x.fill();x.lineWidth=.007;x.strokeStyle=l;x.stroke()}
+  box(.36,.5,.006,.006,'rgba(255,255,255,.7)');
+}
+function wheelDraw(d,t){
+  const box=$('#ov .coinw');if(!box)return;
+  const o=fxFit(box,WT,t),{b,dpr,cv,x}=o,F=Math.min(b.height/2.44,b.width/2-2),n=d.pl.length,w=360/n,cx=o.cx,cy=o.y+F*.21,won=t-WT.end;
+  const col=d.pl.map((_,i)=>pcx({players:d.pl},i)),S=Math.round(2*F*WR*dpr),key='h'+S+d.pl.map((p,i)=>p.name+col[i]).join();
+  if(CN.key!==key){CN.key=key;const f=wheelFace(d,col,S);CN.tex=[f,wheelBlur(f),wheelParts(F,dpr),coinFace(d.pl[d.w],col[d.w],0,Math.round(1.12*F*dpr),'ALOITTAA')]}
+  const [face,soft,{frame,lamp,hub},medal]=CN.tex,A=wheelAng(d,t),wl=col[d.w][1],base=(X=0,Y=0,s=1)=>x.setTransform(dpr*s,0,0,dpr*s,(cx+X)*dpr,(cy+Y)*dpr),spr=(c,X,Y,s)=>x.drawImage(c,X-s,Y-s,2*s,2*s);
+  const under=Math.floor(((-A%360+360)%360)/w)%n;cv.dataset.up=under;
+  /* isku tärisyttää pyörää hieman */
+  const hit=won>0&&won<320?Math.exp(-won/80)*Math.sin(won/14)*F*.02:0,rw=F*WR;
+  base();
+  let g=x.createRadialGradient(0,F*.07,F*.86,0,F*.07,F*1.1);g.addColorStop(0,'rgba(0,0,0,.6)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(0,F*.07,F*1.1,0,7);x.fill();
+  /* voittajan hohto ja säteet kehän takana */
+  if(won>0){const k=ease(won/420);g=x.createRadialGradient(0,0,F*.92,0,0,F*1.32);g.addColorStop(0,wl);g.addColorStop(1,wl+'00');x.globalAlpha=.42*k;x.fillStyle=g;x.beginPath();x.arc(0,0,F*1.32,0,7);x.fill();
+    const q=won/1600;if(q<1){x.globalAlpha=.36*Math.sin(Math.PI*Math.sqrt(q));g=x.createRadialGradient(0,0,F*.95,0,0,F*1.5);g.addColorStop(0,'#ffe9a3');g.addColorStop(1,'rgba(255,233,163,0)');x.fillStyle=g;for(let i=0;i<16;i++){const a=i*Math.PI/8+won/2600;x.beginPath();x.moveTo(0,0);x.arc(0,0,F*1.5,a-.09,a+.09);x.fill()}}x.globalAlpha=1}
+  /* pyörä: nopeassa vauhdissa monta kuvaa limittäin tekee liike-epäterävyyden */
+  const sw=Math.abs(A-wheelAng(d,Math.max(0,t-14))),fast=sw>BLUR,N=Math.max(1,Math.min(6,Math.round(sw/(fast?BLUR:1.2))));
+  for(let i=0;i<N;i++){base(0,hit);x.rotate(rad(A-sw*i/N));x.globalAlpha=1/(i+1);spr(fast?soft:face,0,0,rw)}
+  x.globalAlpha=1;base(0,hit);
+  if(won>-200){const k=ease((won+200)/420),h=rad(w/2),T=-Math.PI/2,p=won>0&&won<WT.idle?.06*(1-Math.cos(won/190))*(1-won/WT.idle):0;
+    x.beginPath();x.moveTo(0,0);x.arc(0,0,rw,T+h,T-h+2*Math.PI);x.closePath();x.fillStyle=`rgba(12,8,5,${.62*k})`;x.fill();
+    x.beginPath();x.moveTo(0,0);x.arc(0,0,rw*.985,T-h,T+h);x.closePath();x.fillStyle=`rgba(255,244,205,${(.03+p)*k})`;x.fill();x.lineJoin='round';x.lineWidth=F*.026;x.strokeStyle=`rgba(255,226,140,${k})`;x.stroke()}
+  /* valo pysyy paikallaan, vaikka pyörä pyörii */
+  g=x.createLinearGradient(-rw*.6,-rw,rw*.5,rw);g.addColorStop(0,'rgba(255,255,255,.26)');g.addColorStop(.42,'rgba(255,255,255,.03)');g.addColorStop(.6,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.28)');x.beginPath();x.arc(0,0,rw,0,7);x.fillStyle=g;x.fill();
+  spr(frame,0,0,F);
+  /* lamput juoksevat pyörän tahdissa, voiton jälkeen vilkkuvat ja jäävät palamaan */
+  for(let i=0;i<24;i++){const a=rad(i*15+7.5-90),r=.944*F;let k=.16+.84*Math.pow(Math.max(0,Math.cos(rad(i*120-A*.9))),2);
+    if(won>0){const q=won<900?(Math.floor(won/150)%2?.25:1):.55+.45*Math.cos(rad(i*120)-(won-900)/260);k=mix(q,.9,ease((won-WT.idle+900)/900))}
+    x.beginPath();x.arc(r*Math.cos(a),r*Math.sin(a),F*.019,0,7);x.fillStyle='#a8772a';x.fill();x.globalAlpha=k;spr(lamp,r*Math.cos(a),r*Math.sin(a),F*.15);x.globalAlpha=1}
+  /* napa kääntyy voittajan mitaliksi */
+  const fl=clamp01((won-60)/520),e=ease(fl),bk=fl>=1?1:1+2.2*Math.pow(fl-1,3)+1.2*Math.pow(fl-1,2),hr=F*mix(.2,.56,clamp01(bk>1?1:bk))*(1+.06*Math.sin(Math.PI*fl)),c=Math.cos(Math.PI*e);
+  g=x.createRadialGradient(0,hr*.1,hr*.8,0,hr*.1,hr*1.22);g.addColorStop(0,'rgba(0,0,0,.6)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(0,hr*.1,hr*1.22,0,7);x.fill();
+  x.save();x.scale(Math.max(.02,Math.abs(c)),1);if(c>0){x.rotate(rad(A));spr(hub,0,0,hr)}else{spr(medal,0,0,hr);x.beginPath();x.arc(0,0,hr*.995,0,7);const q=(won-560)/700;
+    if(q>0&&q<1){const m=mix(-1.7,1.7,q)*hr,h=hr*.35,lg=x.createLinearGradient(m-h,m-h,m+h,m+h);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(.5,'rgba(255,255,255,.7)');lg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=lg;x.fill()}}
+  if(Math.abs(c)<.98){x.beginPath();x.arc(0,0,hr,0,7);x.fillStyle=`rgba(20,10,0,${.5*(1-Math.abs(c))})`;x.fill()}x.restore();
+  /* osoitintikka */
+  const s0=WT.end-WT.stab-WT.lift,up=.1*ease((t-s0)/(WT.lift*.85)),st=clamp01((t-WT.end+WT.stab)/WT.stab),tip=mix(TIP+up,.742,st*st),qv=won>0&&won<700?7*Math.exp(-won/150)*Math.sin(won/17):0,fp=wheelFlap(d,t);
+  const pc=won>-WT.lift?col[d.w]:col[under],dart=(X,Y,sh)=>{base(X,Y+hit);x.scale(F,F);if(st>0){x.translate(0,-tip);x.rotate(rad(qv))}else{x.translate(0,-PIV-up);x.rotate(rad(-fp));x.translate(0,PIV-TIP)}
+    if(sh){x.globalAlpha=.32;x.fillStyle='#000';x.beginPath();x.moveTo(0,0);x.lineTo(.028,-.14);x.lineTo(.028,-.34);x.lineTo(.085,-.42);x.lineTo(.085,-.52);x.lineTo(-.085,-.52);x.lineTo(-.085,-.42);x.lineTo(-.028,-.34);x.lineTo(-.028,-.14);x.closePath();x.fill();x.globalAlpha=1}else wheelDart(x,pc[0],pc[1])};
+  const sd=F*(.025+.12*up);dart(sd,sd*1.4,true);dart(0,0,false);
+  /* iskurengas ja konfetti */
+  base(0,-.742*F);
+  if(won>0&&won<420){const u=won/420;x.beginPath();x.arc(0,0,F*(.03+.34*Math.sqrt(u)),0,7);x.lineWidth=5*(1-u);x.strokeStyle=`rgba(255,240,190,${.9*(1-u)})`;x.stroke()}
+  base();
+  if(won>0&&won<1500){const s=won/1000;for(let i=0;i<44;i++){const a=i*2.399+d.j*3,z=(.75+((i*37)%17)/15)*F,q=1-Math.exp(-2.6*s),X=Math.cos(a)*(F*.8+z*q),Y=Math.sin(a)*(F*.8+z*q)+F*1.1*s*s,r=2+((i*13)%4);
+    x.save();x.globalAlpha=clamp01(1.3-s/1.1);x.translate(X,Y);x.rotate(a+s*9*(i%2?1:-1));x.fillStyle=i%3?i%3>1?'#ffe08a':wl:'#fff6d8';x.fillRect(-r,-r*.55,2*r,1.1*r);x.restore()}}
+}
 let firstT=0;
 function firstTick(){
   clearTimeout(firstT);coinRun();const d=S.dlg;if(!d)return;
@@ -895,17 +1016,10 @@ function bullDlg(d){
   ${done?'':`<div class="chips bopt"><button class="chip" data-act="bzoom">${d.zoom?'Koko taulu':'Lähikuva'}</button><button class="chip" data-act="bmiss" ${bot?'disabled':''}>Ohi taulun</button></div>`}${firstEnd(d)}`);
 }
 function drawDlg(d){
-  const n=d.pl.length,done=drawDone(d),pc=i=>pcol({players:d.pl},i),an=`animation-duration:${d.dur}ms;animation-delay:${-(Date.now()-d.t0)}ms`;
-  let pic;
-  if(n===2)pic=`<div class="coinw"></div><p class="cleg">${[0,1].map(i=>`<span class="${done&&i!==d.w?'off':''}" style="${pc(i)}"><i></i>${i?'Klaava':'Kruuna'} <b>${esc(d.pl[i].name)}</b></span>`).join('')}</p>`;
-  else{
-    const w=360/n;
-    pic=`<svg class="wheel" viewBox="-160 -160 320 320" aria-hidden="true">${d.pl.map((p,i)=>{const[x1,y1]=pt(150,i*w),[x2,y2]=pt(150,(i+1)*w),[tx,ty]=pt(104,(i+.5)*w),nm=[...p.name],t=nm.length>10?nm.slice(0,9).join('')+'…':p.name;
-      return`<g style="${pc(i)}" class="${done&&i!==d.w?'off':''}"><path d="M0 0L${x1} ${y1}A150 150 0 0 1 ${x2} ${y2}Z" fill="var(--c)" stroke="#15110e" stroke-width="3"/><text x="${tx}" y="${ty+6}" text-anchor="middle" font-size="${n>6?15:18}" font-weight="700" fill="#fff">${esc(t)}</text></g>`}).join('')}
-      <g class="hand" style="--a:${1800+(d.w+.5+d.j)*w}deg;${an}"><path d="M0 -76L13 -44L5 -44L5 40L-5 40L-5 -44L-13 -44Z" fill="#f4ecdc" stroke="#15110e" stroke-width="2"/></g><circle r="13" fill="#f4ecdc" stroke="#15110e" stroke-width="3"/></svg>`;
-  }
-  const r=done?firstOrder(d):null;
-  return dlgBox(done?`${firstName(d,d.w)} aloittaa`:n===2?'Kolikko lentää…':'Hyrrä pyörii…',`${pic}<div aria-live="polite">${r?firstRest(d,r):''}</div>${firstEnd(d)}`);
+  const n=d.pl.length,done=drawDone(d),two=n===2,pc=i=>pcol({players:d.pl},i),r=d.pl.map((_,i)=>(d.w+i)%n);
+  const pic=two?`<div class="coinw"></div><p class="cleg">${[0,1].map(i=>`<span class="${done&&i!==d.w?'off':''}" style="${pc(i)}"><i></i>${i?'Klaava':'Kruuna'} <b>${esc(d.pl[i].name)}</b></span>`).join('')}</p>`:`<div class="coinw whl${done&&[...d.pl[d.w].name].length>13?' lg':''}"></div>`;
+  /* loppujen järjestyksen rivi varaa tilansa jo arvonnan aikana, jotta kortti ei hypähdä */
+  return dlgBox(done?`${firstName(d,d.w)} aloittaa`:two?'Kolikko lentää…':'Hyrrä pyörii…',`${pic}<div aria-live="polite"${done?'':' style="visibility:hidden"'}>${firstRest(d,r)}</div>${firstEnd(d)}`);
 }
 
 /* ---------- tallennus: tili (db) tai tämä selain ---------- */
