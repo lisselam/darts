@@ -460,7 +460,7 @@ const MODES={
       if(st.cur===0){
         st.round++;
         if(st.round>=g.o.targets.length){
-          st.over=true;let w=0;st.ps.forEach((q,i)=>{const b=st.ps[w];if(q.co>b.co||(q.co===b.co&&q.dsucc<b.dsucc))w=i});st.winner=w;return;
+          st.over=true;let w=0;st.ps.forEach((q,i)=>{const b=st.ps[w];if(q.co>b.co||(q.co===b.co&&q.dsucc<b.dsucc))w=i});const b=st.ps[w];st.winner=st.ps.filter(q=>q.co===b.co&&q.dsucc===b.dsucc).length>1?-1:w;return;
         }
         st.rem.fill(g.o.targets[st.round]);
       }else st.rem[rec.p]=g.o.targets[st.round];
@@ -494,7 +494,7 @@ function rHit(mode,t,d){
 }
 const tLab=(mode,t)=>mode==='bob'?(t===25?'D-Bull':'D'+t):t==='D'?'Mikä tahansa tupla':t==='T'?'Mikä tahansa tripla':t==='B'||t===25?'Bull':String(t);
 function roundMode(mode){return{
-  leg(g,st){st.round=0;st.sc=g.players.map(()=>RSTART[mode]);st.out=g.players.map(()=>false);st.tgt=RT[mode](g)},
+  leg(g,st){st.round=0;st.sc=g.players.map(()=>RSTART[mode]);st.out=g.players.map(()=>false);st.dr=g.players.map(()=>0);st.tgt=RT[mode](g)},
   turnStart(g,st){st.tS=0;st.tN=0},
   dart(g,st,d){
     const p=st.cur,t=st.tgt[st.round],v=rHit(mode,t,d);
@@ -506,14 +506,15 @@ function roundMode(mode){return{
   score(g,st){return st.tS},
   after(g,st,rec){
     const p=rec.p,t=st.tgt[st.round],before=st.sc[p];
-    if(mode==='bob'){st.sc[p]+=st.tN?st.tS:-(t===25?50:2*t);if(st.sc[p]<=0){st.sc[p]=Math.max(0,st.sc[p]);st.out[p]=true}}
+    if(mode==='bob'){st.sc[p]+=st.tN?st.tS:-(t===25?50:2*t);if(st.sc[p]<=0){st.sc[p]=Math.max(0,st.sc[p]);st.out[p]=true;st.dr[p]=st.round}}
     else if(mode==='hi')st.sc[p]=st.tN?st.sc[p]+st.tS:Math.floor(st.sc[p]/2);
     else st.sc[p]+=st.tS;
     rec.score=st.sc[p]-before;rec.halved=mode==='hi'&&!st.tN;rec.out=st.out[p];
     let k=p,guard=0;
     do{k=(k+1)%st.n;if(k===0)st.round++;guard++}while(st.out[k]&&guard<=st.n*2);
     if(st.round>=st.tgt.length||st.out.every(Boolean)){
-      st.over=true;let w=0;st.sc.forEach((s,i)=>{if(s>st.sc[w])w=i});st.winner=mode==='sk'&&st.sc.filter(s=>s===st.sc[w]).length>1?-1:w;st.ps.forEach((q,i)=>q.fin=st.sc[i]);return;
+      /* Tasapisteet = tasapeli. Bob's 27:ssä kaikkien pudottua voittaa se, joka pysyi mukana pisimpään. */
+      st.over=true;const top=Math.max(...st.sc),E=st.sc.map((s,i)=>i).filter(i=>st.sc[i]===top),far=Math.max(...E.map(i=>st.dr[i])),B=E.filter(i=>st.dr[i]===far);st.winner=B.length>1?-1:B[0];st.ps.forEach((q,i)=>q.fin=st.sc[i]);return;
     }
     st.cur=k;
   }
@@ -609,7 +610,7 @@ function trSummary(g,st){
 }
 
 const MODEDESC={
-  bob:"Bob's 27: aloitat 27 pisteestä ja heität kierroksittain tuplia D1–D20 ja lopuksi D-Bullin. Jokainen osuma lisää tuplan arvon. Jos vuoron kaikki kolme tikkaa ohittavat tuplan, sen arvo vähennetään. Nollaan putoava putoaa pelistä. Tuplatreeni, joka toimii myös yksin.",
+  bob:"Bob's 27: aloitat 27 pisteestä ja heität kierroksittain tuplia D1–D20 ja lopuksi D-Bullin. Jokainen osuma lisää tuplan arvon. Jos vuoron kaikki kolme tikkaa ohittavat tuplan, sen arvo vähennetään. Nollaan putoava putoaa pelistä. Jos kaikki putoavat, viimeisenä pudonnut voittaa. Tuplatreeni, joka toimii myös yksin.",
   sk:'Kaikki sektorit heitetään järjestyksessä 1–20 ja lopuksi bull, kolme tikkaa kuhunkin. Osumasta saa 1, tuplasta 2 ja triplasta 3 pistettä. Bullissa 25 on 1 piste ja keskusta 2. Eniten pisteitä kerännyt voittaa. Maksimi on 186 pistettä.',
   sh:'Kierroksella 1 heitetään ykköseen, kierroksella 2 kakkoseen ja niin edelleen. Pisteiksi lasketaan osumat kierroksen numeroon. Shanghai eli yksi, tupla ja tripla samasta numerosta samalla vuorolla voittaa heti.',
   hi:'Kaikki aloittavat 40 pisteestä ja heittävät samaa kohdetta: 12, 13, 14, tupla, 15, 16, 17, tripla, 18, 19, 20 ja bull. Osumat lisätään pisteisiin. Jos vuoron kaikki tikat ohittavat kohteen, pisteet puolittuvat.',
@@ -2109,9 +2110,9 @@ function spark(L,c){
 }
 const gamesOf=pid=>D.games.filter(g=>g.mode!=='tr'&&(!pid||g.players.some(p=>p.id===pid))).sort((a,b)=>(b.end||0)-(a.end||0));
 function gmRow(g,pid){
-  const st=rp(g),i=pid?g.players.findIndex(p=>p.id===pid):-1,m=g.players.length>1,w=g.winner>=0&&!!g.players[g.winner],ka=i>=0&&g.mode==='x01'&&st&&st.ps[i].darts?'ka '+f1(avg(st.ps[i])):'';
-  const who=g.players.filter((_,k)=>k!==i).map(p=>esc(p.name)).join(', '),r=!m?ka||(st&&st.ps[0].fin!=null?String(st.ps[0].fin):''):!w?'Tasapeli':i<0?esc(g.players[g.winner].name):g.winner===i?'Voitto':'Tappio';
-  return`<button class="gm" data-act="gm" data-id="${esc(g.id)}"><svg class="mg" viewBox="0 0 40 40" aria-hidden="true">${g.mode==='x01'?MICO.x01.replace('501',g.o.start):MICO[g.mode]||''}</svg><span class="t"><b>${g.mode==='x01'?'X01'+(g.players.some(p=>p.start)?' tasoitettu':''):esc(modeName(g))}${who?` · ${who}`:''}</b><small>${[dayS(g.end),m?ka:'yksin'].filter(Boolean).join(' · ')}</small></span><span class="s${m&&i>=0&&g.winner===i?' w':''}">${r}</span></button>`;
+  const st=rp(g),i=pid?g.players.findIndex(p=>p.id===pid):-1,m=g.players.length>1,W=st?st.winner:g.winner,w=W>=0&&!!g.players[W],ka=i>=0&&g.mode==='x01'&&st&&st.ps[i].darts?'ka '+f1(avg(st.ps[i])):'';
+  const who=g.players.filter((_,k)=>k!==i).map(p=>esc(p.name)).join(', '),r=!m?ka||(st&&st.ps[0].fin!=null?String(st.ps[0].fin):''):!w?'Tasapeli':i<0?esc(g.players[W].name):W===i?'Voitto':'Tappio';
+  return`<button class="gm" data-act="gm" data-id="${esc(g.id)}"><svg class="mg" viewBox="0 0 40 40" aria-hidden="true">${g.mode==='x01'?MICO.x01.replace('501',g.o.start):MICO[g.mode]||''}</svg><span class="t"><b>${g.mode==='x01'?'X01'+(g.players.some(p=>p.start)?' tasoitettu':''):esc(modeName(g))}${who?` · ${who}`:''}</b><small>${[dayS(g.end),m?ka:'yksin'].filter(Boolean).join(' · ')}</small></span><span class="s${m&&i>=0&&W===i?' w':''}">${r}</span></button>`;
 }
 const noGames=p=>`<div class="empty">${ico('til')}<h3>Ei vielä pelejä</h3><p>Kun ${esc(p.name)} on pelannut ensimmäisen pelin loppuun, tulokset näkyvät tässä.</p><button class="btn lt" data-act="nav-play">Aloita peli</button></div>`;
 function vSum(p){
