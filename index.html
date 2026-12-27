@@ -151,7 +151,7 @@ ol.sel{list-style:none;padding:0;margin:0}
 .kp.kps button:not(.ms){font-size:clamp(26px,4.6dvh,48px)}.kps small{display:block;margin-top:4px;font:500 14px Barlow,sans-serif;color:var(--mute)}
 .ctrl{display:flex;gap:5px}
 .ctrl button{position:relative;flex:1 1 0;background:none;border:0;display:grid;justify-items:center;align-content:center;gap:2px;min-height:52px;padding:0 2px;border-radius:14px;font-size:13px;font-weight:600;line-height:1.15;color:var(--mute)}.ctrl .i{width:23px;height:23px}
-.ctrl .end{flex:1.8 1 0;background:var(--red);color:#fff;font:700 21px/1 var(--f)}
+.ctrl .end{flex-grow:1.3;white-space:nowrap}@media(max-width:340px){.ctrl button{font-size:12px}.ctrl .end{flex-grow:1.45}}
 .ctrl .wk{position:absolute;left:calc(50% + 12px);top:2px}.wk{display:inline-flex}.wk svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;opacity:.6}.wk.on svg{color:var(--gold);opacity:1}.wk.on circle{fill:currentColor}.wk.on .no{display:none}
 .talk{display:flex;gap:8px;align-items:center}.talk .btn{min-height:38px;padding:0 12px;font-size:14px;flex:none}.talk p{margin:0;font-size:13px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
 .camsm{display:flex;gap:8px;align-items:center;margin-top:5px}.camsm .camc{width:64px;border-radius:6px;flex:none;cursor:default}.camsm p{margin:0;font-size:12px;line-height:1.25}
@@ -175,7 +175,7 @@ ol.sel{list-style:none;padding:0;margin:0}
 .pl:has(.cards:not(.two) .on:first-child)+.tu .turn{border-top-left-radius:0}.pl:has(.cards:not(.two) .on:last-child)+.tu .turn{border-top-right-radius:0}
 .cards.two{gap:5px}.trs em{display:none}.trs .cur em{display:inline}.trs .cur{flex-shrink:0;min-width:max-content}
 }
-@media(min-width:601px) and (orientation:portrait){.wrap.game{--g:10px;padding-inline:16px}.slot{min-height:62px;font-size:32px}.sum b{font-size:38px}.co{min-height:34px;font-size:17px}.last{font-size:16px}.ctrl button{min-height:64px;font-size:15px}.ctrl .end{font-size:27px}.cs dt{font-size:14px}.cs dd{font-size:26px}.cards,.kp{gap:8px}}
+@media(min-width:601px) and (orientation:portrait){.wrap.game{--g:10px;padding-inline:16px}.slot{min-height:62px;font-size:32px}.sum b{font-size:38px}.co{min-height:34px;font-size:17px}.last{font-size:16px}.ctrl button{min-height:64px;font-size:15px}.cs dt{font-size:14px}.cs dd{font-size:26px}.cards,.kp{gap:8px}}
 /* vaaka: isot pisteet vasemmalla, syöttö oikealla. Sama asettelu puhelimelle, tabletille ja tietokoneelle. */
 @media(orientation:landscape) and (min-width:601px){
 .wrap.game{height:100dvh;padding-top:calc(8px + var(--st));display:grid;gap:7px 10px;grid-template:"pl tu" auto "pl in" minmax(0,1fr) "pl ct" auto/minmax(0,1.04fr) minmax(0,1fr)}
@@ -189,7 +189,7 @@ ol.sel{list-style:none;padding:0;margin:0}
 .pl>.scroll{height:100%}.cr{height:100%}.cr tbody td{height:auto}.cr th{height:clamp(44px,12dvh,96px)}.cr .tg{font-size:clamp(20px,4.6dvh,44px);width:14%}.cr .pts td{font-size:clamp(26px,7dvh,72px)}.cr th{font-size:clamp(15px,2.8dvh,26px)}.mk{width:clamp(20px,5.4dvh,52px)}
 .slot{min-height:clamp(40px,9dvh,84px);font-size:clamp(23px,4.8dvh,46px)}.sum b{font-size:clamp(26px,5dvh,50px)}.co{min-height:clamp(24px,4dvh,38px);font-size:clamp(13px,2dvh,19px)}.co .t{font-size:clamp(17px,3dvh,28px);line-height:1.35}.last{font-size:clamp(12px,1.9dvh,17px)}
 .kp button{font-size:clamp(19px,4dvh,42px)}.kp .md,.kp .ms{font-size:clamp(16px,3dvh,30px)}.kp.kpa button{font-size:clamp(34px,9dvh,92px)}.kp.kps button:not(.ms){font-size:clamp(24px,5.4dvh,50px)}
-.ctrl{gap:3px}.ctrl button{min-height:clamp(44px,9dvh,72px);padding:0;font-size:clamp(12px,1.9dvh,16px)}.ctrl .end{flex-grow:1.6;font-size:clamp(19px,3.2dvh,30px)}
+.ctrl{gap:3px}.ctrl button{min-height:clamp(44px,9dvh,72px);padding:0;font-size:clamp(12px,1.9dvh,16px)}
 .m-tr{grid-template:"pl in" auto "tu in" minmax(0,1fr) "tu ct" auto/minmax(0,1.04fr) minmax(0,1fr)!important}.m-tr .turn{height:100%;display:grid;grid-template:auto minmax(0,1fr) auto auto/auto minmax(0,1fr);border-radius:22px;padding:12px 18px}.m-tr .slots{grid-column:1/-1}.m-tr .turn .lbl,.m-tr .turn .rem{grid-column:1/-1;text-align:left}.m-tr .turn .lbl{order:0;font-size:clamp(15px,2.6dvh,24px)}.m-tr .rem{font-size:clamp(64px,26dvh,240px);align-self:center}.trs em{display:none}.trs .cur em{display:inline}.trs .cur{flex-shrink:0;min-width:max-content}
 }
 /* valikot nousevat alhaalta, isolla näytöllä keskelle */
@@ -2096,7 +2096,7 @@ function vGame(){
   <section class="pl" aria-label="Pelaajat">${g.mode==='tr'?trPanel(g,st):g.mode==='cricket'?crTable(g,st):`<div class="cards n${np}${np>4?' two':''}" style="--n:${np>4?Math.ceil(np/2):np}">${g.players.map((_,i)=>card(g,st,i)).join('')}</div>`}</section>
   <section class="tu">${turnPanel(g,st)}${vTalk(st)}</section>
   <section class="in">${st.over?'':pad}</section>
-  <section class="ct"><div class="ctrl">${b('undo','undo','Peru',g.darts.length?'':'disabled')}${st.over||tf?'':(im!=='board'?'':b('miss','ohi','Ohi'))+'<button class="end" data-act="endturn">Vuoro valmis</button>'}${st.over?'':b('inputt','pad','Syöttö')}<button data-act="menu">${wlCan()?wlIcon():''}${ico('menu')}Valikko</button></div>
+  <section class="ct"><div class="ctrl">${b('undo','undo','Peru',g.darts.length?'':'disabled')}${st.over||tf?'':(im!=='board'?'':b('miss','ohi','Ohi'))+`<button class="end" data-act="endturn">${ico('ok')}Vuoro valmis</button>`}${st.over?'':b('inputt','pad','Syöttö')}<button data-act="menu">${wlCan()?wlIcon():''}${ico('menu')}Valikko</button></div>
     ${CAM.on?`<div class="camsm">${CAM.u.filter(u=>u.on).map(u=>`<canvas class="camc" id="camc${u.i}" aria-label="Kameran ${u.i+1} kuva"></canvas>`).join('')}<div><p id="camst" class="mute sm" aria-live="polite">${esc(CAM.status)}</p>${CAM.cfg.use?'':'<p class="mute sm">Kamera ei syötä peliin (asetus pois).</p>'}</div></div>`:''}
   </section></div>`;
 }
