@@ -30,6 +30,7 @@ select{font:inherit;font-size:16px;color:inherit;min-height:44px;border-radius:1
 :focus-visible{outline:3px solid var(--sis);outline-offset:2px}
 .i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}.i.f{fill:currentColor;stroke:none}
 #app{overflow-x:clip}
+#wkerr:empty{margin:0!important;padding:0!important}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .mute{color:var(--mute)}.sm{font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -1248,9 +1249,9 @@ const S={view:'home',last:PR.last&&PR.last.o&&Array.isArray(PR.last.sel)?PR.last
   sel:Array.isArray(PR.sel)?PR.sel:[],caller:PR.caller||'off',voice:PR.voice2&&typeof PR.voice2==='object'?PR.voice2:{},
   /* Nosto erikseen selaimelle (lift) ja kokonäytölle (liftF): ruudun alareuna on niissä eri kohdassa. */
   lift:[0,24,48,72].includes(PR.lift)?PR.lift:0,liftF:[0,24,48,72].includes(PR.liftF)?PR.liftF:[0,24,48,72].includes(PR.lift)?PR.lift:0,
-  wake:PR.wake!==false,coach:PR.coach&&typeof PR.coach==='object'?PR.coach:{},
+  wake:PR.wake!==false,vib:PR.vib!==false,coach:PR.coach&&typeof PR.coach==='object'?PR.coach:{},
   input:PR.input||(matchMedia('(max-width:700px)').matches?'keys':'board')};
-const savePrefs=()=>LS.set('darts.prefs',{o:S.o,last:S.last,sel:S.sel,caller:S.caller,voice2:S.voice,input:S.input,lift:S.lift,liftF:S.liftF,wake:S.wake,coach:{...S.coach,pt:undefined}});
+const savePrefs=()=>LS.set('darts.prefs',{o:S.o,last:S.last,sel:S.sel,caller:S.caller,voice2:S.voice,input:S.input,lift:S.lift,liftF:S.liftF,wake:S.wake,vib:S.vib,coach:{...S.coach,pt:undefined}});
 function selList(){return S.sel.map(s=>{if(s.guest)return s;const p=D.players.find(x=>x.id===s.id);return p?{id:p.id,name:p.name}:null}).filter(Boolean)}
 function setSel(v){S.sel=v.map(p=>p.guest?{...p}:{id:p.id})}
 const MNAME={bob:"Bob's 27",hi:'Halve-It',kil:'Killer',sk:'Sektorikierros',tr:'Harjoitus'};
@@ -1751,13 +1752,13 @@ document.addEventListener('pointermove',e=>{
 const drgEnd=e=>{if(!DRG||e.pointerId!==DRG.id)return;const g=DRG;DRG=null;if(!g.on)return;DRGT=Date.now();const v=selList();setSel([...g.li.parentElement.children].map(x=>v[+x.dataset.i]).filter(Boolean));savePrefs();render()};
 document.addEventListener('pointerup',drgEnd);document.addEventListener('pointercancel',drgEnd);
 /* ---------- asetukset ---------- */
-const liftOpt=()=>`<div class="opt wd"><span>Nosta alareunaa</span><div class="chips">${chip('lift',0,S[liftKey()],'Ei')}${chip('lift',24,S[liftKey()],'Vähän')}${chip('lift',48,S[liftKey()],'Enemmän')}${chip('lift',72,S[liftKey()],'Paljon')}</div></div><p class="mute sm">Jos puhelimen teline peittää alareunan. ${isFull()?'Tämä koskee kokonäyttöä':'Tämä koskee selainnäkymää'}, ja ${isFull()?'selainnäkymällä':'kokonäytöllä'} on oma asetuksensa.</p>`;
+const liftOpt=short=>`<div class="opt wd"><span>Nosta alareunaa</span><div class="chips">${chip('lift',0,S[liftKey()],'Ei')}${chip('lift',24,S[liftKey()],'Vähän')}${chip('lift',48,S[liftKey()],'Enemmän')}${chip('lift',72,S[liftKey()],'Paljon')}</div></div><p class="mute sm">${short?`Koskee vain ${isFull()?'kokonäyttöä':'selainnäkymää'}.`:`Jos puhelimen teline peittää alareunan. ${isFull()?'Tämä koskee kokonäyttöä':'Tämä koskee selainnäkymää'}, ja ${isFull()?'selainnäkymällä':'kokonäytöllä'} on oma asetuksensa.`}</p>`;
 const TOUCH=matchMedia('(pointer:coarse)'),canLift=()=>TOUCH.matches||PHONE.matches;
 function vSet(){
   const g=D.games.filter(x=>x.mode!=='tr').length,t=D.games.length-g;
   return`<div class="wrap setp">${ab('Asetukset',{back:'setback'})}<div class="s2"><div>
   <h2>Kuuluttaja</h2><div class="grp"><div class="opt"><span>Kieli</span><div class="chips">${chip('caller','off',S.caller,'Pois')}${chip('caller','fi',S.caller,'Suomi')}${chip('caller','en',S.caller,'Englanti')}</div></div>${vVoice()}</div>
-  <h2>Pelin aikana</h2><div class="grp"><div class="opt"><span>Syöttötapa</span><div class="chips">${chip('input','keys',S.input,'Näppäimet')}${chip('input','board',S.input,'Taulu')}${chip('input','total',S.input,'Pisteet')}</div></div>${wlOpt()}${canLift()?liftOpt():''}</div>
+  <h2>Pelin aikana</h2><div class="grp"><div class="opt"><span>Syöttötapa</span><div class="chips">${chip('input','keys',S.input,'Näppäimet')}${chip('input','board',S.input,'Taulu')}${chip('input','total',S.input,'Pisteet')}</div></div>${wlOpt()}${vibOpt()}${canLift()?liftOpt():''}</div>
   ${canFull()?`<button class="btn full" data-act="full">${ico('full')}${document.fullscreenElement?'Poistu kokonäytöstä':'Kokonäyttö'}</button>`:''}</div><div>
   ${(()=>{const f=vFam();return f?f.replace('</h2>','</h2><div class="box">')+'</div>':''})()}
   <h2>Varmuuskopio ja siirto</h2><div class="box"><p class="sm">Tallessa ${D.players.length===1?'1 pelaaja':D.players.length+' pelaajaa'} ja ${g===1?'1 peli':g+' peliä'}${t?` sekä ${t===1?'1 harjoitus':t+' harjoitusta'}`:''}. Tuonti yhdistää tiedot olemassa oleviin: mitään ei poisteta eikä tule kahteen kertaan.</p>
@@ -1821,6 +1822,12 @@ function goBack(){
   render();
 }
 addEventListener('popstate',()=>{const n=(history.state&&history.state.d)||0,b=n<BK;BK=n;if(BKI){BKI=false;backSync();return}UG=false;if(b&&deep())goBack();else backSync()});
+/* Värinä: vain omista painalluksista (TAP), ei bottien, kameran tai puheen syöttämistä tikoista. Kestot millisekunteina. */
+const VIB={dart:18,turn:40,bust:[35,70,35],big:[30,40,30,40,110],win:[60,60,60,60,220]};let TAP=false;
+const canVib=()=>typeof navigator.vibrate==='function'&&matchMedia('(pointer:coarse)').matches;
+function buzz(k){if(S.vib&&canVib())try{navigator.vibrate(VIB[k])}catch(e){}}
+function buzzTurn(g,st){const r=st.last;buzz(!r||st.closedAt!==g.darts.length?'dart':st.over||r.win?'win':r.bust?'bust':g.mode==='x01'&&r.score===180?'big':'turn')}
+const vibOpt=()=>canVib()?`<div class="opt"><span>Värinä</span><div class="chips">${chip('vib','true',S.vib,'Päällä')}${chip('vib','false',S.vib,'Pois')}</div></div>`:'';
 const pcol=(g,i)=>cvar(gcol(g.players)[i]),pcx=(g,i)=>PCOL[gcol(g.players)[i]];
 function legDots(g,st,i){
   if(g.o.legs<2)return'';
@@ -2014,9 +2021,9 @@ function legDlg(g,st){
   <p class="score" style="text-align:center">${g.players.map((q,i)=>`${esc(q.name)} ${st.legsWon[i]}`).join(' · ')}</p>
   <div class="row"><button class="btn pri" data-act="ack">Seuraava legi</button><button class="btn" data-act="undo">Peru viimeinen tikka</button></div></div>`;
 }
-const menuDlg=()=>dlgBox('Valikko',`<div class="grp">${wlOpt()}<div class="opt"><span>Kuuluttaja</span><div class="chips">${chip('caller','off',S.caller,'Pois')}${chip('caller','fi',S.caller,'Suomi')}${chip('caller','en',S.caller,'Englanti')}</div></div>${canLift()?liftOpt():''}</div>
+const menuDlg=()=>dlgBox('Valikko',`<div class="grp">${wlOpt()}${vibOpt()}<div class="opt"><span>Kuuluttaja</span><div class="chips">${chip('caller','off',S.caller,'Pois')}${chip('caller','fi',S.caller,'Suomi')}${chip('caller','en',S.caller,'Englanti')}</div></div>${canLift()?liftOpt(true):''}</div>
   <div class="lst">${canFull()?`<button data-act="full">${ico('full')}${document.fullscreenElement?'Poistu kokonäytöstä':'Kokonäyttö'}</button>`:''}<button data-act="nav-stats">${ico('til')}Tilastot</button><button data-act="nav-cam">${ico('cam')}Kamera</button><button data-act="quit">${ico('stop')}Lopeta peli</button></div>
-  <p class="mute sm">Peli jää talteen, kun käyt muualla. Palaat siihen Peli-napista.</p><div class="row"><button class="btn lt" data-act="x">Jatka peliä</button></div>`);
+  <p class="mute sm">Peli jää talteen, kun käyt muualla.</p><div class="row"><button class="btn lt" data-act="x">Jatka peliä</button></div>`);
 const CNAME=['Punainen','Sininen','Vihreä','Oranssi','Violetti','Turkoosi','Pinkki','Keltainen'];
 function pmDlg(d){
   const p=D.players.find(x=>x.id===d.id);if(!p)return'';const c=baseCol(p.id);
@@ -2569,7 +2576,7 @@ function afterChange(speak){
   const g=S.game,st=replay(g);S.st=st;
   if(st.over){g.end=Date.now();g.winner=st.winner;saveGame(g);LS.set('darts.cur',null);g.players.forEach(p=>{if(p.bot==null&&!p.guest)try{checkGoals(p.id)}catch(e){}})}
   else LS.set('darts.cur',g);
-  if(speak){announce(g,st);fxTurn(g,st)}
+  if(speak){announce(g,st);fxTurn(g,st);if(TAP)buzzTurn(g,st)}
   render();
 }
 function throwDart(d,fromBot){
@@ -2623,6 +2630,7 @@ function act(a,b){
     case'sgreset':S.hm={...(S.hm||{}),sg:0};break;
     case'hmf':S.hm={...(S.hm||{}),f:v};break;
     case'camuse':CAM.cfg.use=v==='true';saveCam();break;
+    case'vib':S.vib=v==='true';buzz('turn');break;
     case'wake':S.wake=v==='true';WL.err='';break;
     case'mode':o.mode=v;S.dlg=null;S.view='setup';break;
     case'start':o.start=+v;break;
@@ -2677,7 +2685,7 @@ function act(a,b){
     case'quit':if(S.st&&S.st.over){S.game=null;S.st=null;S.dlg=null;S.view='home'}else S.dlg={t:'quit'};break;
     case'quitok':S.game=null;S.st=null;S.dlg=null;S.view='home';LS.set('darts.cur',null);break;
     case'inputt':S.dlg={t:'inp'};break;
-    case'tdig':{if(!S.st||S.st.over||isBotTurn()||legPending())return;const n=String(+((S.tv||'')+v));if(+n>180)return;S.tv=n;break}
+    case'tdig':{if(!S.st||S.st.over||isBotTurn()||legPending())return;const n=String(+((S.tv||'')+v));if(+n>180)return;S.tv=n;buzz('dart');break}
     case'tdel':S.tv=(S.tv||'').slice(0,-1);break;
     case'tok':{const g=S.game,st=S.st;if(!g||!st||st.over||isBotTurn()||legPending()||inp()!=='total')return;const i=totInfo(g,totBase(st));if(i.err)return;
       if(i.left===0&&i.n.length>1){S.dlg={t:'cod',v:i.v,n:i.n};break}
@@ -2701,11 +2709,11 @@ document.addEventListener('click',e=>{
     if(!S.game||(S.st&&S.st.over))return;
     const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
     const x=Math.round(q.x*10)/10,y=Math.round(q.y*10)/10;
-    throwDart({...scoreXY(x,y),x,y});return;
+    TAP=true;try{throwDart({...scoreXY(x,y),x,y})}finally{TAP=false}return;
   }
   const b=e.target.closest('[data-act]');
   if(!b||b.disabled)return;
-  act(b.dataset.act,b);
+  TAP=true;try{act(b.dataset.act,b)}finally{TAP=false}
 });
 document.addEventListener('submit',e=>{
   e.preventDefault();if(e.target.id==='goalf'){goalSave();return}const f=e.target,name=(f.querySelector('input')?.value||'').trim().slice(0,24);
