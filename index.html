@@ -158,6 +158,12 @@ ol.sel{list-style:none;padding:0;margin:0}
 .in{position:relative;display:grid}.in:has(>svg){min-height:150px}.in>svg{position:absolute;inset:0;width:100%;height:100%}
 .kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;grid-auto-rows:minmax(36px,1fr)}.lifted .kp{grid-auto-rows:minmax(30px,1fr)}
 .kp button{min-height:0;padding:0;border-radius:10px;background:#2b241f;border:1px solid #433930;font:700 clamp(20px,3.6dvh,38px)/1 var(--f)}
+.kp:not(.kpa) [data-act=key]{touch-action:none}.kp .held{background:var(--c);border-color:var(--l);color:#fff}
+#hold{position:fixed;inset:0;z-index:12;background:rgba(10,8,6,.38);touch-action:none}
+.hp{position:absolute;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:20px;background:var(--p3);box-shadow:0 10px 34px rgba(0,0,0,.65),0 0 0 2px var(--l);animation:hp .13s ease-out;transform-origin:var(--a) 100%}.hp.dn{transform-origin:var(--a) 0}
+.hp button{width:clamp(92px,27vw,124px);min-height:70px;display:grid;place-content:center;justify-items:center;gap:3px;padding:0;border:0;border-radius:15px;background:var(--sis);color:var(--dk);touch-action:none}.hp b{font:800 25px/1 var(--f)}.hp small{font-size:14px;font-weight:600;line-height:1;opacity:.75}.hp .on{background:var(--c);color:#fff}.hp .on small{opacity:1}
+.hp i{position:absolute;left:var(--a);bottom:-9px;width:18px;height:18px;margin-left:-9px;background:var(--p3);transform:rotate(45deg);box-shadow:2px 2px 0 var(--l);z-index:-1}.hp.dn i{bottom:auto;top:-9px;box-shadow:-2px -2px 0 var(--l)}
+@keyframes hp{from{transform:scale(.7);opacity:0}}
 .kp .md,.kp .ms{font-size:clamp(17px,2.6dvh,28px)}.kp .md[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.kp .ms{background:var(--p);color:var(--mute)}
 .kpc{grid-template-columns:repeat(4,minmax(0,1fr))}.kpc .w2{grid-column:span 2}
 .kpt{grid-template-columns:repeat(3,minmax(0,1fr))}.kpt button{font-size:clamp(26px,4.2dvh,44px)}.kpt .ok{background:#18884a;border-color:#18884a;color:#fff}.kpt .ms,.kpt .ok{font-size:clamp(19px,2.8dvh,30px)}
@@ -223,6 +229,7 @@ ol.sel{list-style:none;padding:0;margin:0}
 .bres{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;margin-top:8px;font-size:15px}.bopt{justify-content:center;margin-top:10px}
 .coinw{height:min(236px,34dvh + 24px - var(--lift)*.4);margin:6px 0 4px}#coinfx{position:fixed;top:0;z-index:60;pointer-events:none}
 @media(orientation:landscape) and (max-height:480px){.dlg:has(.coinw) .row .btn.pri{flex:1 1 40%}.coinw{height:calc(46dvh - var(--lift)*.7)}}
+@media(orientation:landscape) and (max-height:480px){.pick:has([data-act=input]){grid-template-columns:1fr 1fr}.pick [data-act=input]{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:52px}.pick [data-act=input]:nth-child(2){border-top:0}.pick:has([data-act=input]) span{text-align:left}.pick [data-act=talk]{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:52px}.dlg:has([data-act=input]) .row{margin-top:8px}}
 .cleg{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px;margin:8px 0 0;font-size:15px;color:var(--mute)}.cleg span{display:inline-flex;align-items:center;gap:6px;overflow-wrap:anywhere}.cleg b{color:var(--l);font-weight:700}.cleg i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c)}.cleg .off{opacity:.45}
 .wheel{display:block;width:min(100%,340px,46dvh - var(--lift)*.75);margin:6px auto}.wheel .off{opacity:.35}.hand{animation:hand 4.2s cubic-bezier(.12,.7,.15,1) both}
 @keyframes hand{from{transform:rotate(0)}to{transform:rotate(var(--a))}}
@@ -302,7 +309,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:9px 8px;border-bottom:1p
 .fx::before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(var(--c) 0 9deg,transparent 0 18deg);opacity:.5;-webkit-mask:radial-gradient(closest-side,#000,transparent 62%);mask:radial-gradient(closest-side,#000,transparent 62%);animation:fr 1.9s linear}
 .fx b{position:relative;font:800 clamp(130px,42vmin,360px)/.85 var(--f);color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.75);animation:fz .5s cubic-bezier(.2,1.5,.4,1) both}.fx span{position:relative;font:700 clamp(26px,6vmin,52px)/1 var(--f);color:var(--gold);text-shadow:0 2px 14px #000;margin-top:10px;animation:fz .5s .12s cubic-bezier(.2,1.5,.4,1) both}
 @keyframes fz{from{transform:scale(.3);opacity:0}}@keyframes fr{to{transform:rotate(27deg)}}@keyframes fo{0%,72%{opacity:1}100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.toast,.v-fwd>*,.v-back>*,.v-tab>*,#ov.op,#ov.op .dlg,.fx::before,.fx b,.fx span{animation:none}button{transition:none}}
+@media(prefers-reduced-motion:reduce){.toast,.v-fwd>*,.v-back>*,.v-tab>*,#ov.op,#ov.op .dlg,.fx::before,.fx b,.fx span,.hp{animation:none}button{transition:none}}
 .mg{width:36px;height:36px;flex:none;fill:none;stroke:var(--sis);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.mg text{fill:var(--sis);stroke:none;font:800 24px var(--f);text-anchor:middle}.mg .r{stroke:#ff5a50}.mg .rf{fill:#ff5a50;stroke:none}
 .gf{margin:14px 0 10px}.sg.gf{background:var(--p)}.sg.gf .chip{overflow:hidden;text-overflow:ellipsis}
 .box .bars{margin-top:0}.coach .cta{margin-top:4px}
@@ -2207,7 +2214,7 @@ function dialog(){
   if(d.t==='draw')return drawDlg(d);
   if(d.t==='summary'&&g&&st)return summary(g,st);
   if(d.t==='menu')return menuDlg();
-  if(d.t==='inp'&&g)return dlgBox('Syöttötapa',`<div class="pick">${INP.map(([k,n,x])=>{const no=k==='total'&&!totOn();return`<button data-act="input" data-v="${k}" aria-pressed="${inp()===k}" ${no?'disabled':''}><b>${n}</b><span>${no?(g.mode==='tr'?'vain pisteidenteossa':'vain X01-peleissä'):x}</span></button>`}).join('')}${SR&&st&&!st.over?`<button data-act="talk" aria-pressed="${VO.on}"><b>${VO.on?'Lopeta kuuntelu':'Syötä puhumalla'}</b><span>${VO.on?'kuuntelu päällä':'sano tikat ääneen'}</span></button>`:''}</div>${SR&&st&&!st.over?'<p class="mute sm">Puhesyöttö toimii muiden tapojen rinnalla. Selain lähettää puheen omaan palveluunsa tunnistettavaksi.</p>':''}<div class="row"><button class="btn" data-act="x">Sulje</button></div>`);
+  if(d.t==='inp'&&g)return dlgBox('Syöttötapa',`<div class="pick">${INP.map(([k,n,x])=>{const no=k==='total'&&!totOn();return`<button data-act="input" data-v="${k}" aria-pressed="${inp()===k}" ${no?'disabled':''}><b>${n}</b><span>${no?(g.mode==='tr'?'vain pisteidenteossa':'vain X01-peleissä'):x}</span></button>`}).join('')}${SR&&st&&!st.over?`<button data-act="talk" aria-pressed="${VO.on}"><b>${VO.on?'Lopeta kuuntelu':'Syötä puhumalla'}</b><span>${VO.on?'kuuntelu päällä':'sano tikat ääneen'}</span></button>`:''}</div><p class="mute sm">Kun pidät numeroa hetken pohjassa, voit valita tuplan tai triplan.</p>${SR&&st&&!st.over?'<p class="mute sm">Puhesyöttö toimii muiden tapojen rinnalla. Selain lähettää puheen omaan palveluunsa tunnistettavaksi.</p>':''}<div class="row"><button class="btn" data-act="x">Sulje</button></div>`);
   if(d.t==='cod')return dlgBox('Lopetus '+d.v,`<p>Monennella tikalla peli meni poikki?</p><div class="row">${d.n.map(k=>`<button class="btn lt" data-act="codn" data-v="${k}">${k}. tikalla</button>`).join('')}<button class="btn" data-act="x">Peruuta</button></div>`);
   if(d.t==='newp')return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Uusi pelaaja</h2><p class="mute sm">Tallennetulle pelaajalle kertyy tilastot. Vieraalle ei.</p><form id="newp" class="newp"><label for="pname" class="vh">Uuden pelaajan nimi</label><input id="pname" maxlength="24" placeholder="Nimi" autocomplete="off" enterkeyhint="done"><button class="btn lt">Tallenna</button><button class="btn" type="button" data-act="x">Peruuta</button></form></div>`;
   if(d.t==='bot'){const gh=D.players.map(p=>({p,f:playerProfile(p.id)})).filter(x=>x.f);
@@ -2688,6 +2695,7 @@ function coAct(a,b){
 let lastDlg='',lastV='';
 const VORD={home:0,setup:1,set:1,game:2};
 function render(){
+  holdOff();
   if(VO.on&&S.view!=='game'){VO.msg='';voOff()}
   if(S.view==='game'&&!S.game)S.view='home';
   const v=S.view,chg=v!==lastV,A=$('#app'),O=$('#ov'),sc=[...document.querySelectorAll('.who,.scr')].map(e=>e.scrollLeft),ds=$('#ov .dlg')?.scrollTop||0;
@@ -2876,6 +2884,54 @@ document.addEventListener('click',e=>{
   const f=flashOf(b);TAP=true;try{act(b.dataset.act,b)}finally{TAP=false}
   flash(f);
 });
+/* ---------- pitkä painallus ----------
+   Kun numeroa pitää hetken pohjassa, näppäimen yläpuolelle aukeaa Tupla ja Tripla. Valinnan voi tehdä kahdella tavalla:
+   liu'uta sormi vaihtoehdon päälle ja nosta, tai nosta sormi ja napauta vaihtoehtoa. Muualle napauttaminen perii. */
+const HOLDMS=350,HKEY='.kp:not(.kpa) [data-act=key]:not([data-m])';
+/* HO: painallus tai avoin valinta. HSUP: seuraava klikkaus ohitetaan, koska se kuuluu jo käsiteltyyn painallukseen. */
+let HO=null,HSUP=false,HSUPT=0;
+function holdOff(){
+  if(!HO)return;clearTimeout(HO.t);if(HO.open)HSUP=true;HO.b.classList.remove('held');HO.el?.remove();HO=null;
+}
+function holdOpen(){
+  const h=HO,g=S.game,st=S.st;if(!h||!h.b.isConnected||!g||!st||st.over||isBotTurn()){holdOff();return}
+  const n=h.b.dataset.s,r=h.b.getBoundingClientRect(),e=document.createElement('div');h.open=true;h.b.classList.add('held');
+  e.id='hold';e.style.cssText=pcol(g,st.cur);e.innerHTML=`<div class="hp" role="group" aria-label="Numero ${n}">${[[2,'Tupla','D'],[3,'Tripla','T']].map(([m,t,k])=>`<button data-m="${m}"><b>${t}</b><small>${k}${n}</small></button>`).join('')}<i></i></div>`;
+  document.body.append(e);h.el=e;
+  const p=e.firstChild,w=p.offsetWidth,H=p.offsetHeight,vw=document.documentElement.clientWidth,c=r.left+r.width/2,x=Math.max(6,Math.min(vw-w-6,c-w/2)),up=r.top-H-10>=4;
+  p.style.left=x+'px';p.style.top=(up?r.top-H-10:r.bottom+10)+'px';p.classList.toggle('dn',!up);p.style.setProperty('--a',(c-x)+'px');
+  buzz('dart');
+}
+/* Sormen alla oleva vaihtoehto. Osuma-alue on nappia suurempi, koska sormi peittää sen. */
+function holdAt(x,y){
+  let r=null;const dn=HO.el.firstChild.matches('.dn');HO.el.querySelectorAll('button').forEach(b=>{const q=b.getBoundingClientRect();if(x>=q.left-8&&x<=q.right+8&&y>=q.top-(dn?4:26)&&y<=q.bottom+(dn?26:4))if(!r||x>=q.left)r=b});return r;
+}
+function holdPick(o){
+  const h=HO,b=h.b,f=b.isConnected?flashOf(b):null,d={s:b.dataset.s,m:o.dataset.m};holdOff();
+  TAP=true;try{act('key',{dataset:d})}finally{TAP=false}flash(f);
+}
+document.addEventListener('pointerdown',e=>{
+  clearTimeout(HSUPT);HSUP=false;
+  if(HO&&HO.open){const o=e.target.closest('#hold button');if(!o){e.preventDefault();holdOff();return}HO.id=e.pointerId;return}
+  holdOff();const b=e.target.closest&&e.target.closest(HKEY);
+  if(!b||b.disabled||!e.isPrimary||e.button||+b.dataset.s>20||S.dlg)return;
+  HO={b,id:e.pointerId,x:e.clientX,y:e.clientY,open:false};HO.t=setTimeout(holdOpen,HOLDMS);
+});
+document.addEventListener('pointermove',e=>{
+  if(!HO||e.pointerId!==HO.id)return;
+  if(!HO.open){if(Math.hypot(e.clientX-HO.x,e.clientY-HO.y)>14)holdOff();return}
+  const o=holdAt(e.clientX,e.clientY);HO.el.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===o));
+});
+document.addEventListener('pointerup',e=>{
+  if(HO&&e.pointerId===HO.id){if(!HO.open)holdOff();else{const o=holdAt(e.clientX,e.clientY);if(o)holdPick(o);else HSUP=true}}
+  if(HSUP){clearTimeout(HSUPT);HSUPT=setTimeout(()=>{HSUP=false},400)}
+});
+document.addEventListener('pointercancel',e=>{if(HO&&e.pointerId===HO.id)holdOff()});
+document.addEventListener('contextmenu',e=>{if(HO||HSUP)e.preventDefault()});
+document.addEventListener('keydown',e=>{if(HO&&HO.open){holdOff();HSUP=false;if(e.key==='Escape')e.stopImmediatePropagation()}},true);
+/* Pitkän painalluksen jälkeinen klikkaus ei saa kirjata pelkkää numeroa. */
+document.addEventListener('click',e=>{if(HSUP){HSUP=false;e.preventDefault();e.stopImmediatePropagation()}},true);
+addEventListener('blur',holdOff);addEventListener('resize',holdOff);
 document.addEventListener('submit',e=>{
   e.preventDefault();if(e.target.id==='goalf'){goalSave();return}const f=e.target,name=(f.querySelector('input')?.value||'').trim().slice(0,24);
   if(!name)return;
