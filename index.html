@@ -1828,6 +1828,17 @@ const canVib=()=>typeof navigator.vibrate==='function'&&matchMedia('(pointer:coa
 function buzz(k){if(S.vib&&canVib())try{navigator.vibrate(VIB[k])}catch(e){}}
 function buzzTurn(g,st){const r=st.last;buzz(!r||st.closedAt!==g.darts.length?'dart':st.over||r.win?'win':r.bust?'bust':g.mode==='x01'&&r.score===180?'big':'turn')}
 const vibOpt=()=>canVib()?`<div class="opt"><span>Värinä</span><div class="chips">${chip('vib','true',S.vib,'Päällä')}${chip('vib','false',S.vib,'Pois')}</div></div>`:'';
+/* Painettu näppäin välähtää heittäjän värillä. Näkymä piirretään uudelleen joka tikasta, joten väri ja paikka otetaan talteen ennen syöttöä. */
+function flashOf(b){
+  const g=S.game,st=S.st,a=b.dataset.act,box=b.closest('.kp,.ctrl');
+  return S.view==='game'&&g&&st&&!st.over&&box&&/^(key|miss|endturn|tdig|tok)$/.test(a)?{g,a,c:pcx(g,st.cur),n:g.darts.length,tv:S.tv,kp:box.matches('.kp'),i:[...box.children].indexOf(b)}:null;
+}
+function flash(f){
+  if(!f||S.game!==f.g||f.g.darts.length===f.n&&S.tv===f.tv)return;
+  const e=document.querySelector(f.kp?'.in .kp':'.ctrl')?.children[f.i];if(!e||!e.animate||!f.kp&&e.dataset.act!==f.a)return;
+  const[c,l]=f.c,m=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+  e.animate([{backgroundColor:c,borderColor:l,color:'#fff',opacity:1,boxShadow:'0 0 0 2px '+l+',0 0 22px 2px '+c,...(m?{transform:'scale(.95)'}:{})},{backgroundColor:c,borderColor:l,color:'#fff',opacity:1,boxShadow:'0 0 0 2px '+l+',0 0 22px 2px '+c,offset:.25,...(m?{transform:'scale(1)'}:{})},{}],{duration:420,easing:'ease-out'});
+}
 const pcol=(g,i)=>cvar(gcol(g.players)[i]),pcx=(g,i)=>PCOL[gcol(g.players)[i]];
 function legDots(g,st,i){
   if(g.o.legs<2)return'';
@@ -2713,7 +2724,8 @@ document.addEventListener('click',e=>{
   }
   const b=e.target.closest('[data-act]');
   if(!b||b.disabled)return;
-  TAP=true;try{act(b.dataset.act,b)}finally{TAP=false}
+  const f=flashOf(b);TAP=true;try{act(b.dataset.act,b)}finally{TAP=false}
+  flash(f);
 });
 document.addEventListener('submit',e=>{
   e.preventDefault();if(e.target.id==='goalf'){goalSave();return}const f=e.target,name=(f.querySelector('input')?.value||'').trim().slice(0,24);
