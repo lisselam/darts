@@ -291,6 +291,20 @@ table{border-collapse:collapse;width:100%}th,td{padding:9px 8px;border-bottom:1p
 .mg{width:36px;height:36px;flex:none;fill:none;stroke:var(--sis);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.mg text{fill:var(--sis);stroke:none;font:800 24px var(--f);text-anchor:middle}.mg .r{stroke:#ff5a50}.mg .rf{fill:#ff5a50;stroke:none}
 .gf{margin:14px 0 10px}.sg.gf{background:var(--p)}.sg.gf .chip{overflow:hidden;text-overflow:ellipsis}
 .box .bars{margin-top:0}.coach .cta{margin-top:4px}
+/* loppuyhteenveto yhdelle ruudulle */
+.dlg .r3{gap:8px;margin-top:10px}.dlg .r3 .btn{flex:1 1 0;min-width:0;padding:0 6px;white-space:nowrap;gap:6px}.dlg .r3 .btn.pri{flex:1 1 100%;min-height:52px}
+.dlg.eos{padding-top:0;padding-inline:16px}
+.wn.sm{grid-template-columns:auto minmax(0,1fr) auto;justify-items:start;align-items:center;text-align:left;gap:0 12px;margin:0 -16px 6px;padding:12px 8px 10px 16px;background:repeating-conic-gradient(from 0deg at 42px 40px,rgba(255,255,255,.055) 0 9deg,transparent 0 18deg),linear-gradient(170deg,var(--c),transparent 98%)}
+.wn.sm .av{grid-area:1/1/3/2;width:52px;height:52px;font-size:28px;box-shadow:0 0 0 3px var(--gold)}.wn.sm h2{grid-area:1/2;align-self:end;font-size:clamp(23px,6.8vw,30px);line-height:1.08;overflow-wrap:anywhere}.wn.sm p{grid-area:2/2;align-self:start;font-size:14px;line-height:1.3}
+.wx{border:0;grid-area:1/3/3/4;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.28);color:#fff}.wx .i{width:20px;height:20px}
+.res{table-layout:fixed}.res th,.res td{height:clamp(24px,4.3dvh,38px);padding:0 6px 0 0;line-height:1.1}.res th:first-child{width:39%}.res th.n{color:var(--l);font:600 17px/1.1 var(--f);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.res td.n{font:700 clamp(18px,2.7dvh,24px)/1 var(--f)}.res td:first-child{font-size:15px;color:var(--mute)}
+.res .w{background:rgba(255,255,255,.06)}.res th.w{border-radius:10px 10px 0 0;box-shadow:inset 0 3px 0 var(--gold)}
+.res td{white-space:nowrap}.res.n4 th:first-child{width:35%}.res.n4 th.n{font-size:16px}.res.n4 th.n,.res.n4 td.n{padding-right:4px}.res.mny th:first-child{width:26%}.res.mny th,.res.mny td{padding-right:3px}.res.mny .av{margin-left:auto;width:24px;height:24px;font-size:14px}.res.mny td.n{font-size:clamp(14px,4vw,18px)}.res.mny td:first-child{font-size:13px;white-space:normal}
+/* harjoituksen yhteenveto */
+.dlg:has(.trr){padding-top:16px;padding-inline:16px}.dlg:has(.trr)>p{margin:0 0 8px}.dlg .trr{gap:5px;margin-top:0}.dlg .trr>div{padding:5px 12px 6px;line-height:1.2}.dlg .trr span{font-size:20px;line-height:1.1}.dlg .trr small{font-size:13px;line-height:1.2}.dlg .trr~.dh3{margin:10px 0 2px}.dlg .trr~p{margin:0;font-size:15px;line-height:1.35}
+.eos .gnew{margin:8px 0;padding:6px 12px;font-size:14px}
+@media(orientation:landscape) and (max-height:560px) and (min-width:601px){.dlg.eos{width:min(780px,100%);display:grid;grid-template:auto auto 1fr/minmax(0,.8fr) minmax(0,1fr);gap:0 18px;padding-block:0 12px}.eos .wn{margin-right:0;border-radius:26px 0 20px 0}.eos .res{grid-area:1/2/4/3;margin-top:8px}.eos .row{grid-column:1;align-content:start}.eos .gnew{grid-column:1}.res th,.res td{height:clamp(21px,7.4dvh,36px)}.eos .wn h2{font-size:25px}
+.dlg:has(.trr){width:min(780px,100%);padding-block:12px}.dlg .trr{grid-template-columns:1fr 1fr}.dlg .trr~.dh3{display:none}.dlg .trr~p{margin-top:8px}.dlg:has(.trr) .r3 .btn.pri{flex:1.4 1 0;min-height:48px}.dlg:has(.trr) h2{font-size:24px;margin:0}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -588,10 +602,10 @@ function trSummary(g,st){
   const F=trFeed(g,st),met=F.filter(x=>x.met).length,has=F.filter(x=>x.met!=null).length,up=F.filter(x=>x.c.startsWith('parempi')).length;
   const worst=F.filter(x=>x.met===false)[0],by=F.filter(x=>x.s.k==='dbl')[0];let d='';
   if(by){const a=Object.entries(by.r.by).filter(([,b])=>b.a>=6).sort((p,q)=>q[1].h/q[1].a-p[1].h/p[1].a);if(a.length>1&&a[0][1].h/a[0][1].a>a.at(-1)[1].h/a.at(-1)[1].a)d=`Tuplista parhaiten onnistui ${trLab(by.s,+a[0][0])} (${a[0][1].h}/${a[0][1].a}) ja heikoiten ${trLab(by.s,+a.at(-1)[0])} (${a.at(-1)[1].h}/${a.at(-1)[1].a}).`}
-  return dlgBox('Harjoitus valmis',`<p class="mute">${esc(g.players[0].name)} · ${st.ps[0].darts} tikkaa · tallennettu harjoitushistoriaan</p>${goalNews(g)}
+  return dlgBox('Harjoitus valmis',`<p class="mute">${esc(g.players[0].name)} · ${st.ps[0].darts} tikkaa · tallennettu</p>${goalNews(g)}
   <div class="trr">${F.map(x=>`<div><b>${tdot(x.s.k)}${TRN[x.s.k].n}</b><span>${trVal(x.s,x.r)}</span><small>${[x.met==null?'':(x.met?'✓ ':'✗ ')+trGoal(x.s).replace('Tavoite: ','tavoite '),x.c].filter(Boolean).join(' · ')||'ei vertailua vielä'}</small></div>`).join('')}</div>
   <h3 class="dh3">Palaute</h3><p>${has?`Saavutit ${met}/${has} tavoitetta.`:'Vaiheet jäivät kesken, joten tavoitteita ei verrattu.'}${up?` ${up===1?'Yksi vaihe':up+' vaihetta'} meni paremmin kuin viimeksi.`:''} ${d} ${worst?`Seuraavaksi kannattaa jatkaa vaiheesta ${TRN[worst.s.k].n.toLowerCase()}.`:has&&met===has?'Kokeile seuraavaksi pidempää ohjelmaa.':''}</p>
-  <div class="row"><button class="btn pri" data-act="trdone">Valmis</button><button class="btn" data-act="rematch">Sama uudelleen</button><button class="btn" data-act="share" data-id="${esc(g.id)}" data-back="summary">${ico('share')}Jaa tuloskortti</button><button class="btn" data-act="undo">Peru viimeinen tikka</button></div>`);
+  <div class="row r3"><button class="btn pri" data-act="trdone">Valmis</button><button class="btn" data-act="rematch" aria-label="Sama harjoitus uudelleen">Uudestaan</button><button class="btn" data-act="share" data-id="${esc(g.id)}" data-back="summary" aria-label="Jaa tuloskortti">${ico('share')}Jaa</button><button class="btn" data-act="undo" aria-label="Peru viimeinen tikka">Peru tikka</button></div>`);
 }
 
 const MODEDESC={
@@ -2020,14 +2034,17 @@ function statRows(mode){
   if(mode==='cricket')return[L,['MPR (merkinnät / 3 tikkaa)',ps=>f1(ps.darts?ps.marks/ps.darts*3:NaN)],['Merkinnät',ps=>ps.marks],['Tikkoja',ps=>ps.darts],B];
   return[L,['Tikkoja',ps=>ps.darts],['Osumat',ps=>ps.hits],['Osuma-%',ps=>ps.darts?Math.round(ps.hits/ps.darts*100)+' %':'–'],B];
 }
-const resTbl=(g,st)=>`<div class="scroll"><table><tr><th></th>${g.players.map(p=>`<th class="n">${esc(p.name)}</th>`).join('')}</tr>${statRows(g.mode).map(([l,f])=>`<tr><td>${l}</td>${g.players.map((_,i)=>`<td class="n">${f(st.ps[i])}</td>`).join('')}</tr>`).join('')}</table></div>`;
+/* Tulostaulukko: lyhyet otsikot, ja legirivi vain, kun legejä on useampi. Yli neljän pelaajan sarakkeet nimetään merkillä, koska nimet eivät mahdu. */
+const RL={'Keskiarvo (3 tikkaa)':'Keskiarvo','Paras legi (tikkaa)':'Paras legi, tikkaa','MPR (merkinnät / 3 tikkaa)':'MPR','Tikkaa per lopetus':'Tikkaa / lopetus'};
+const resTbl=(g,st)=>{const P=g.players,m=P.length>4,w=i=>P.length>1&&i===st.winner?' w':'';
+  return`<table class="res${m?' mny':P.length>3?' n4':''}"><tr><th></th>${P.map((p,i)=>`<th class="n${w(i)}" style="${pcol(g,i)}">${m?`<span class="vh">${esc(p.name)}</span>${avh(p,gcol(P)[i])}`:esc(p.name)}</th>`).join('')}</tr>${statRows(g.mode).filter(r=>r[0]!=='Legit'||g.o.legs>1).map(([l,f])=>`<tr><td>${m&&l.startsWith('Paras legi')?'Paras legi':RL[l]||l}</td>${P.map((_,i)=>`<td class="n${w(i)}">${m?String(f(st.ps[i])).replace(" %",""):f(st.ps[i])}</td>`).join('')}</tr>`).join('')}</table>`};
 /* Voiton otsake: voittajan väri ja merkki. */
-const winHead=(g,i,h,sub)=>`<div class="wn" style="${pcol(g,Math.max(0,i))}">${i>=0?avh(g.players[i],gcol(g.players)[i]):''}<h2 id="dh">${h}</h2><p>${sub}</p></div>`;
+const winHead=(g,i,h,sub,x)=>`<div class="wn${x?' sm':''}" style="${pcol(g,Math.max(0,i))}">${i>=0?avh(g.players[i],gcol(g.players)[i]):''}<h2 id="dh">${h}</h2><p>${sub}</p>${x?`<button class="wx" data-act="close" aria-label="Sulje yhteenveto">${ico('x')}</button>`:''}</div>`;
 function summary(g,st){
   if(g.mode==='tr')return trSummary(g,st);
   const i=g.players.length<2?0:st.winner;
-  return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh">${winHead(g,i,endTxt(g,st),`${esc(modeName(g))}${g.players.some(p=>!p.guest)?' · tallennettu tilastoihin':''}`)}${goalNews(g)}${resTbl(g,st)}
-  <div class="row"><button class="btn pri" data-act="rematch">Uusintaottelu</button><button class="btn lt" data-act="share" data-id="${esc(g.id)}" data-back="summary">${ico('share')}Jaa tuloskortti</button><button class="btn" data-act="newgame">Uusi peli</button><button class="btn" data-act="undo">Peru viimeinen tikka</button><button class="btn" data-act="close">Sulje</button></div></div>`;
+  return`<div class="dlg eos" role="dialog" aria-modal="true" aria-labelledby="dh">${winHead(g,i,endTxt(g,st),`${esc(modeName(g))}${g.players.some(p=>!p.guest)?' · tallennettu':''}`,1)}${goalNews(g)}${resTbl(g,st)}
+  <div class="row r3"><button class="btn pri" data-act="rematch">${g.players.length>1?'Uusintaottelu':'Pelaa uudestaan'}</button><button class="btn" data-act="newgame">Uusi peli</button><button class="btn" data-act="share" data-id="${esc(g.id)}" data-back="summary" aria-label="Jaa tuloskortti">${ico('share')}Jaa</button><button class="btn" data-act="undo" aria-label="Peru viimeinen tikka">Peru tikka</button></div></div>`;
 }
 function legDlg(g,st){
   const r=st.last,p=g.players[r.p];
