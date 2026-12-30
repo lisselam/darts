@@ -173,56 +173,62 @@ ol.sel{list-style:none;padding:0;margin:0}
 .old{opacity:.4}.pins{pointer-events:none}
 /* peli: --c ja --l tulevat vuorossa olevalta pelaajalta, ruuduissa pelaajalta itseltään. Numeronäppäimet pysyvät neutraaleina. */
 .wrap.game{position:relative;isolation:isolate;max-width:none;margin:0;padding:calc(6px + var(--st)) 8px max(var(--sb),calc(6px + var(--lift)))}
-.game::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(130% 62% at 50% 0,var(--c),transparent 78%);opacity:.34}
+.game::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(130% 62% at 50% 0,var(--c),transparent 78%);opacity:.15}
 .cards{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
-.card{position:relative;overflow:hidden;background:var(--p);border-radius:18px;padding:8px 12px 10px}
-.card .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--l)}
-.card .big{font:800 42px/1 var(--f)}
+.card{position:relative;overflow:hidden;background:linear-gradient(150deg,#2b201a,#17100d);border-radius:16px;padding:8px 12px 10px}
+.card .nm{font:700 19px/1.1 var(--f);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--l)}
+.card .big{font:800 42px/1 var(--f);text-align:center}
 .card .meta{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card.on{background:linear-gradient(180deg,transparent 25%,rgba(0,0,0,.28)),var(--c);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.card.on{background:linear-gradient(152deg,var(--h1) 6%,var(--h2) 102%);box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .card.on .nm,.card.on .big,.card.on .meta,.card.on .cs dt{color:#fff}.card.dead{opacity:.45}
 .card.won{box-shadow:inset 0 0 0 3px var(--gold)}
-.nh{display:flex;align-items:center;gap:6px}.nh .nm{flex:1}
-.lg{display:flex;gap:4px;flex:none}.lg i{width:9px;height:9px;border-radius:50%;background:var(--l);opacity:.3}.lg i.w{opacity:1}.card.on .lg i{background:#fff}
-.pb{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.1)}.pb::after{content:"";display:block;height:100%;width:calc(var(--k)*100%);background:var(--l)}.card.on .pb{background:rgba(0,0,0,.3)}.card.on .pb::after{background:#fff}
-.cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:2px 0 0;text-align:left}.cs div{display:flex;flex-direction:column-reverse}.cs dt{font-size:12px;line-height:1.2;color:var(--mute)}.cs dd{margin:0;font:700 20px/1.1 var(--f);white-space:nowrap}
+.card>.row{justify-content:center}.nh{display:flex;align-items:center;gap:6px}.nh .nm{flex:1}
+.lg{display:flex;gap:5px;flex:none;color:var(--ink)}.lg i{width:11px;height:11px;border-radius:50%;border:1.5px solid currentColor}.lg i.w{background:currentColor}.card.on .lg{color:#fff}.lg:has(i:nth-child(4)){gap:3px}.lg:has(i:nth-child(4)) i{width:9px;height:9px}
+.cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:2px 0 0;text-align:center}.cs div{display:flex;flex-direction:column-reverse}.cs dt{font-size:13px;font-weight:500;line-height:1.2;color:var(--sis)}.cs dd{margin:0;font:700 20px/1.1 var(--f);white-space:nowrap}
 /* Vuoro on samaa väripintaa kuin heittäjän kortti: pystyssä kortti jatkuu suoraan siihen. */
-.turn{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.5)),var(--c);color:#fff;border-radius:18px;padding:8px 8px 6px}.turn .lbl,.turn .mute,.turn .last{color:rgba(255,255,255,.8)}
-.turn>.pb{display:none;background:rgba(0,0,0,.3)}.turn>.pb::after{background:#fff}
+.turn{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;background:linear-gradient(170deg,rgba(0,0,0,.32),rgba(0,0,0,.52)),var(--h1);color:#fff;border-radius:16px;padding:8px 10px 6px}.turn .lbl,.turn .mute,.turn .last{color:rgba(255,255,255,.88)}
 .turn .who1{display:none}.turn.end{display:grid;background:var(--p);color:var(--ink);padding:12px 16px}.turn.end>*{margin:0}.turn.end .mute{color:var(--mute)}.turn.end .who1{display:block;font:700 26px/1.1 var(--f)}
 .lbl{font-size:14px;line-height:1.2;order:2;flex:1 1 0;min-width:0}.rem{font:800 34px/1 var(--f);order:1;padding-left:4px}
 .m-x01 .lbl,.m-x01 .rem,.m-cricket .lbl,.m-cricket .rem{display:none}
-.slots{flex:0 0 100%;min-width:0;order:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(64px,auto);gap:6px}
-.slot{background:rgba(0,0,0,.3);border-radius:12px;min-height:44px;display:grid;place-items:center;font:700 26px/1 var(--f)}
+.slots{flex:0 0 100%;min-width:0;order:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(92px,auto);gap:5px}
+.slot{background:rgba(0,0,0,.28);border-radius:9px;min-height:clamp(31px,5dvh,54px);display:grid;place-items:center;font:700 clamp(22px,3.5dvh,36px)/1 var(--f)}
 .slot.s0{color:rgba(255,255,255,.7)}
-.slot.e{background:rgba(0,0,0,.16);font-size:16px}.slot.e svg{width:38px;fill:none;stroke:currentColor;stroke-width:1.6;opacity:.4}.slot.nx{box-shadow:inset 0 0 0 2px #fff}.slot.nx svg{opacity:1}
-.slot.tv{grid-column:1/-1;font-size:32px}.slot.tv.e{color:rgba(255,255,255,.8);font-size:17px}
-.sum{display:grid;place-items:center;align-content:center;text-align:center}.sum small{font-size:12px;line-height:1;color:rgba(255,255,255,.8)}.sum b{font:800 30px/1 var(--f)}.sum[hidden]{display:none}
-.co{order:4;flex:0 1 auto;display:flex;align-items:center;gap:6px;padding-left:4px;min-height:26px;font-size:14px;white-space:nowrap}.co .t{background:rgba(255,255,255,.2);color:#fff;border-radius:8px;padding:0 9px;font:700 19px/26px var(--f)}.co b{font:700 20px/1.1 var(--f)}.co .warn{color:#fff;font-weight:600}
-.last{order:5;flex:1 1 0;min-width:0;margin:0;font-size:13px;line-height:1.2;color:var(--mute);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot.e{background:none;font-size:16px}.slot.e svg{width:min(76%,clamp(48px,7.8dvh,92px));fill:currentColor;opacity:.5}.slot.nx{padding:0;box-shadow:inset 0 0 0 1.5px #fff}.slot.nx svg{opacity:1}
+.slot.tv{grid-column:1/-1;font-size:clamp(27px,4.4dvh,46px)}.slot.tv.e{background:rgba(0,0,0,.2);color:rgba(255,255,255,.88);font-size:17px}
+.sum{display:flex;align-items:baseline;justify-content:flex-end;align-self:center;gap:8px;padding-right:4px;white-space:nowrap}.sum small{font:700 clamp(18px,2.9dvh,28px)/1 var(--f)}.sum b{font:700 clamp(22px,3.4dvh,36px)/1 var(--f)}.sum[hidden]{display:none}
+.turn .go .co .mute{color:#fff;font-weight:500}
+.lop{order:4;flex:0 0 100%;min-width:0;display:flex;align-items:center;gap:10px;min-height:32px;padding:5px 4px 0;border-top:1px solid rgba(255,226,196,.55)}
+.co{flex:0 1 auto;display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap}.co:empty{display:none}.rt{display:flex;align-items:center;gap:.28em;font:700 23px/1.1 var(--f)}.rt .t{background:linear-gradient(90deg,#efc356,#fbe48c);-webkit-background-clip:text;background-clip:text;color:transparent}.rt svg{width:.82em;fill:none;stroke:#f5d272;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.co b{font:700 20px/1.1 var(--f)}.co .warn{color:#fff;font-weight:600}
+.last{flex:1 1 0;min-width:0;margin:0;font-size:13px;line-height:1.2;color:var(--mute);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.co:empty+.last{text-align:center}.last i{font-style:normal}.last b{font-weight:inherit}
+/* X01: lopetus omalla isolla rivillään. Alue on aina samankorkuinen, jotta näppäimet eivät liiku. */
+@media(min-height:601px){html:not(.lifted) .m-x01 .lop{height:clamp(64px,10dvh,124px);flex-direction:column;justify-content:center;gap:clamp(1px,.5dvh,6px);padding:3px 4px 0}
+html:not(.lifted) .m-x01 .co{flex-direction:column;gap:clamp(1px,.4dvh,5px);font-size:clamp(14px,2.1dvh,21px);font-weight:500;line-height:1.15}html:not(.lifted) .m-x01 .rt{font-size:clamp(30px,5dvh,58px);line-height:1}html:not(.lifted) .m-x01 .co b{font-size:clamp(28px,4.6dvh,54px);line-height:1}
+html:not(.lifted) .m-x01 .go .last{display:none}html:not(.lifted) .m-x01 .last{flex:none;max-width:100%;text-align:center;font-size:clamp(14px,2dvh,20px)}html:not(.lifted) .m-x01 .lop:not(.tx) .last i{display:none}html:not(.lifted) .m-x01 .lop:not(.tx) .last b{display:block;font:700 clamp(23px,3.7dvh,42px)/1.15 var(--f);color:#fff}html:not(.lifted) .m-x01 .lop:not(.tx) .last:not(.st) b{word-spacing:.18em}}
+@media(max-width:430px){.m-co .tx .last,.m-hi .tx .last,.m-bob .tx .last{display:none}}
 .in{position:relative;display:grid}.in:has(>svg){min-height:150px}.in>svg{position:absolute;inset:0;width:100%;height:100%}
 .kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;grid-auto-rows:minmax(36px,1fr)}.lifted .kp{grid-auto-rows:minmax(30px,1fr)}
-.kp button{min-height:0;padding:0;border-radius:10px;background:#2b241f;border:1px solid #433930;font:700 clamp(20px,3.6dvh,38px)/1 var(--f)}
+.kp button{min-height:0;padding:0;border-radius:10px;background:linear-gradient(#32251e,#211814);border:1px solid #6f5948;border-top-color:#8f7663;font:700 clamp(22px,5dvh,52px)/1 var(--f)}
 .kp:not(.kpa) [data-act=key]{touch-action:none}.kp .held{background:var(--c);border-color:var(--l);color:#fff}
 #hold{position:fixed;inset:0;z-index:12;background:rgba(10,8,6,.38);touch-action:none}
 .hp{position:absolute;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:20px;background:var(--p3);box-shadow:0 10px 34px rgba(0,0,0,.65),0 0 0 2px var(--l);animation:hp .13s ease-out;transform-origin:var(--a) 100%}.hp.dn{transform-origin:var(--a) 0}
 .hp button{width:clamp(92px,27vw,124px);min-height:70px;display:grid;place-content:center;justify-items:center;gap:3px;padding:0;border:0;border-radius:15px;background:var(--sis);color:var(--dk);touch-action:none}.hp b{font:800 25px/1 var(--f)}.hp small{font-size:14px;font-weight:600;line-height:1;opacity:.75}.hp .on{background:var(--c);color:#fff}.hp .on small{opacity:1}
 .hp i{position:absolute;left:var(--a);bottom:-9px;width:18px;height:18px;margin-left:-9px;background:var(--p3);transform:rotate(45deg);box-shadow:2px 2px 0 var(--l);z-index:-1}.hp.dn i{bottom:auto;top:-9px;box-shadow:-2px -2px 0 var(--l)}
 @keyframes hp{from{transform:scale(.7);opacity:0}}
-.kp .md,.kp .ms{font-size:clamp(17px,2.6dvh,28px)}.kp .md[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.kp .ms{background:var(--p);color:var(--mute)}
+.kp .md,.kp .ms,.kp [data-s="50"]{font-size:clamp(18px,3.1dvh,34px)}.kp:not(.kpa) [data-s="25"]{font-size:clamp(21px,4dvh,42px)}.kp .md[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .kpc{grid-template-columns:repeat(4,minmax(0,1fr))}.kpc .w2{grid-column:span 2}
 .kpt{grid-template-columns:repeat(3,minmax(0,1fr))}.kpt button{font-size:clamp(26px,4.2dvh,44px)}.kpt .ok{background:#18884a;border-color:#18884a;color:#fff}.kpt .ms,.kpt .ok{font-size:clamp(19px,2.8dvh,30px)}
 .kp.kpa{grid-template-columns:repeat(var(--k),minmax(0,1fr));grid-template-rows:minmax(44px,1fr) clamp(44px,11dvh,110px)}.kp.kpa button{font-size:clamp(34px,7dvh,84px)}.kp.kpa .ms{grid-column:1/-1;font-size:clamp(20px,3dvh,30px)}
 .kp.kpa .now{border:2px solid var(--l)}.kp.kpa .hit{background:var(--c);border-color:transparent;color:#fff;opacity:.6}
 .kp.kps button:not(.ms){font-size:clamp(26px,4.6dvh,48px)}.kps small{display:block;margin-top:4px;font:500 14px Barlow,sans-serif;color:var(--mute)}
 .ctrl{display:flex;gap:5px}
-.ctrl button{position:relative;flex:1 1 0;background:none;border:0;display:grid;justify-items:center;align-content:center;gap:2px;min-height:52px;padding:0 2px;border-radius:14px;font-size:13px;font-weight:600;line-height:1.15;color:var(--mute)}.ctrl .i{width:23px;height:23px}
+.ctrl button{position:relative;flex:1 1 0;background:none;border:0;display:grid;justify-items:center;align-content:center;gap:2px;min-height:52px;padding:0 2px;border-radius:14px;font-size:13px;font-weight:600;line-height:1.15;color:var(--sis)}.ctrl .i{width:27px;height:27px;color:#e9c39a}
 .ctrl .end{flex-grow:1.3;white-space:nowrap}@media(max-width:340px){.ctrl button{font-size:12px}.ctrl .end{flex-grow:1.45}}
 .ctrl .wk{position:absolute;left:calc(50% + 12px);top:2px}.wk{display:inline-flex}.wk svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;opacity:.6}.wk.on svg{color:var(--gold);opacity:1}.wk.on circle{fill:currentColor}.wk.on .no{display:none}
 .talk{display:flex;gap:8px;align-items:center}.talk .btn{min-height:38px;padding:0 12px;font-size:14px;flex:none}.talk p{margin:0;font-size:13px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
 .camsm{display:flex;gap:8px;align-items:center;margin-top:5px}.camsm .camc{width:64px;border-radius:6px;flex:none;cursor:default}.camsm p{margin:0;font-size:12px;line-height:1.25}
 .cr{background:var(--p);border-radius:18px;overflow:hidden;border-collapse:collapse;width:100%}.cr th,.cr td{text-align:center;padding:0 5px;line-height:1.1;border-bottom:1px solid var(--p3)}
-.cr th{color:var(--l);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:140px;padding-block:6px;font-weight:600}.cr th small{display:block;font-weight:400;font-size:13px;color:var(--mute)}.cr th.on{background:var(--c);color:#fff}.cr th.on small{color:#fff}
+.cr th{color:var(--l);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:140px;padding-block:6px;font-weight:600}.cr th small{display:block;font-weight:400;font-size:13px;color:var(--mute)}.cr th.on{background:linear-gradient(170deg,var(--h1),var(--h2) 170%);color:#fff}.cr th.on small{color:#fff}
 .cr tbody td{height:clamp(19px,3.4dvh,60px)}.cr .tg{font:700 20px/1 var(--f);color:var(--sis);width:48px}.cr tr.cl td{opacity:.35}.cr td.pc1{color:var(--l)}
 .cr .pts td{font:800 26px/1.15 var(--f);border-bottom:0}.cr .pts td:first-child{font:600 13px Barlow,sans-serif;color:var(--mute)}
 .mk{width:clamp(18px,2.6dvh,40px);height:auto;aspect-ratio:1;display:block;margin:auto;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round}
@@ -231,30 +237,30 @@ ol.sel{list-style:none;padding:0;margin:0}
 .dot{display:inline-block;width:.68em;height:.68em;border-radius:50%;background:var(--d);margin-right:.42em}
 /* pysty: kaikki yhdellä ruudulla, näppäimet täyttävät jäljelle jäävän tilan */
 @media(orientation:portrait),(max-width:600px){
-.wrap.game{--g:6px;display:flex;flex-direction:column;gap:var(--g);min-height:100dvh}
+.wrap.game{--g:4px;display:flex;flex-direction:column;gap:var(--g);min-height:100dvh;padding-top:calc(4px + var(--st));padding-inline:4px}.game .cards{gap:4px}.game .in{margin:3px 2px 0}
 .game>*,.game .turn,.game .talk{flex:none}.game .tu{display:contents}.game .in{flex:1 1 auto}.game .talk{order:9}
-.n1 .big,.n2 .big{font-size:clamp(58px,min(10.4dvh,21vw),170px);line-height:.94;margin:1px 0}.n1 .nm,.n2 .nm{font-size:clamp(16px,2.3dvh,26px)}
+.n1 .big,.n2 .big{font-size:clamp(58px,min(13.8dvh,84vw/var(--w)),210px);line-height:.8;margin:clamp(2px,.6dvh,8px) 0 clamp(4px,1.3dvh,14px)}.n1 .nm,.n2 .nm{font-size:clamp(17px,min(3.9dvh,64vw/var(--m)),40px)}.n1 .nh,.n2 .nh{height:clamp(20px,4.3dvh,44px)}.n1 .cs,.n2 .cs{margin:0 -8px}.n1 .cs div+div,.n2 .cs div+div{border-left:1px solid rgba(255,226,196,.4)}.n1 dd,.n2 dd{font-size:clamp(19px,3dvh,32px)}
 .n3 .card,.n4 .card{padding:7px 9px 9px}.n3 .big,.n4 .big{font-size:clamp(40px,min(6.4dvh,11vw),100px)}
 .n3 .cs,.n4 .cs{grid-template-columns:none;gap:0;margin-top:2px}.n3 .cs div,.n4 .cs div{flex-direction:row;justify-content:space-between;align-items:baseline}.n3 dd,.n4 dd{font-size:17px;line-height:1.15}
-.two .card{padding:3px 8px 6px;border-radius:12px}.two .big{font-size:29px;line-height:.95}.two .nm{font-size:13px;line-height:1.15}.two .cs{margin:0;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:1px}.two dd{font-size:clamp(12px,3.6vw,14px);line-height:1.02}.two .cs dt{font-size:11px;line-height:1.02}.two .pb{height:3px}
-.cards:not(.two) .card.on{margin-bottom:calc(var(--g)*-1);padding-bottom:calc(10px + var(--g));border-radius:18px 18px 0 0;box-shadow:none}.cards:not(.two) .card.on .pb{display:none}.pl:has(.cards:not(.two) .on)+.tu .turn>.pb{display:block}
+.two .card{padding:3px 8px 6px;border-radius:12px}.two .big{font-size:29px;line-height:.95}.two .nm{font-size:13px;line-height:1.15}.two .cs{margin:0;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:1px}.two dd{font-size:clamp(12px,3.6vw,14px);line-height:1.02}.two .cs dt{font-size:11px;line-height:1.02}
+.cards:not(.two) .card.on{margin-bottom:calc(var(--g)*-1);padding-bottom:calc(10px + var(--g));border-radius:16px 16px 0 0;box-shadow:none}
 .pl:has(.cards:not(.two) .on:first-child)+.tu .turn{border-top-left-radius:0}.pl:has(.cards:not(.two) .on:last-child)+.tu .turn{border-top-right-radius:0}
 .cards.two{gap:5px}.trs em{display:none}.trs .cur em{display:inline}.trs .cur{flex-shrink:0;min-width:max-content}
 }
-@media(min-width:601px) and (orientation:portrait){.wrap.game{--g:10px;padding-inline:16px}.slot{min-height:62px;font-size:32px}.sum b{font-size:38px}.co{min-height:34px;font-size:17px}.last{font-size:16px}.ctrl button{min-height:64px;font-size:15px}.cs dt{font-size:14px}.cs dd{font-size:26px}.cards,.kp{gap:8px}}
+@media(min-width:601px) and (orientation:portrait){.wrap.game{--g:8px;padding-inline:14px}.lop{min-height:44px}.co{font-size:17px}.rt{font-size:30px}.last{font-size:16px}.ctrl button{min-height:64px;font-size:15px}.cs dt{font-size:14px}.cs dd{font-size:26px}.cards,.kp{gap:8px}}
 /* vaaka: isot pisteet vasemmalla, syöttö oikealla. Sama asettelu puhelimelle, tabletille ja tietokoneelle. */
 @media(orientation:landscape) and (min-width:601px){
 .wrap.game{height:100dvh;padding-top:calc(8px + var(--st));display:grid;gap:7px 10px;grid-template:"pl tu" auto "pl in" minmax(0,1fr) "pl ct" auto/minmax(0,1.04fr) minmax(0,1fr)}
 .pl{grid-area:pl}.tu{grid-area:tu}.in{grid-area:in}.in:has(>svg){min-height:0}.ct{grid-area:ct}
 .cards{display:flex;flex-direction:column;height:100%;gap:7px}
-.card{flex:none;display:flex;align-items:center;gap:12px;padding:0 18px;min-height:clamp(40px,11dvh,104px);border-radius:16px}.card .nh{flex:1}.card .nm{font-size:clamp(16px,2.6dvh,28px)}.card .big{font-size:clamp(34px,8dvh,84px)}.card .cs{display:none}.card>.row{display:flex}
+.card{flex:none;display:flex;align-items:center;gap:12px;padding:0 18px;min-height:clamp(40px,11dvh,104px);border-radius:16px}.card .nh{flex:1}.card .nm{font-size:clamp(18px,3.6dvh,38px)}.card .big{font-size:clamp(34px,8dvh,84px)}.card .cs{display:none}.card>.row{display:flex}
 .card.on,.cards:not(:has(.on)) .card{flex:1 1 0;min-height:0;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);gap:0;padding:clamp(8px,2dvh,22px) clamp(14px,2vw,28px);container-type:size;border-radius:22px}
-.card.on .big,.cards:not(:has(.on)) .big{align-self:center;font-size:min(66cqh,calc(192cqw/var(--w,3)));line-height:.84}.card.on .cs,.cards:not(:has(.on)) .cs{display:grid}.card.on dd{font-size:clamp(20px,4.4dvh,46px)}.card.on .cs dt{font-size:clamp(12px,1.9dvh,18px)}.card.on .nm{font-size:clamp(18px,3.2dvh,34px)}
+.card.on .big,.cards:not(:has(.on)) .big{align-self:center;font-size:min(66cqh,calc(192cqw/var(--w,3)));line-height:.84}.card.on .cs,.cards:not(:has(.on)) .cs{display:grid}.card.on dd{font-size:clamp(20px,4.4dvh,46px)}.card.on .cs dt{font-size:clamp(12px,1.9dvh,18px)}.card.on .nm{font-size:clamp(22px,4.6dvh,48px)}.card.on .cs div+div{border-left:1px solid rgba(255,226,196,.4)}
 .cards.two{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);grid-auto-rows:auto}.cards.two .card.on{grid-column:1/-1;order:-1}.two .card:not(.on){padding:0 12px;min-height:clamp(34px,9dvh,70px)}.two .card:not(.on) .big{font-size:clamp(26px,6dvh,56px)}
 .cards.two:not(:has(.on)){grid-template-rows:none;grid-auto-rows:minmax(0,1fr)}
 .pl>.scroll{height:100%}.cr{height:100%}.cr tbody td{height:auto}.cr th{height:clamp(44px,12dvh,96px)}.cr .tg{font-size:clamp(20px,4.6dvh,44px);width:14%}.cr .pts td{font-size:clamp(26px,7dvh,72px)}.cr th{font-size:clamp(15px,2.8dvh,26px)}.mk{width:clamp(20px,5.4dvh,52px)}
-.slot{min-height:clamp(40px,9dvh,84px);font-size:clamp(23px,4.8dvh,46px)}.sum b{font-size:clamp(26px,5dvh,50px)}.co{min-height:clamp(24px,4dvh,38px);font-size:clamp(13px,2dvh,19px)}.co .t{font-size:clamp(17px,3dvh,28px);line-height:1.35}.last{font-size:clamp(12px,1.9dvh,17px)}
-.kp button{font-size:clamp(19px,4dvh,42px)}.kp .md,.kp .ms{font-size:clamp(16px,3dvh,30px)}.kp.kpa button{font-size:clamp(34px,9dvh,92px)}.kp.kps button:not(.ms){font-size:clamp(24px,5.4dvh,50px)}
+.slot{min-height:clamp(34px,7.4dvh,76px);font-size:clamp(23px,4.6dvh,46px)}.sum small{font-size:clamp(18px,3.4dvh,34px)}.sum b{font-size:clamp(24px,4.4dvh,46px)}.lop{min-height:clamp(29px,5dvh,50px)}.co{font-size:clamp(13px,2dvh,19px)}.rt{font-size:clamp(21px,3.8dvh,38px)}.last{font-size:clamp(12px,1.9dvh,17px)}
+.kp button{font-size:clamp(20px,4.6dvh,50px)}.kp .md,.kp .ms{font-size:clamp(16px,3dvh,30px)}.kp.kpa button{font-size:clamp(34px,9dvh,92px)}.kp.kps button:not(.ms){font-size:clamp(24px,5.4dvh,50px)}
 .ctrl{gap:3px}.ctrl button{min-height:clamp(44px,9dvh,72px);padding:0;font-size:clamp(12px,1.9dvh,16px)}
 .m-tr{grid-template:"pl in" auto "tu in" minmax(0,1fr) "tu ct" auto/minmax(0,1.04fr) minmax(0,1fr)!important}.m-tr .turn{height:100%;display:grid;grid-template:auto minmax(0,1fr) auto auto/auto minmax(0,1fr);border-radius:22px;padding:12px 18px}.m-tr .slots{grid-column:1/-1}.m-tr .turn .lbl,.m-tr .turn .rem{grid-column:1/-1;text-align:left}.m-tr .turn .lbl{order:0;font-size:clamp(15px,2.6dvh,24px)}.m-tr .rem{font-size:clamp(64px,26dvh,240px);align-self:center}.trs em{display:none}.trs .cur em{display:inline}.trs .cur{flex-shrink:0;min-width:max-content}
 }
@@ -2324,8 +2330,8 @@ function vSet(){
   <p class="mute sm" style="margin:16px 6px 0"><span id="sync2">${esc(S.sync||'')}</span><br>Kuuluttajan tekoälyäänet: ElevenLabs.</p></div></div></div>`;
 }
 
-/* Pelaajien värit: [täyttö valkoiselle tekstille, vaalea sävy tummalle pohjalle]. */
-const PCOL=[['#c42b27','#ff8278'],['#1d63c4','#7db4ff'],['#157a42','#5fd394'],['#b04e08','#ffa45c'],['#7a3fc0','#c49bff'],['#0d7078','#5fd3dc'],['#b82a72','#ff8cc0'],['#7a6000','#e8c84a']];
+/* Pelaajien värit: [täyttö valkoiselle tekstille, vaalea sävy tummalle pohjalle, pelitilan liukuvärin alku, loppu]. */
+const PCOL=[['#c42b27','#ff8278','#b30c0e','#520104'],['#1d63c4','#9bd0fb','#1656b4','#05235a'],['#157a42','#5fd394','#0f7038','#033017'],['#b04e08','#ffa45c','#a94a05','#4a1d00'],['#7a3fc0','#c49bff','#6b2fb4','#2d0f59'],['#0d7078','#5fd3dc','#08686f','#022f34'],['#b82a72','#ff8cc0','#ae1d66','#4e092c'],['#7a6000','#e8c84a','#745b00','#332800']];
 /* ---------- kuvakkeet, pelaajien värit ja yhteiset osat ---------- */
 const ICO={peli:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/>',til:'<path d="M5 20v-7M12 20V4M19 20v-11"/>',val:'<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/>',
   set:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>',back:'<path d="M15 5l-7 7 7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',grip:'<path d="M5 9h14M5 15h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',ok:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',
@@ -2347,7 +2353,7 @@ function gcol(pl){
   const take=(i,c)=>{while(used.has(c)&&used.size<8)c=(c+1)%8;used.add(c);out[i]=c};
   ord.forEach(i=>{if(b[i]>=0&&!used.has(b[i]))take(i,b[i])});ord.forEach(i=>{if(out[i]<0)take(i,Math.max(0,b[i]))});return out;
 }
-const cvar=c=>`--c:${PCOL[c][0]};--l:${PCOL[c][1]}`;
+const cvar=c=>`--c:${PCOL[c][0]};--l:${PCOL[c][1]};--h1:${PCOL[c][2]};--h2:${PCOL[c][3]}`;
 const ini=n=>{const m=/^(?:Vieras|Pelaaja) (\d)$/.exec(n);return m?m[1]:([...String(n).trim()][0]||'?').toUpperCase()};
 const avh=(p,c,k='')=>`<span class="av ${k}" style="${cvar(c)}" aria-hidden="true">${p.bot==='h'?ico('gho'):p.bot!=null?ico('bot'):esc(ini(p.name))}</span>`;
 const avp=(id,k)=>{const p=D.players.find(x=>x.id===id);return p?avh(p,baseCol(id),k):''};
@@ -2407,14 +2413,17 @@ function legDots(g,st,i){
 /* Pelaajan ruudun kolme tietoa: keskiarvo tai osumat, edellinen vuoro ja tämän legin tikat. */
 function cStats(g,st,i){
   const ps=st.ps[i],r=st.turns.findLast(t=>t.p===i&&t.leg===st.leg),n=st.ld[i]+(i===st.cur&&!st.over?st.turn.length:0);
-  return`<dl class="cs">${[g.mode==='x01'?['ka',f1(avg(ps))]:['osumat',ps.hits],['ed.',r?(r.bust?'yli':r.score):'–'],['tikat',n]].map(([l,v])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+  return`<dl class="cs">${[g.mode==='x01'?['KA',f1(avg(ps))]:['Osumat',ps.hits],['Ed.',r?(r.bust?'yli':r.score):'–'],['Tikat',n]].map(([l,v])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 }
 const endTxt=(g,st)=>g.mode==='tr'?'Harjoitus valmis':g.players.length<2?'Peli päättyi':st.winner<0?'Tasapeli':esc(g.players[st.winner].name)+' voitti ottelun';
+const DARTI='<svg viewBox="0 0 136 32" aria-hidden="true"><path d="M1 2.6C1 1.2 2 .8 4 .8h12c4 0 7 1.2 9 4.2l8 9.6H8zM1 29.4c0 1.4 1 1.8 3 1.8h12c4 0 7-1.2 9-4.2l8-9.6H8zM30 14.4h31v-.6c0-1 .7-1.8 1.7-1.8h38.6c1.5 0 2.4.7 2.7 2L136 16l-32 2c-.3 1.3-1.2 2-2.7 2H62.7c-1 0-1.7-.8-1.7-1.8v-.6H30z"/></svg>';
+/* Lopetusreitti: selite ja tikat nuolin yhdistettynä. */
+const route=(l,co)=>`<span class="mute">${l}</span><span class="rt">${co.map(d=>`<span class="t">${lab(d)}</span>`).join('<svg viewBox="0 0 26 18" aria-hidden="true"><path d="M2 9h21M16 2l7 7-7 7"/></svg>')}</span>`;
 function card(g,st,i){
   const p=g.players[i],ps=st.ps[i],on=i===st.cur&&!st.over,r=isR(g.mode),k=g.mode==='kil',dead=k?st.lives[i]<=0:!!(st.out&&st.out[i]);
   const big=r?st.sc[i]:k?st.lives[i]:g.mode==='x01'?st.rem[i]:g.mode==='co'?`${ps.co}/${ps.att}`:st.tg[i]===25?'Bull':st.tg[i];
   const meta=k?(dead?'pudonnut':`D${st.num[i]}${st.kl[i]?' · tappaja':''}`):dead?'pudonnut':g.mode==='co'?'lopetusta':'';
-  return`<div style="${pcol(g,i)};--w:${Math.max(3,String(big).length)}" class="card${on?' on':''}${dead?' dead':''}${st.over&&st.winner===i&&g.players.length>1?' won':''}"><div class="nh"><div class="nm">${esc(p.name)}</div>${p.start?`<span class="meta" title="Tasoitettu aloitus">${p.start}</span>`:''}${legDots(g,st,i)}</div><div class="big">${big}</div>${meta||k?`<div class="row">${k?`<span class="lg" aria-hidden="true">${[0,1,2].map(q=>`<i class="${q<st.lives[i]?'w':''}"></i>`).join('')}</span>`:''}${meta?`<span class="meta">${meta}</span>`:''}</div>`:''}${k||g.mode==='co'||dead?'':cStats(g,st,i)}${g.mode==='x01'?`<i class="pb" style="--k:${(1-st.rem[i]/(p.start||g.o.start)).toFixed(3)}"></i>`:''}</div>`;
+  return`<div style="${pcol(g,i)};--w:${Math.max(3,String(big).length)};--m:${Math.max(4,[...p.name].length+(p.start?4:0)+(g.o.legs>3?3:0))}" class="card${on?' on':''}${dead?' dead':''}${st.over&&st.winner===i&&g.players.length>1?' won':''}"><div class="nh"><div class="nm">${esc(p.name)}</div>${p.start?`<span class="meta" title="Tasoitettu aloitus">${p.start}</span>`:''}${legDots(g,st,i)}</div><div class="big">${big}</div>${meta||k?`<div class="row">${k?`<span class="lg" aria-hidden="true">${[0,1,2].map(q=>`<i class="${q<st.lives[i]?'w':''}"></i>`).join('')}</span>`:''}${meta?`<span class="meta">${meta}</span>`:''}</div>`:''}${k||g.mode==='co'||dead?'':cStats(g,st,i)}</div>`;
 }
 const MK=['','<svg class="mk" viewBox="0 0 28 28"><path d="M7 21L21 7"/></svg>','<svg class="mk" viewBox="0 0 28 28"><path d="M7 21L21 7M7 7l14 14"/></svg>','<svg class="mk" viewBox="0 0 28 28"><circle cx="14" cy="14" r="11.5"/><path d="M9 19L19 9M9 9l10 10"/></svg>'];
 function crTable(g,st){
@@ -2424,10 +2433,10 @@ function crTable(g,st){
   return`<div class="scroll"><table class="cr">${head}${rows}<tr class="pts"><td class="mute sm">Pist.</td>${pl.map((_,i)=>`<td style="${pcol(g,i)}" class="pc1">${st.pts[i]}</td>`).join('')}</tr></table></div>`;
 }
 function lastLine(g,st){
-  const r=st.last;if(!r)return'';
+  const r=st.last;if(!r)return g.mode==='x01'?`<p class="last st">${modeName(g)}<i>, </i><b>${OUTN[g.o.out]||OUTN.double}</b></p>`:'';
   if(g.mode==='tr'){const k=g.o.steps[r.step].k;return`<p class="last">Edellinen: ${r.bust?'yli':k==='score'?r.score+' pistettä':k==='out'?(r.score?`lopetti ${r.tt}`:'ei lopetusta'):`${trLab(g.o.steps[r.step],r.tt)}, ${r.score} ${r.score===1?'osuma':'osumaa'}`}${r.tot?'':' · '+r.darts.map(lab).join(' ')}</p>`}
   const what=g.mode==='kil'?(r.score?`vei ${r.score===1?'elämän':r.score+' elämää'}`:'ei osumaa'):isR(g.mode)?(r.win?'Shanghai!':r.halved?'puolitti pisteensä':(r.score>=0?'+':'')+r.score+(r.out?', putosi':'')):r.bust?'yli':g.mode==='co'?(r.hit?`lopetti ${r.score}`:'ei lopetusta'):g.mode==='x01'?r.score:g.mode==='cricket'?`${r.score} merkintää`:`${r.score} osumaa`;
-  return`<p class="last">Edellinen: ${esc(g.players[r.p].name)} ${what}${r.tot?'':' · '+r.darts.map(lab).join(' ')}</p>`;
+  return`<p class="last">Edellinen: ${r.tot?`<b>${esc(g.players[r.p].name)} ${what}</b>`:esc(g.players[r.p].name)+' '+what}${r.tot?'':`<i> · </i><b>${r.darts.map(lab).join(' ')}</b>`}</p>`;
 }
 function turnPanel(g,st){
   if(st.over)return`<div class="turn end"><div class="who1">${endTxt(g,st)}</div><p class="mute">Voit katsoa yhteenvedon tai perua viimeisen tikan.</p><div class="row"><button class="btn lt" data-act="summary">Näytä yhteenveto</button></div></div>`;
@@ -2437,12 +2446,12 @@ function turnPanel(g,st){
     lbl='Jäljellä';main=st.rem[st.cur];tot=t.length?st.tRem-st.rem[st.cur]:0;
     if(!st.inn[st.cur])hint='<span class="mute">Pisteet alkavat kertyä tuplasta</span>';
     else{const r=st.rem[st.cur],co=checkout(r,3-t.length,g.o.out);
-      if(co)hint=`<span class="mute">Lopetus</span>${co.map(d=>`<span class="t">${lab(d)}</span>`).join('')}`;
+      if(co)hint=route('Lopetus',co);
       else if(r<=coMax(g.o.out))hint=`<span class="mute">Ei lopetusta ${t.length?'tällä vuorolla':'kolmella tikalla'}</span>`}
   }else if(g.mode==='co'){
     lbl=`Lopetettava · kierros ${st.round+1}/${g.o.targets.length}`;main=st.rem[st.cur];tot=t.length?st.tRem-st.rem[st.cur]:0;
     const co=checkout(st.rem[st.cur],3-t.length,'double');
-    hint=co?`<span class="mute">Reitti</span>${co.map(d=>`<span class="t">${lab(d)}</span>`).join('')}`:'<span class="mute">Ei lopetusta jäljellä olevilla tikoilla</span>';
+    hint=co?route('Reitti',co):'<span class="mute">Ei lopetusta jäljellä olevilla tikoilla</span>';
   }else if(isR(g.mode)){
     const tg=st.tgt[st.round];lbl=`Kohde · kierros ${st.round+1}/${st.tgt.length}`;main=tLab(g.mode,tg);tot=t.length?st.tS:0;
     hint=`<span class="mute">Pisteet ${st.sc[st.cur]}${g.mode==='bob'?` · ohi vuorosta ${tg===25?50:2*tg}`:g.mode==='hi'?' · ohi vuorosta puolittaa':''}</span>`;
@@ -2453,17 +2462,17 @@ function turnPanel(g,st){
   }else if(g.mode==='tr'){
     const s=g.o.steps[st.step],q=st.res[st.step],tg=t.length?st.tT:trTgt(s,st.rd);lbl=`${tdot(s.k)}${TRN[s.k].n} · vuoro ${st.rd+1}/${s.n}`;main=s.k==='out'?(t.length?st.rem[0]:tg):s.k==='score'?(q.d?'ka '+f1(trRate(s,q)):'Pisteet'):trLab(s,tg);tot=t.length?(s.k==='out'?tg-st.rem[0]:st.tS):0;
     const co=s.k==='out'?checkout(t.length?st.rem[0]:tg,3-t.length,'double'):null;
-    hint=co?`<span class="mute">Reitti</span>${co.map(d=>`<span class="t">${lab(d)}</span>`).join('')}`:`<span class="mute">${s.k==='score'?(trGoal(s)||'Tavoittele korkeaa keskiarvoa'):`${q.h}/${s.k==='out'?q.n:q.d} · ${trGoal(s)||'osuta mahdollisimman monta'}`}</span>`;
+    hint=co?route('Reitti',co):`<span class="mute">${s.k==='score'?(trGoal(s)||'Tavoittele korkeaa keskiarvoa'):`${q.h}/${s.k==='out'?q.n:q.d} · ${trGoal(s)||'osuta mahdollisimman monta'}`}</span>`;
   }else if(g.mode==='cricket'){lbl='Pisteet';main=st.pts[st.cur];tot=t.length?st.tMk:0}
   else{lbl='Kohde';const tg=st.tg[st.cur];main=tg===25?'Bull':tg;tot=t.length?st.tH:0}
   const tt=inp()==='total'&&p.bot==null;let ti;
   if(tt&&S.tv){ti=totInfo(g,totBase(st));hint=ti.err?`<span class="warn">${ti.err}</span>`:ti.tr?'<span class="mute">Paina Kirjaa</span>':ti.bust?'<span class="warn">Yli, pisteet eivät muutu</span>':ti.left?`<span class="mute">Jää</span><b>${ti.left}</b>`:'<span class="mute">Peli poikki!</span>'}
   const tv=tt&&(!t.length||S.tv);
-  const slots=tv?`<div class="slot tv${S.tv?'':' e'}" aria-label="Vuoron pisteet">${S.tv||'Syötä vuoron pisteet'}</div>`:[0,1,2].map(i=>t[i]?`<div class="slot ${!t[i].s?'s0':t[i].m===3||t[i].s===25&&t[i].m===2?'s3':t[i].m===2||t[i].s===25?'s2':'s1'}">${lab(t[i])}</div>`:`<div class="slot e${i===t.length?' nx':''}" aria-label="Tikka ${i+1}"><svg viewBox="0 0 40 14" aria-hidden="true"><path d="M1 7h12M13 5h12v4H13zM25 7h5M28 7l5-5h6l-3 5 3 5h-6z"/></svg></div>`).join('');
+  const slots=tv?`<div class="slot tv${S.tv?'':' e'}" aria-label="Vuoron pisteet">${S.tv||'Syötä vuoron pisteet'}</div>`:[0,1,2].map(i=>t[i]?`<div class="slot ${!t[i].s?'s0':t[i].m===3||t[i].s===25&&t[i].m===2?'s3':t[i].m===2||t[i].s===25?'s2':'s1'}">${lab(t[i])}</div>`:`<div class="slot e${i===t.length?' nx':''}" aria-label="Tikka ${i+1}">${DARTI}</div>`).join('');
   if(p.bot!=null)hint=`<span class="mute">${p.bot==='h'?'Haamu':'Botti'} heittää…</span>`+hint;
   return`<div class="turn" aria-live="polite"><div class="lbl">${lbl}</div><div class="rem">${main}</div>
   <div class="slots">${slots}<div class="sum"${tv?' hidden':''}><small>${g.mode==='kil'?'Elämiä':isR(g.mode)?'Pisteet':g.mode==='x01'||g.mode==='co'||g.mode==='tr'&&/^(score|out)$/.test(g.o.steps[st.step].k)?'Vuoro':g.mode==='cricket'?'Merk.':'Osumat'}</small><b>${tot}</b></div></div>
-  <div class="co">${hint}</div>${lastLine(g,st)}${g.mode==='x01'?`<i class="pb" style="--k:${(1-st.rem[st.cur]/(p.start||g.o.start)).toFixed(3)}"></i>`:''}</div>`;
+  <div class="lop${/class="rt"|<b>/.test(hint)?' go':hint?' tx':''}"><div class="co">${hint}</div>${lastLine(g,st)}</div></div>`;
 }
 /* Syöttötapa: board, keys tai total. Pistemäärä sopii vain X01:een, muissa peleissä tarvitaan yksittäiset osumat. */
 const totOn=()=>!!S.game&&(S.game.mode==='x01'||trStep()?.k==='score');
