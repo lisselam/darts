@@ -405,6 +405,15 @@ table{border-collapse:collapse;width:100%}th,td{padding:9px 8px;border-bottom:1p
 @media(orientation:landscape) and (max-height:560px) and (min-width:601px){.eos .mnew{grid-column:1;align-self:start}}
 .gnew:has(+.mnew){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 12px;margin:6px 0 0}.gnew+.mnew{margin-top:6px}
 @media(max-height:600px){.eos .mnew{padding-block:4px;margin:6px 0}.eos .mst .mdl{--m:36px}.eos .mtx b{font-size:18px}.eos .mtx small{-webkit-line-clamp:1}.eos .gnew:has(+.mnew){padding-block:1px;font-size:13px}}
+
+/* tikan korjaus */
+button.slot{border:0;padding:0;width:100%;color:inherit;position:relative;cursor:pointer}button.slot.s0{color:rgba(255,255,255,.7)}button.slot::after{content:'';position:absolute;inset:-8px 0 -5px}
+.turn.fix .slot.sel{box-shadow:inset 0 0 0 2.5px var(--gold);background:rgba(0,0,0,.45);color:#fff;animation:fxp 1.4s ease-in-out infinite alternate}@keyframes fxp{to{box-shadow:inset 0 0 0 2.5px var(--gold),0 0 12px rgba(245,205,95,.55)}}
+.last button{border:0;padding:0;background:none;font:inherit;color:inherit;position:relative;cursor:pointer;border-radius:6px;min-height:0}.last button::after{content:'';position:absolute;inset:-6px -.12em}
+.lop{position:relative}.fxb{flex:none;margin-block:-4px;margin-left:auto;width:34px;height:26px;padding:0;border:0;background:none;color:rgba(255,255,255,.8);display:grid;place-items:center;position:relative;cursor:pointer;min-height:0}.fxb::after{content:'';position:absolute;inset:-6px -4px}.fxb .i{width:18px;height:18px}
+@media(min-height:601px){html:not(.lifted) .m-x01 .fxb{position:absolute;right:-2px;top:3px}}
+.in[inert]{opacity:.35}.toast.nt p{margin:0}.toast.nt .i{width:22px;height:22px;flex:none}
+@media(prefers-reduced-motion:reduce){.turn.fix .slot.sel{animation:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -975,7 +984,7 @@ function tourModel(t){
 }
 function closeTurn(g,st,r,at){
   const p=st.cur,ps=st.ps[p],M=MODES[g.mode],sc=M.score(g,st),dn=st.turn.reduce((a,d)=>a+(d.n||1),0),tot=st.turn[0].t!=null;
-  const rec={p,leg:st.leg,darts:st.turn,score:sc,bust:r==='bust',tot,win:r==='win',rb:g.mode==='x01'?st.tRem:null};
+  const rec={p,leg:st.leg,at,darts:st.turn,score:sc,bust:r==='bust',tot,win:r==='win',rb:g.mode==='x01'?st.tRem:null};
   st.turns.push(rec);st.last=rec;st.closedAt=at;
   ps.darts+=dn;st.ld[p]+=dn;
   if(g.mode==='x01'){
@@ -1751,6 +1760,8 @@ function outFrom(u){
 }
 const legPending=()=>{const g=S.game,st=S.st;return!!(S.view==='game'&&g&&st&&st.last&&(st.last.win||st.over)&&st.closedAt===g.darts.length&&S.ack!==g.darts.length)};
 function camEvent(ev){
+  /* Uusi tikka taulussa keskeyttää korjauksen, tikkojen poisto taulusta ei. */
+  if(CAM.cfg.use&&!S.dlg&&fixOn()){if(ev.t!=='dart'){setStatus('Tikat poistettu');return}fixEnd();render()}
   const live=CAM.cfg.use&&S.view==='game'&&S.game&&S.st&&!S.st.over&&!S.dlg&&!isBotTurn();
   if(ev.t==='dart'){
     CAM.log.unshift(lab(ev));CAM.log.length=Math.min(CAM.log.length,8);setStatus('Tunnistettu: '+lab(ev)+(CAM.u.filter(u=>u.on&&u.mask).length>1?` (${ev.how})`:''));
@@ -2026,6 +2037,11 @@ function voHeard(alts){
   const g=S.game,st=S.st;if(!g||!st)return;
   if(p.err){voMsg(p.err==='amb'?`Kuulin ${heard}. Sano ”kaksikymmentä ja viisi” tai ”ulkobull”.`:p.err==='sum'?`Kuulin ${heard}. Sano tikat yksitellen, ei summaa.`:`Kuulin ${heard}, en ymmärtänyt. Sano uudelleen.`);return}
   if(S.dlg){voMsg('Sulje ensin avoin ikkuna.');return}
+  const fx=fixOn();if(fx){
+    const L=p.darts||[];if(p.undo){VO.msg='Korjaus peruttu.';act('fixx',{dataset:{}});return}
+    if(p.carry&&!L.length&&fx.i>=0&&!fx.tot){VO.carry=p.carry;VO.carryAt=Date.now();voMsg((p.carry===3?'Tripla':p.carry===2?'Tupla':'Sinkku')+'… sano numero.');return}
+    if(fx.i<0||fx.tot||L.length!==1){voMsg(fx.tot?'Syötä vuoron pisteet numeroilla.':fx.i<0?'Napauta ensin korjattavaa tikkaa.':'Sano yksi tikka, esimerkiksi ”tripla 20”.');return}
+    VO.msg='Korjattu: '+lab(L[0]);throwDart({...L[0]});return}
   if(p.undo){if(!g.darts.length){voMsg('Ei peruttavaa.');return}VO.msg='Viimeinen tikka peruttu.';act('undo',{dataset:{}});return}
   if(legPending()||st.over){
     if(p.next&&!st.over){VO.msg='Seuraava legi.';act('ack',{dataset:{}})}
@@ -2405,7 +2421,7 @@ function backSync(){
 }
 function goBack(){
   if(S.dlg){if(S.dlg.busy)return render();act(S.dlg.t==='share'?'shclose':'x',{dataset:{}});return}
-  if(S.view==='game'){if(!legPending())S.dlg={t:'menu'}}
+  if(S.view==='game'){if(fixOn())fixEnd();else if(!legPending())S.dlg={t:'menu'}}
   else if(S.view==='set')S.view=S.from||'home';
   else S.view=S.view!=='setup'&&S.game?'game':'home';
   render();
@@ -2420,10 +2436,10 @@ const vibOpt=()=>canVib()?`<div class="opt"><span>Värinä</span><div class="chi
 /* Painettu näppäin välähtää heittäjän värillä. Näkymä piirretään uudelleen joka tikasta, joten väri ja paikka otetaan talteen ennen syöttöä. */
 function flashOf(b){
   const g=S.game,st=S.st,a=b.dataset.act,box=b.closest('.kp,.ctrl');
-  return S.view==='game'&&g&&st&&!st.over&&box&&/^(key|miss|endturn|tdig|tok)$/.test(a)?{g,a,c:pcx(g,st.cur),n:g.darts.length,tv:S.tv,kp:box.matches('.kp'),i:[...box.children].indexOf(b)}:null;
+  return S.view==='game'&&g&&st&&!st.over&&box&&/^(key|miss|endturn|tdig|tok)$/.test(a)?{g,a,c:pcx(g,st.cur),n:g.darts.length,q:FXN,tv:S.tv,kp:box.matches('.kp'),i:[...box.children].indexOf(b)}:null;
 }
 function flash(f){
-  if(!f||S.game!==f.g||f.g.darts.length===f.n&&S.tv===f.tv)return;
+  if(!f||S.game!==f.g||f.g.darts.length===f.n&&S.tv===f.tv&&f.q===FXN)return;
   const e=document.querySelector(f.kp?'.in .kp':'.ctrl')?.children[f.i];if(!e||!e.animate||!f.kp&&e.dataset.act!==f.a)return;
   const[c,l]=f.c,m=!matchMedia('(prefers-reduced-motion:reduce)').matches;
   e.animate([{backgroundColor:c,borderColor:l,color:'#fff',opacity:1,boxShadow:'0 0 0 2px '+l+',0 0 22px 2px '+c,...(m?{transform:'scale(.95)'}:{})},{backgroundColor:c,borderColor:l,color:'#fff',opacity:1,boxShadow:'0 0 0 2px '+l+',0 0 22px 2px '+c,offset:.25,...(m?{transform:'scale(1)'}:{})},{}],{duration:420,easing:'ease-out'});
@@ -2459,9 +2475,88 @@ function lastLine(g,st){
   const r=st.last;if(!r)return g.mode==='x01'?`<p class="last st">${modeName(g)}<i>, </i><b>${OUTN[g.o.out]||OUTN.double}</b></p>`:'';
   if(g.mode==='tr'){const k=g.o.steps[r.step].k;return`<p class="last">Edellinen: ${r.bust?'yli':k==='score'?r.score+' pistettä':k==='out'?(r.score?`lopetti ${r.tt}`:'ei lopetusta'):`${trLab(g.o.steps[r.step],r.tt)}, ${r.score} ${r.score===1?'osuma':'osumaa'}`}${r.tot?'':' · '+r.darts.map(lab).join(' ')}</p>`}
   const what=g.mode==='kil'?(r.score?`vei ${r.score===1?'elämän':r.score+' elämää'}`:'ei osumaa'):isR(g.mode)?(r.win?'Shanghai!':r.halved?'puolitti pisteensä':(r.score>=0?'+':'')+r.score+(r.out?', putosi':'')):r.bust?'yli':g.mode==='co'?(r.hit?`lopetti ${r.score}`:'ei lopetusta'):g.mode==='x01'?r.score:g.mode==='cricket'?`${r.score} merkintää`:`${r.score} osumaa`;
-  return`<p class="last">Edellinen: ${r.tot?`<b>${esc(g.players[r.p].name)} ${what}</b>`:esc(g.players[r.p].name)+' '+what}${r.tot?'':`<i> · </i><b>${r.darts.map(lab).join(' ')}</b>`}</p>`;
+  return`<p class="last">Edellinen: ${r.tot?`<b>${esc(g.players[r.p].name)} ${what}</b>`:esc(g.players[r.p].name)+' '+what}${r.tot?'':`<i> · </i><b>${r.darts.map((d,i)=>isHum(g,r.p)?`<button data-act="fixo" data-i="${i}" aria-label="Korjaa ${i+1}. tikka, ${lab(d)}">${lab(d)}</button>`:lab(d)).join(' ')}</b>`}</p>`;
 }
-function turnPanel(g,st){
+/* ---------- tikan korjaus ----------
+   Tikkaa napautetaan ja tilalle syötetään oikea tulos. Koskee kesken olevaa vuoroa ja viimeisintä ihmisen vuoroa.
+   S.fix: {g,n: peli ja sen tikkamäärä (varmistus), a: vuoron alku tikkalistassa, L: vuoron pituus, T: vuoron tikat, i: korjattava
+   (-1 = ei vielä valittu), p: pelaaja, prev: jo päättynyt vuoro, win: vuoro voitti legin, tot: vuoro on yksi pistemäärä,
+   add: korjaus jatkoi vuoroa, joten siitä puuttuu tikka}. Peli muuttuu vasta, kun korjaus on kokonainen. */
+let FXN=0;
+const isHum=(g,i)=>!!g.players[i]&&g.players[i].bot==null;
+const fixOn=()=>{const f=S.fix,g=S.game;return f&&g&&S.view==='game'&&f.g===g.id&&f.n===g.darts.length?f:null};
+/* Tila juuri ennen korjattavaa tikkaa: näppäimistö ja tarkistukset toimivat kuin tikka heitettäisiin nyt. */
+const fixSt=(g,f)=>replay({...g,darts:[...g.darts.slice(0,f.a),...f.T.slice(0,Math.max(0,f.i))]});
+const fixPrev=(g,st)=>st.over?null:st.turns.slice(-st.n).findLast(t=>isHum(g,t.p))||null;
+const fixRest=(g,f)=>g.darts.slice(f.a+f.L);
+const fixCanDel=(g,f)=>!f.tot&&!f.add&&f.i>=0&&(!f.prev||!fixRest(g,f).some(d=>!d.b));
+function fixEnd(){S.fix=null;S.tv='';S.mod=1;if(S.game)S.st=replay(S.game)}
+function fixStart(r,i){
+  const g=S.game;if(!g||S.dlg)return;const st=replay(g);if(st.over||!r&&(!st.turn.length||!isHum(g,st.cur)))return;
+  const T=[...(r?r.darts:st.turn)];if(T.length===1)i=0;if(i>=T.length)return;
+  S.fix={g:g.id,n:g.darts.length,a:(r?r.at:g.darts.length)-T.length,L:T.length,T,i,p:r?r.p:st.cur,prev:!!r,win:!!(r&&r.win),tot:T[0].t!=null};S.tv='';S.mod=1;
+}
+/* Laskee tikkalistan korjauksen jälkeen. k = tikat, jotka vuoroon mahtuvat, lost = vuoron ylimääräiset, cut = myöhemmät ihmisten
+   tikat, jotka eivät enää kuulu samalle pelaajalle samaan legiin. more = vuorosta puuttuu tikka, vaikka seuraava on jo heittänyt. */
+function fixCalc(g,f,T){
+  const pre=g.darts.slice(0,f.a),st=replay({...g,darts:pre});let k=0,cl=false;
+  while(k<T.length&&!cl){stPut(g,st,T[k],f.a+k);k++;cl=st.closedAt===f.a+k}
+  const keep=T.slice(0,k),hum=L=>L.filter(d=>!d.b).length;let rest=fixRest(g,f),cut=0;
+  if(rest.length&&!cl){if(hum(rest)&&!f.win)return{more:true};cut=hum(rest);rest=[]}
+  else if(rest.length){
+    const A=replay(g),B=replay({...g,darts:[...pre,...keep,...rest]}),ea=f.a+f.L,eb=f.a+k,ra=A.turns.filter(t=>t.at>ea),rb=B.turns.filter(t=>t.at>eb);let n=0;
+    while(ra[n]&&rb[n]&&ra[n].p===rb[n].p&&ra[n].leg===rb[n].leg&&ra[n].at-ea===rb[n].at-eb)n++;
+    const same=n===ra.length&&n===rb.length&&A.turn.length===B.turn.length&&(!A.turn.length||A.cur===B.cur&&A.leg===B.leg),m=same?rest.length:n?ra[n-1].at-ea:0;
+    cut=hum(rest.slice(m));rest=rest.slice(0,m);
+  }
+  return{darts:[...pre,...keep,...rest],k,lost:T.length-k,cut,open:!cl,end:!rest.length,win:cl&&!!st.last.win};
+}
+/* d = uusi tikka tai koko vuoron pistemäärä, null = tikan poisto. */
+function fixPut(d){
+  const g=S.game,f=fixOn();if(!f||f.i<0)return;
+  const T=[...f.T];if(d)T[f.i]=d;else T.splice(f.i,1);const q=fixCalc(g,f,T);S.mod=1;S.tv='';
+  if(q.more){S.fix={...f,T,i:T.length,add:true};if(TAP)buzz('dart');render();return}
+  if(q.cut){S.dlg={t:'fixq',q};render();return}
+  fixDone(g,f,q);
+}
+function fixDone(g,f,q){
+  g.darts=q.darts;S.fix=null;S.dlg=null;S.tv='';S.mod=1;FXN++;
+  if(q.end)afterChange(true);else{if(TAP)buzz('dart');afterChange(false)}
+  if(q.lost)note(`Vuoro päättyi jo ${q.k}. tikkaan. ${q.lost===1?'Ylimääräinen tikka':`Ylimääräiset ${q.lost} tikkaa`} jätettiin pois.`);
+  else if(q.open&&f.prev)note(`Vuoro on taas kesken. Syötä ${3-q.k===1?'puuttuva tikka':'puuttuvat tikat'}.`);
+  const e=q.open&&!f.prev||q.open?document.querySelectorAll('.slots .slot')[Math.min(f.i,q.k-1)]:document.querySelector('.turn .last');
+  e?.animate?.([{backgroundColor:'rgba(255,255,255,.55)'},{}],{duration:700,easing:'ease-out'});
+}
+function note(t){
+  document.querySelector('.toast')?.remove();const e=document.createElement('div');e.className='toast nt';e.setAttribute('role','status');
+  e.innerHTML=`${ico('pen')}<p>${esc(t)}</p>`;document.body.append(e);setTimeout(()=>e.remove(),5000);
+}
+function fixAct(a,b){
+  const g=S.game,f=fixOn(),i=b.dataset.i==null?-1:+b.dataset.i;if(!g||S.view!=='game')return;
+  switch(a){
+    case'fix':fixStart(null,i);break;
+    case'fixo':{const r=fixPrev(g,replay(g));if(!r)return;fixStart(r,i);break}
+    case'fixs':if(!f)return;if(i!==f.i)S.fix={...f,i};else if(f.add)S.fix={...f,i:f.T.length};else fixEnd();break;
+    case'fixx':fixEnd();break;
+    case'fixdel':if(f&&fixCanDel(g,f))fixPut(null);return;
+    case'fixok':{const d=S.dlg;if(!f||!d||d.t!=='fixq')return;fixDone(g,f,d.q);return}
+    default:return;
+  }
+  render();
+}
+const fixDlg=d=>dlgBox('Korjaus muuttaa pelin kulkua',`<p>${d.q.win?'Legi päättyy korjattuun vuoroon':S.fix&&S.fix.win?'Legi ei päätykään tähän vuoroon':'Heittovuorot muuttuvat korjauksen jälkeen'}, joten sen jälkeen ${d.q.cut===1?'syötetty tikka poistuu':`syötetyt ${d.q.cut} tikkaa poistuvat`}.</p><div class="row"><button class="btn pri" data-act="fixok">Korjaa silti</button><button class="btn" data-act="x">Peruuta</button></div>`);
+const slotCl=d=>!d.s?'s0':d.m===3||d.s===25&&d.m===2?'s3':d.m===2||d.s===25?'s2':'s1';
+/* Kynä avaa viimeisimmän ihmisen vuoron myös silloin, kun rivillä näkyy lopetusreitti tai botin tikat. */
+const fixBtn=(g,st)=>fixPrev(g,st)?`<button class="fxb" data-act="fixo" aria-label="Korjaa edellinen vuoro">${ico('pen')}</button>`:'';
+function fixPanel(g,f){
+  const sel=f.i>=0,T=f.T,nm=esc(g.players[f.p].name),vals=/^(x01|co)$/.test(g.mode);
+  const slots=f.tot?`<div class="slot tv sel">${S.tv||T[0].t}</div>`:[0,1,2].map(i=>T[i]?`<button class="slot ${slotCl(T[i])}${i===f.i?' sel':''}" data-act="fixs" data-i="${i}" aria-pressed="${i===f.i}" aria-label="${i+1}. tikka, ${lab(T[i])}">${lab(T[i])}</button>`:`<div class="slot e${i===f.i?' sel':''}">${DARTI}</div>`).join('');
+  const ti=f.tot&&S.tv?totInfo(g,totBase(S.st)):null;
+  const h=ti&&ti.err&&ti.err.trim()?`<span class="warn">${ti.err}</span>`:f.tot?`<b>Korjaa pisteet</b><span class="mute">${nm}, edellinen vuoro</span>`:!sel?`<b>Valitse tikka</b><span class="mute">${nm}, edellinen vuoro</span>`:f.add?`<b>Syötä ${f.i+1}. tikka</b><span class="mute">Korjattu vuoro jatkuu</span>`:`<b>Korjaa ${f.i+1}. tikka</b><span class="mute">Syötä oikea tulos</span>`;
+  return`<div class="turn fix" aria-live="polite"><div class="lbl">${f.tot?'Korjattava vuoro':'Korjattava tikka'}</div><div class="rem">${f.tot?T[0].t:sel&&T[f.i]?lab(T[f.i]):'?'}</div>
+  <div class="slots">${slots}<div class="sum"${f.tot?' hidden':''}>${vals?`<small>Vuoro</small><b>${T.reduce((a,d)=>a+val(d),0)}</b>`:''}</div></div>
+  <div class="lop"><div class="co">${h}</div></div></div>`;
+}function turnPanel(g,st){
   if(st.over)return`<div class="turn end"><div class="who1">${endTxt(g,st)}</div><p class="mute">Voit katsoa yhteenvedon tai perua viimeisen tikan.</p><div class="row"><button class="btn lt" data-act="summary">Näytä yhteenveto</button></div></div>`;
   const p=g.players[st.cur],t=st.turn;
   let lbl,main,tot=0,hint='';
@@ -2491,15 +2586,15 @@ function turnPanel(g,st){
   const tt=inp()==='total'&&p.bot==null;let ti;
   if(tt&&S.tv){ti=totInfo(g,totBase(st));hint=ti.err?`<span class="warn">${ti.err}</span>`:ti.tr?'<span class="mute">Paina Kirjaa</span>':ti.bust?'<span class="warn">Yli, pisteet eivät muutu</span>':ti.left?`<span class="mute">Jää</span><b>${ti.left}</b>`:'<span class="mute">Peli poikki!</span>'}
   const tv=tt&&(!t.length||S.tv);
-  const slots=tv?`<div class="slot tv${S.tv?'':' e'}" aria-label="Vuoron pisteet">${S.tv||'Syötä vuoron pisteet'}</div>`:[0,1,2].map(i=>t[i]?`<div class="slot ${!t[i].s?'s0':t[i].m===3||t[i].s===25&&t[i].m===2?'s3':t[i].m===2||t[i].s===25?'s2':'s1'}">${lab(t[i])}</div>`:`<div class="slot e${i===t.length?' nx':''}" aria-label="Tikka ${i+1}">${DARTI}</div>`).join('');
+  const slots=tv?`<div class="slot tv${S.tv?'':' e'}" aria-label="Vuoron pisteet">${S.tv||'Syötä vuoron pisteet'}</div>`:[0,1,2].map(i=>t[i]?p.bot!=null?`<div class="slot ${slotCl(t[i])}">${lab(t[i])}</div>`:`<button class="slot ${slotCl(t[i])}" data-act="fix" data-i="${i}" aria-label="Korjaa ${i+1}. tikka, ${lab(t[i])}">${lab(t[i])}</button>`:`<div class="slot e${i===t.length?' nx':''}" aria-label="Tikka ${i+1}">${DARTI}</div>`).join('');
   if(p.bot!=null)hint=`<span class="mute">${p.bot==='h'?'Haamu':'Botti'} heittää…</span>`+hint;
   return`<div class="turn" aria-live="polite"><div class="lbl">${lbl}</div><div class="rem">${main}</div>
   <div class="slots">${slots}<div class="sum"${tv?' hidden':''}><small>${g.mode==='kil'?'Elämiä':isR(g.mode)?'Pisteet':g.mode==='x01'||g.mode==='co'||g.mode==='tr'&&/^(score|out)$/.test(g.o.steps[st.step].k)?'Vuoro':g.mode==='cricket'?'Merk.':'Osumat'}</small><b>${tot}</b></div></div>
-  <div class="lop${/class="rt"|<b>/.test(hint)?' go':hint?' tx':''}"><div class="co">${hint}</div>${lastLine(g,st)}</div></div>`;
+  <div class="lop${/class="rt"|<b>/.test(hint)?' go':hint?' tx':''}"><div class="co">${hint}</div>${lastLine(g,st)}${fixBtn(g,st)}</div></div>`;
 }
 /* Syöttötapa: board, keys tai total. Pistemäärä sopii vain X01:een, muissa peleissä tarvitaan yksittäiset osumat. */
 const totOn=()=>!!S.game&&(S.game.mode==='x01'||trStep()?.k==='score');
-const inp=()=>S.input==='total'&&S.game&&!totOn()?'keys':S.input;
+const inp=()=>fixOn()?S.fix.tot?'total':S.input==='board'?'board':'keys':S.input==='total'&&S.game&&!totOn()?'keys':S.input;
 const INP=[['keys','Numeronäppäimet','tikka kerrallaan'],['board','Taulu','napauta osumakohtaa'],['total','Vuoron pisteet','koko vuoro kerralla']];
 let TOTS=null;
 function totOk(v,din){
@@ -2521,6 +2616,7 @@ function totInfo(g,st){
 function totBase(st){if(!st.inn)return st;const c=st.cur,t=st.turn.length;st.tRemNow=t?st.tRem:st.rem[c];st.inNow=t?st.tIn:st.inn[c];return st}
 function totPut(v,n){
   const g=S.game,st=S.st;if(!g||!st||st.over||isBotTurn())return;
+  if(fixOn()){S.dlg=null;fixPut({s:0,m:0,t:v,n});return}
   g.darts.length-=st.turn.length;S.dlg=null;throwDart({s:0,m:0,t:v,n});
 }
 function totpad(){
@@ -2548,16 +2644,18 @@ function keypad(){
   <button class="md" data-act="mod" data-v="2" aria-pressed="${S.mod===2}">Tupla</button><button class="md" data-act="mod" data-v="3" aria-pressed="${S.mod===3}">Tripla</button><button data-act="key" data-s="25">25</button><button data-act="key" data-s="50">Bull</button><button class="ms" data-act="miss">Ohi</button></div>`;
 }
 function vGame(){
-  const g=S.game,st=replay(g);S.st=st;
-  const pn=st.turn.length?pins(st.turn):st.last?pins(st.last.darts,true):'';
+  const g=S.game,f=fixOn(),rl=replay(g),st=f?fixSt(g,f):rl;S.st=st;
+  /* Korjauksen aikana kortit näyttävät pelin oikean tilanteen, mutta korostavat korjattavan pelaajan. */
+  const cs=f?{...rl,cur:f.p,turn:[],ld:rl.ld.map((n,i)=>n+(i===rl.cur?rl.turn.length:0))}:st;
+  const pn=f?pins(f.T,f.prev):st.turn.length?pins(st.turn):st.last?pins(st.last.darts,true):'';
   const im=inp();totBase(st);
   const pad=im==='total'?totpad():im==='keys'?keypad():board('board',pn),tf=im==='total'&&!st.turn.length,np=g.players.length;
   const b=(a,i,t,x='')=>`<button data-act="${a}" ${x}>${ico(i)}${t}</button>`;
   return`<div class="wrap game m-${g.mode}" style="${pcol(g,st.over&&st.winner>=0?st.winner:st.cur)}">
-  <section class="pl" aria-label="Pelaajat">${g.mode==='tr'?trPanel(g,st):g.mode==='cricket'?crTable(g,st):`<div class="cards n${np}${np>4?' two':''}" style="--n:${np>4?Math.ceil(np/2):np}">${g.players.map((_,i)=>card(g,st,i)).join('')}</div>`}</section>
-  <section class="tu">${turnPanel(g,st)}${vTalk(st)}</section>
-  <section class="in">${st.over?'':pad}</section>
-  <section class="ct"><div class="ctrl">${b('undo','undo','Peru',g.darts.length?'':'disabled')}${st.over||tf?'':(im!=='board'?'':b('miss','ohi','Ohi'))+`<button class="end" data-act="endturn">${ico('ok')}Vuoro valmis</button>`}${st.over?'':b('inputt','pad','Syöttö')}<button data-act="menu">${wlCan()?wlIcon():''}${ico('menu')}Valikko</button></div>
+  <section class="pl" aria-label="Pelaajat">${g.mode==='tr'?trPanel(g,cs):g.mode==='cricket'?crTable(g,cs):`<div class="cards n${np}${np>4?' two':''}" style="--n:${np>4?Math.ceil(np/2):np}">${g.players.map((_,i)=>card(g,cs,i)).join('')}</div>`}</section>
+  <section class="tu">${f?fixPanel(g,f):turnPanel(g,st)}${vTalk(st)}</section>
+  <section class="in"${f&&f.i<0?' inert':''}>${st.over?'':pad}</section>
+  <section class="ct"><div class="ctrl">${f?b('fixx','undo','Peruuta')+(im==='board'?b('miss','ohi','Ohi'):'')+(fixCanDel(g,f)?b('fixdel','bin','Poista tikka'):'')+(f.tot?'':b('inputt','pad','Syöttö')):b('undo','undo','Peru',g.darts.length?'':'disabled')}${f||st.over||tf?'':(im!=='board'?'':b('miss','ohi','Ohi'))+`<button class="end" data-act="endturn">${ico('ok')}Vuoro valmis</button>`}${f||st.over?'':b('inputt','pad','Syöttö')}<button data-act="menu">${wlCan()?wlIcon():''}${ico('menu')}Valikko</button></div>
     ${CAM.on?`<div class="camsm">${CAM.u.filter(u=>u.on).map(u=>`<canvas class="camc" id="camc${u.i}" aria-label="Kameran ${u.i+1} kuva"></canvas>`).join('')}<div><p id="camst" class="mute sm" aria-live="polite">${esc(CAM.status)}</p>${CAM.cfg.use?'':'<p class="mute sm">Kamera ei syötä peliin (asetus pois).</p>'}</div></div>`:''}
   </section></div>`;
 }
@@ -2644,6 +2742,7 @@ function dialog(){
   if(d.t==='addp')return addpDlg();
   if(d.t==='pm')return pmDlg(d);
   if(d.t==='gm')return gmDlg(d);
+  if(d.t==='fixq')return fixDlg(d);
   if(d.t==='ach')return achDlg(d);
   if(d.t==='achs')return achsDlg(d);
   if(d.t==='drop')return dlgBox('Hylätäänkö peli?','<p>Keskeneräistä peliä ei tallenneta tilastoihin.</p><div class="row"><button class="btn pri" data-act="dropok">Hylkää peli</button><button class="btn" data-act="x">Peruuta</button></div>');
@@ -2655,7 +2754,7 @@ function dialog(){
   if(d.t==='draw')return drawDlg(d);
   if(d.t==='summary'&&g&&st)return summary(g,st);
   if(d.t==='menu')return menuDlg();
-  if(d.t==='inp'&&g)return dlgBox('Syöttötapa',`<div class="pick">${INP.map(([k,n,x])=>{const no=k==='total'&&!totOn();return`<button data-act="input" data-v="${k}" aria-pressed="${inp()===k}" ${no?'disabled':''}><b>${n}</b><span>${no?(g.mode==='tr'?'vain pisteidenteossa':'vain X01-peleissä'):x}</span></button>`}).join('')}${SR&&st&&!st.over?`<button data-act="talk" aria-pressed="${VO.on}"><b>${VO.on?'Lopeta kuuntelu':'Syötä puhumalla'}</b><span>${VO.on?'kuuntelu päällä':'sano tikat ääneen'}</span></button>`:''}</div><p class="mute sm">Kun pidät numeroa hetken pohjassa, voit valita tuplan tai triplan.</p>${SR&&st&&!st.over?'<p class="mute sm">Puhesyöttö toimii muiden tapojen rinnalla. Selain lähettää puheen omaan palveluunsa tunnistettavaksi.</p>':''}<div class="row"><button class="btn" data-act="x">Sulje</button></div>`);
+  if(d.t==='inp'&&g)return dlgBox('Syöttötapa',`<div class="pick">${INP.map(([k,n,x])=>{const no=k==='total'&&!totOn();return`<button data-act="input" data-v="${k}" aria-pressed="${inp()===k}" ${no?'disabled':''}><b>${n}</b><span>${no?(g.mode==='tr'?'vain pisteidenteossa':'vain X01-peleissä'):x}</span></button>`}).join('')}${SR&&st&&!st.over?`<button data-act="talk" aria-pressed="${VO.on}"><b>${VO.on?'Lopeta kuuntelu':'Syötä puhumalla'}</b><span>${VO.on?'kuuntelu päällä':'sano tikat ääneen'}</span></button>`:''}</div><p class="mute sm">Numero pohjassa: tupla tai tripla. Väärän tikan korjaat napauttamalla sitä.</p>${SR&&st&&!st.over?'<p class="mute sm">Puhesyöttö toimii muiden tapojen rinnalla. Selain lähettää puheen omaan palveluunsa tunnistettavaksi.</p>':''}<div class="row"><button class="btn" data-act="x">Sulje</button></div>`);
   if(d.t==='cod')return dlgBox('Lopetus '+d.v,`<p>Monennella tikalla peli meni poikki?</p><div class="row">${d.n.map(k=>`<button class="btn lt" data-act="codn" data-v="${k}">${k}. tikalla</button>`).join('')}<button class="btn" data-act="x">Peruuta</button></div>`);
   if(d.t==='newp')return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Uusi pelaaja</h2><p class="mute sm">Tallennetulle pelaajalle kertyy tilastot. Vieraalle ei.</p><form id="newp" class="newp"><label for="pname" class="vh">Uuden pelaajan nimi</label><input id="pname" maxlength="24" placeholder="Nimi" autocomplete="off" enterkeyhint="done"><button class="btn lt">Tallenna</button><button class="btn" type="button" data-act="x">Peruuta</button></form></div>`;
   if(d.t==='bot'){const gh=D.players.map(p=>({p,f:playerProfile(p.id)})).filter(x=>x.f);
@@ -3273,6 +3372,7 @@ function render(){
   holdOff();
   if(VO.on&&S.view!=='game'){VO.msg='';voOff()}
   if(S.view==='game'&&!S.game||S.view==='tour'&&!S.tour)S.view='home';
+  if(S.fix&&!fixOn())fixEnd();
   const v=S.view,chg=v!==lastV,A=$('#app'),O=$('#ov'),sc=[...document.querySelectorAll('.who,.scr')].map(e=>e.scrollLeft),ds=$('#ov .dlg')?.scrollTop||0;
   const tab=v==='stats'?'nav-stats':v==='cam'?'nav-cam':v==='coach'?'nav-coach':'nav-play';
   document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.act===tab?'page':'false'));
@@ -3323,6 +3423,7 @@ function afterChange(speak){
   render();
 }
 function throwDart(d,fromBot){
+  if(!fromBot&&fixOn()){fixPut(d);return}
   const g=S.game;if(!g||(S.st&&S.st.over))return;
   if(!fromBot&&isBotTurn())return;
   g.darts.push(d);S.mod=1;afterChange(true);
@@ -3342,6 +3443,7 @@ function act(a,b){
   if(/^(fam|join|rotok|leaveok)/.test(a)){famAct(a,b);return}
   if(/^sh(are|fmt|close|go|save|copy|txt)$/.test(a)){shAct(a,b);return}
   if(/^(nav-coach|cper|cmet|ctab|cmin|cheat|goal(n|k|set|rm)|tr(go|mode|force|skip|stop|done))$/.test(a)){coAct(a,b);return}
+  if(a.startsWith('fix')){fixAct(a,b);return}
   if(a.startsWith('to-')){tourAct(a.slice(3),b);return}
   const v=b.dataset.v,o=S.o;
   switch(a){
@@ -3418,8 +3520,8 @@ function act(a,b){
     case'key':{let s=+b.dataset.s,m=S.mod;if(b.dataset.m)m=+b.dataset.m;else if(s===50){s=25;m=2}else if(s===25||S.game&&S.game.mode==='atc')m=1;throwDart({s,m});return}
     case'mod':S.mod=S.mod===+v?1:+v;break;
     case'miss':throwDart({s:0,m:0});return;
-    case'endturn':{const g=S.game,st=S.st;if(!g||!st||st.over||isBotTurn())return;const k=3-st.turn.length;for(let i=0;i<k;i++)g.darts.push({s:0,m:0});S.mod=1;afterChange(true);return}
-    case'undo':{const g=S.game;if(!g||!g.darts.length)return;const was=S.st&&S.st.over;
+    case'endturn':{const g=S.game,st=S.st;if(fixOn()||!g||!st||st.over||isBotTurn())return;const k=3-st.turn.length;for(let i=0;i<k;i++)g.darts.push({s:0,m:0});S.mod=1;afterChange(true);return}
+    case'undo':{if(fixOn()){fixEnd();break}const g=S.game;if(!g||!g.darts.length)return;const was=S.st&&S.st.over;
       /* Botin tikat perutaan samalla, jotta peruminen palaa ihmisen viimeiseen tikkaan. */
       let k=g.darts.length-1;while(k>=0&&g.darts[k].b)k--;g.darts.length=Math.max(0,k);S.dlg=null;
       if(was){unGoal(g.id);delete g.end;delete g.winner;if(D.games.some(x=>x.id===g.id))del('game',g.id);tourUnrec(g)}
@@ -3525,7 +3627,7 @@ document.addEventListener('submit',e=>{
   if(f.id==='renf'){const p=D.players.find(x=>x.id===(S.dlg&&S.dlg.id));if(p)put('player',{...p,name});S.dlg=null;render()}
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&(S.dlg||S.view==='setup'||S.view==='set')){goBack();return}
+  if(e.key==='Escape'&&(S.dlg||fixOn()||S.view==='setup'||S.view==='set')){goBack();return}
   if(S.view==='game'&&S.game&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&document.activeElement?.tagName!=='INPUT'){e.preventDefault();act('undo',{dataset:{}});return}
   if(S.view==='game'&&S.game&&!S.dlg&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&inp()==='total'){
     if(/^[0-9]$/.test(e.key))act('tdig',{dataset:{v:e.key}});
