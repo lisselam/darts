@@ -451,10 +451,11 @@ function finMap(out){
   ALL.forEach(d=>{if(out==='double'?d.m!==2:out==='master'?d.m<2:false)return;const v=val(d);if(!m[v]||finCost(d)<finCost(m[v]))m[v]=d});
   return FIN[out]=m;
 }
+const coMax=out=>out==='double'?170:180;
 function checkout(r,left,out){
   const k=r+'|'+left+'|'+out;if(k in COC)return COC[k];
   const F=finMap(out);let best=null,bc=1e9;
-  if(r>0&&r<=170&&left>0){
+  if(r>0&&r<=coMax(out)&&left>0){
     if(F[r])best=[F[r]];
     if(!best&&left>1)ALL.forEach(a=>{const x=r-val(a),f=x>0&&F[x];if(f){const c=setupCost(a)+finCost(f);if(c<bc){bc=c;best=[a,f]}}});
     if(!best&&left>2)ALL.forEach((a,i)=>{for(let j=i;j<ALL.length;j++){const b=ALL[j],x=r-val(a)-val(b),f=x>0&&F[x];if(f){const c=setupCost(a)+setupCost(b)+finCost(f);if(c<bc){bc=c;best=[a,b,f]}}}});
@@ -2437,7 +2438,7 @@ function turnPanel(g,st){
     if(!st.inn[st.cur])hint='<span class="mute">Pisteet alkavat kertyä tuplasta</span>';
     else{const r=st.rem[st.cur],co=checkout(r,3-t.length,g.o.out);
       if(co)hint=`<span class="mute">Lopetus</span>${co.map(d=>`<span class="t">${lab(d)}</span>`).join('')}`;
-      else if(r<=170)hint=`<span class="mute">Ei lopetusta ${t.length?'tällä vuorolla':'kolmella tikalla'}</span>`}
+      else if(r<=coMax(g.o.out))hint=`<span class="mute">Ei lopetusta ${t.length?'tällä vuorolla':'kolmella tikalla'}</span>`}
   }else if(g.mode==='co'){
     lbl=`Lopetettava · kierros ${st.round+1}/${g.o.targets.length}`;main=st.rem[st.cur];tot=t.length?st.tRem-st.rem[st.cur]:0;
     const co=checkout(st.rem[st.cur],3-t.length,'double');
