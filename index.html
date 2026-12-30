@@ -383,6 +383,28 @@ table{border-collapse:collapse;width:100%}th,td{padding:9px 8px;border-bottom:1p
 .eos .gnew{margin:8px 0;padding:6px 12px;font-size:14px}
 @media(orientation:landscape) and (max-height:560px) and (min-width:601px){.dlg.eos{width:min(780px,100%);display:grid;grid-template:auto auto 1fr/minmax(0,.8fr) minmax(0,1fr);gap:0 18px;padding-block:0 12px}.eos .wn{margin-right:0;border-radius:26px 0 20px 0}.eos .res{grid-area:1/2/4/3;margin-top:8px}.eos .row{grid-column:1;align-content:start}.eos .gnew{grid-column:1}.res th,.res td{height:clamp(21px,7.4dvh,36px)}.eos .wn h2{font-size:25px}
 .dlg:has(.trr){width:min(780px,100%);padding-block:12px}.dlg .trr{grid-template-columns:1fr 1fr}.dlg .trr~.dh3{display:none}.dlg .trr~p{margin-top:8px}.dlg:has(.trr) .r3 .btn.pri{flex:1.4 1 0;min-height:48px}.dlg:has(.trr) h2{font-size:24px;margin:0}}
+/* saavutukset: metallinen kehä taulun lohkoin, lukitussa merkissä kehä näyttää edistymisen */
+.stats .tb{grid-auto-columns:auto}
+.mdl{--a:#ffeaa6;--b:#e2b03a;--e:#8a5f10;--t:#ffe08a;--m:64px;position:relative;display:grid;place-items:center;width:var(--m);height:var(--m);border-radius:50%;flex:none;background:repeating-conic-gradient(from -9deg,rgba(0,0,0,.2) 0 18deg,transparent 0 36deg),conic-gradient(from 210deg,var(--b),var(--a) 14%,var(--b) 30%,var(--e) 48%,var(--b) 62%,var(--a) 74%,var(--e) 90%,var(--b));box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.mdl.t1{--a:#f8c9a4;--b:#bd7440;--e:#6d3816;--t:#f3b88c}.mdl.t2{--a:#fff;--b:#aeb6bf;--e:#5d656f;--t:#e6ebf0}
+.mdl.t0{--a:#fff6df;--b:#dcc793;--e:#8f7a4a;--t:#fff3dc}
+.mdl::before{content:"";position:absolute;inset:11%;border-radius:50%;background:radial-gradient(circle at 35% 25%,#3d322a,#17110d 75%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.55)}.mdl.t0::before{background:radial-gradient(circle at 35% 25%,#f0504a,#8c1512 80%)}
+.mdl svg{position:relative;width:50%;height:50%;fill:none;stroke:var(--t);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.mdl text{fill:var(--t);stroke:none;font:800 13px var(--f);text-anchor:middle}.mdl .f{fill:var(--t);stroke:none}
+.mdl.off{--t:#8d8170;background:conic-gradient(var(--sis) calc(var(--q)*1turn),var(--p3) 0);box-shadow:none}.mdl.off::before{inset:6%;background:var(--p);box-shadow:none}
+.mdl i{position:absolute;bottom:-5%;display:flex;gap:3px;padding:3px 5px;border-radius:9px;background:#17110d}.mdl u{width:6px;height:6px;border-radius:50%;background:#55483d}.mdl u.on{background:var(--t)}
+.mh{background:var(--p);border-radius:20px;padding:12px 18px 14px;margin-top:14px}.mh p{margin:0;color:var(--mute);font-size:17px}.mh b{font:700 38px/1 var(--f);color:var(--ink)}.mh small{color:var(--mute);font-size:14px}.mbar{height:8px;border-radius:4px;background:var(--p3);margin:8px 0 7px;overflow:hidden}.mbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#b8841f,var(--gold))}
+.mw{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.mt{background:var(--p);border:0;border-radius:18px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.15}.mt b{margin-top:7px;font-size:14.5px;font-weight:600;min-height:2.3em;display:grid;place-items:center;text-wrap:balance}.mt small{font-size:13.5px;color:var(--mute);white-space:nowrap}.mt.off b{color:var(--mute)}
+.mnote{margin:18px 6px 0}.mbig{display:grid;place-items:center;padding:6px 0 10px}.mbig .mdl{--m:112px}.mbig .mdl u{width:9px;height:9px}.mbig .mdl i{gap:5px;padding:5px 8px;border-radius:12px}.mct{text-align:center;margin:6px 0}
+.ml{list-style:none;margin:12px 0;padding:0;display:grid;gap:6px}.ml li{display:flex;align-items:center;gap:12px;background:var(--p2);border-radius:14px;padding:8px 14px 8px 10px}.ml .mdl{--m:42px}.ml .mdl i{display:none}.ml span:not(.mdl){flex:1;display:grid;line-height:1.25}.ml small{color:var(--mute);font-size:14px}.ml em{font-style:normal;color:var(--l,var(--mute));font-size:14px;white-space:nowrap;max-width:32%;overflow:hidden;text-overflow:ellipsis}.ml li:not(.on) b{color:var(--mute)}.ml .mdl.off{background:conic-gradient(var(--sis) calc(var(--q)*1turn),#4a3e35 0)}.ml .mdl.off::before{background:var(--p2)}
+.mc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}.mc span{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--p3);color:var(--mute);font-weight:600;font-size:15px}.mc .on{background:rgba(240,203,90,.18);color:var(--gold);box-shadow:none}.mc .i{width:15px;height:15px;stroke-width:3}
+.mnew{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:14px;padding:6px 12px 6px 8px;margin:8px 0;background:linear-gradient(90deg,rgba(240,203,90,.26),rgba(240,203,90,.1))}.mst{display:flex;flex:none}.mst>span+span{margin-left:-11px}.mst .mdl{--m:44px}.mst .mdl i{display:none}.mtx{display:grid;line-height:1.22}.mtx b{color:var(--gold);font:700 20px/1.1 var(--f)}.mtx small{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#ov.op .mst .mdl{animation:mpop .7s cubic-bezier(.2,1.5,.4,1) calc(.45s + var(--d)*.16s) backwards}@keyframes mpop{from{opacity:0;transform:translateY(26px) scale(.2) rotate(-50deg)}}
+.dlg:has(.trr) .mnew{margin:0 0 8px}
+@media(prefers-reduced-motion:reduce){#ov.op .mst .mdl{animation:none}}
+@media(orientation:landscape) and (max-height:560px) and (min-width:601px){.eos .mnew{grid-column:1;align-self:start}}
+.gnew:has(+.mnew){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 12px;margin:6px 0 0}.gnew+.mnew{margin-top:6px}
+@media(max-height:600px){.eos .mnew{padding-block:4px;margin:6px 0}.eos .mst .mdl{--m:36px}.eos .mtx b{font-size:18px}.eos .mtx small{-webkit-line-clamp:1}.eos .gnew:has(+.mnew){padding-block:1px;font-size:13px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -682,7 +704,7 @@ function trSummary(g,st){
   const F=trFeed(g,st),met=F.filter(x=>x.met).length,has=F.filter(x=>x.met!=null).length,up=F.filter(x=>x.c.startsWith('parempi')).length;
   const worst=F.filter(x=>x.met===false)[0],by=F.filter(x=>x.s.k==='dbl')[0];let d='';
   if(by){const a=Object.entries(by.r.by).filter(([,b])=>b.a>=6).sort((p,q)=>q[1].h/q[1].a-p[1].h/p[1].a);if(a.length>1&&a[0][1].h/a[0][1].a>a.at(-1)[1].h/a.at(-1)[1].a)d=`Tuplista parhaiten onnistui ${trLab(by.s,+a[0][0])} (${a[0][1].h}/${a[0][1].a}) ja heikoiten ${trLab(by.s,+a.at(-1)[0])} (${a.at(-1)[1].h}/${a.at(-1)[1].a}).`}
-  return dlgBox('Harjoitus valmis',`<p class="mute">${esc(g.players[0].name)} · ${st.ps[0].darts} tikkaa · tallennettu</p>${goalNews(g)}
+  return dlgBox('Harjoitus valmis',`<p class="mute">${esc(g.players[0].name)} · ${st.ps[0].darts} tikkaa · tallennettu</p>${goalNews(g)}${achNews(g)}
   <div class="trr">${F.map(x=>`<div><b>${tdot(x.s.k)}${TRN[x.s.k].n}</b><span>${trVal(x.s,x.r)}</span><small>${[x.met==null?'':(x.met?'✓ ':'✗ ')+trGoal(x.s).replace('Tavoite: ','tavoite '),x.c].filter(Boolean).join(' · ')||'ei vertailua vielä'}</small></div>`).join('')}</div>
   <h3 class="dh3">Palaute</h3><p>${has?`Saavutit ${met}/${has} tavoitetta.`:'Vaiheet jäivät kesken, joten tavoitteita ei verrattu.'}${up?` ${up===1?'Yksi vaihe':up+' vaihetta'} meni paremmin kuin viimeksi.`:''} ${d} ${worst?`Seuraavaksi kannattaa jatkaa vaiheesta ${TRN[worst.s.k].n.toLowerCase()}.`:has&&met===has?'Kokeile seuraavaksi pidempää ohjelmaa.':''}</p>
   <div class="row r3"><button class="btn pri" data-act="trdone">Valmis</button><button class="btn" data-act="rematch" aria-label="Sama harjoitus uudelleen">Uudestaan</button><button class="btn" data-act="share" data-id="${esc(g.id)}" data-back="summary" aria-label="Jaa tuloskortti">${ico('share')}Jaa</button><button class="btn" data-act="undo" aria-label="Peru viimeinen tikka">Peru tikka</button></div>`);
@@ -773,7 +795,7 @@ function tourSt(t){
   return{M,T,by,tie,next,rank,F,n:M.length,done:M.filter(m=>m.r).length,over:!!F.r};
 }
 function tourNew(pl){
-  const c=gcol(pl),P=pl.map((p,i)=>({id:p.id,name:p.name,guest:!!p.guest,...(p.bot!=null?{bot:p.bot,sg:p.sg,bx:p.bx,by:p.by}:{}),tc:c[i]}));
+  const c=gcol(pl),P=pl.map((p,i)=>({id:p.id,name:p.name,guest:!!p.guest,...(p.bot!=null?{bot:p.bot,sg:p.sg,bx:p.bx,by:p.by,...(p.src?{src:p.src}:{})}:{}),tc:c[i]}));
   for(let i=P.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[P[i],P[j]]=[P[j],P[i]]}
   const{kind,start,out,legs,hc}=S.to;
   return{id:nid(),kind,o:{start,out,legs,hc},pl:P,av:P.map(hcAvg),res:{},tb:{},start:Date.now()};
@@ -2595,7 +2617,7 @@ const winHead=(g,i,h,sub,x)=>`<div class="wn${x?' sm':''}" style="${pcol(g,Math.
 function summary(g,st){
   if(g.mode==='tr')return trSummary(g,st);
   const i=g.players.length<2?0:st.winner,T=tourOf(g);
-  return`<div class="dlg eos" role="dialog" aria-modal="true" aria-labelledby="dh">${winHead(g,i,endTxt(g,st),`${T?'Turnaus, '+esc(g.t.n):esc(modeName(g))}${g.players.some(p=>!p.guest)?' · tallennettu':''}`,1)}${goalNews(g)}${resTbl(g,st)}
+  return`<div class="dlg eos" role="dialog" aria-modal="true" aria-labelledby="dh">${winHead(g,i,endTxt(g,st),`${T?'Turnaus, '+esc(g.t.n):esc(modeName(g))}${g.players.some(p=>!p.guest)?' · tallennettu':''}`,1)}${goalNews(g)}${achNews(g)}${resTbl(g,st)}
   <div class="row r3">${T?`<button class="btn pri" data-act="to-next">${T.end?'Palkintojenjako':'Jatka turnausta'}</button>`:`<button class="btn pri" data-act="rematch">${g.players.length>1?'Uusintaottelu':'Pelaa uudestaan'}</button><button class="btn" data-act="newgame">Uusi peli</button>`}<button class="btn" data-act="share" data-id="${esc(g.id)}" data-back="summary" aria-label="Jaa tuloskortti">${ico('share')}Jaa</button><button class="btn" data-act="undo" aria-label="Peru viimeinen tikka">Peru tikka</button></div></div>`;
 }
 function legDlg(g,st){
@@ -2621,6 +2643,8 @@ function dialog(){
   if(d.t==='addp')return addpDlg();
   if(d.t==='pm')return pmDlg(d);
   if(d.t==='gm')return gmDlg(d);
+  if(d.t==='ach')return achDlg(d);
+  if(d.t==='achs')return achsDlg(d);
   if(d.t==='drop')return dlgBox('Hylätäänkö peli?','<p>Keskeneräistä peliä ei tallenneta tilastoihin.</p><div class="row"><button class="btn pri" data-act="dropok">Hylkää peli</button><button class="btn" data-act="x">Peruuta</button></div>');
   if(d.t==='goal')return goalDlg(d);
   if(d.t==='trbusy')return dlgBox('Peli on kesken',`<p>Aloittamasi peli tai harjoitus on vielä kesken. Jos aloitat uuden, kesken jäänyt hylätään.</p><div class="row"><button class="btn pri" data-act="trforce">Hylkää ja aloita</button><button class="btn" data-act="${S.game?'nav-play':'resume'}">Jatka kesken olevaa</button><button class="btn" data-act="x">Peruuta</button></div>`);
@@ -2694,14 +2718,143 @@ function gmDlg(d){
   return dlgBox(esc(modeName(g)),`<p class="mute">${[dayS(g.end),g.t?'Turnaus, '+esc(g.t.n):'',modeSub(g)].filter(Boolean).join(' · ')}</p>${g.players.length>1?`<p><b>${endTxt(g,st)}</b></p>`:''}${resTbl(g,st)}
   <div class="row"><button class="btn lt" data-act="share" data-id="${esc(g.id)}" data-back="gm">${ico('share')}Jaa tuloskortti</button>${canDel()?`<button class="btn" data-act="delg" data-id="${esc(g.id)}">Poista peli</button>`:''}<button class="btn" data-act="x">Sulje</button></div>`);
 }
-const STAB=[['sum','Yhteenveto'],['map','Osumakartta'],['gms','Pelit']];
+const STAB=[['sum','Yhteenveto'],['map','Osumakartta'],['gms','Pelit'],['ach','Merkit']];
 function vStats(){
   const p=curP();
   if(!p)return`<div class="wrap">${ab('Tilastot')}<div class="empty">${ico('til')}<h3>Ei vielä pelaajia</h3><p>Lisää pelaaja uuteen peliin ja pelaa ensimmäinen peli. Keskiarvot, lopetukset ja 180:t kertyvät tähän.</p><button class="btn lt" data-act="nav-play">Uusi peli</button></div></div>`;
   const tab=STAB.some(t=>t[0]===S.stab)?S.stab:'sum';S.hm={f:'all',...(S.hm||{}),p:p.id};
   return`<div class="wrap stats">${ab('Tilastot',{r:`<button class="ic" data-act="pm" data-id="${esc(p.id)}" aria-label="Pelaajan ${esc(p.name)} nimi ja väri">${ico('more')}</button>`})}${whoRow()}
   <div class="tb" role="group" aria-label="Tilastojen osiot">${STAB.map(([k,l])=>`<button data-act="stab" data-v="${k}" aria-pressed="${k===tab}">${l}</button>`).join('')}</div>
-  ${tab==='map'?vHeat(gamesOf()):tab==='gms'?vGames(p):vSum(p)}</div>`;
+  ${tab==='map'?vHeat(gamesOf()):tab==='gms'?vGames(p):tab==='ach'?vAch(p):vSum(p)}</div>`;
+}
+/* ---------- saavutukset ----------
+   Merkit lasketaan aina pelihistoriasta, joten vanhat pelit ovat mukana, perheen laitteet näyttävät samat merkit
+   ja pelin poisto tai viimeisen tikan peruminen peruu myös siitä saadun merkin. Mitään ei tallenneta erikseen.
+   L = tasojen rajat, low = pienempi on parempi, sec = salainen, kunnes se avautuu. */
+const nf=n=>n.toLocaleString('fi-FI'),kert=n=>n===1?'Kerran':nf(n)+' kertaa';
+const AGR=['Alkuun pääsy','Vuorot','Lopetukset','Ottelut','Into ja harjoittelu'],TIER=['','Pronssi','Hopea','Kulta'];
+const GMODES=[['x01','X01'],['cricket','Cricket'],['atc','Around the Clock'],['co','Lopetustreeni'],['bob',"Bob's 27"],['sh','Shanghai'],['hi','Halve-It'],['kil','Killer'],['sk','Sektorikierros']];
+const DN=[...Array.from({length:20},(_,i)=>i+1),25];
+const tx=(t,s=13,y=16.6)=>`<text x="12" y="${y}" style="font-size:${s}px">${t}</text>`,dartP=(x,y)=>`<path d="M${x} ${y}l-2.500 2.500M${x-6} ${y+6}l-2.500 2.500"/><path stroke-width="3.400" d="M${x-3} ${y+3}l-2.800 2.800"/><path class="f" d="M${x-8.5} ${y+8.500}h-3.500l-1.500 2.500h2.500v2.500l2.500-1.500z"/>`;
+const ACH=[
+  {k:'game',g:0,n:'Ensimmäinen peli',d:'Pelaa yksi peli loppuun missä tahansa pelimuodossa.',L:[1],i:dartP(19,4)},
+  {k:'win',g:0,n:'Ensimmäinen voitto',d:'Voita peli, jossa vastassa on ihminen.',L:[1],i:ICO.cup},
+  {k:'trip',g:0,n:'Ensimmäinen tripla',d:'Osu mihin tahansa triplaan.',L:[1],i:tx('T',19,18.6)},
+  {k:'bull',g:0,n:'Ensimmäinen bull',d:'Osu bulliin. Sekä ulompi että keskusta kelpaavat.',L:[1],i:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle class="f" cx="12" cy="12" r="1.600"/>'},
+  {k:'board',g:0,n:'Koko taulu',d:'Osu jokaiseen numeroon 1–20. Osumat kertyvät kaikista peleistä ja harjoituksista.',L:[20],i:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.600 5.600l12.800 12.800M18.400 5.600L5.600 18.400" stroke-width="1.500"/>',c:DN.slice(0,20).map(x=>[x,String(x)])},
+  {k:'ton',g:1,n:'Satanen',d:'Heitä X01-pelissä vähintään 100 pisteen vuoro.',L:[1,25,100],u:kert,i:tx('100')},
+  {k:'max',g:1,n:'180',d:'Heitä X01-pelissä täydet 180 pistettä.',L:[1,5,20],u:kert,i:tx('180')},
+  {k:'three',g:1,n:'Kolme samaan',d:'Heitä vuoron kaikki kolme tikkaa samaan triplaan.',L:[1],i:tx('T×3',12)},
+  {k:'bf',g:1,sec:1,n:'Aamiainen',d:'Heitä X01-pelissä samalla vuorolla 20, 5 ja 1. Se on dartsin tunnetuin epäonninen 26.',L:[1],i:'<path d="M12 3.500c4.500 0 8.500 3 8.500 7 0 3-2 3.500-2.500 6-.500 2.700-3 4-5.500 4-3 0-3.500-2-6-3S3 14 3 11c0-4.500 4.500-7.500 9-7.500z"/><circle class="f" cx="12" cy="11.500" r="3.400"/>'},
+  {k:'co',g:2,n:'Satalopetus',d:'Lopeta X01-legi vähintään 100 pisteen vuorolla.',L:[1,5,20],u:kert,i:ICO.flag},
+  {k:'fish',g:2,n:'Iso kala',d:'Lopeta X01-legi 170 pisteellä. Se on suurin mahdollinen lopetus tuplaan.',L:[1],i:'<path d="M2.500 12c2.500-4 6-6 9.500-6s5.500 2.500 7 6c-1.500 3.500-3.500 6-7 6s-7-2-9.500-6z" transform="translate(24 0) scale(-1 1)"/><path d="M5 12L1.500 7.500v9z"/><path d="M17 10.500h.01" stroke-width="2.800"/>'},
+  {k:'mad',g:2,sec:1,n:'Hullujenhuone',d:'Lopeta X01-legi tuplaykköseen.',L:[1],i:'<path d="M3 11.500L12 4l9 7.500M5.500 10v10h13V10"/><text x="12" y="18.400" style="font-size:9.500px">D1</text>'},
+  {k:'dcol',g:2,n:'Tuplakokoelma',d:'Lopeta X01-legi jokaiseen tuplaan ja bulliin.',L:[21],i:tx('D',19,18.6),c:DN.map(x=>[x,x===25?'Bull':'D'+x])},
+  {k:'wins',g:3,n:'Voitot',d:'Voita pelejä, joissa vastassa on ihminen.',L:[10,50,200],u:n=>nf(n)+' voittoa',i:'<path d="M12 3l2.800 5.800 6.300.9-4.600 4.400 1.100 6.300L12 17.400l-5.600 3 1.100-6.300L2.900 9.700l6.300-.9z"/>'},
+  {k:'run',g:3,n:'Voittoputki',d:'Voita peräkkäisiä pelejä ihmisiä vastaan. Tappio ja tasapeli katkaisevat putken.',L:[3,5,10],u:n=>n+' peräkkäin',i:'<path d="M12 2.500c.5 4 5.500 6 5.500 11.500a5.500 5.500 0 0 1-11 0c0-2.500 1.200-3.800 2.200-5 .3 1.700 1 2.300 1.800 2.500C10 8.500 10.500 5 12 2.500z"/>'},
+  {k:'chase',g:3,sec:1,n:'Takaa-ajaja',d:'Voita X01-legi, jossa olit yli 150 pistettä jäljessä ihmisvastustajaa.',L:[1],i:ICO.val},
+  {k:'leg',g:3,low:1,n:'Nopea 501',d:'Voita 501-legi vähillä tikoilla. Tasoitetut aloituspisteet eivät kelpaa.',L:[30,24,18],u:n=>`Enintään ${n} tikkaa`,i:'<path d="M13.500 2.500L5 13.500h6l-1 8L19 10h-6.500z"/>'},
+  {k:'tour',g:3,n:'Turnausvoittaja',d:'Voita turnaus, jossa on mukana toinenkin ihminen.',L:[1,3,10],u:n=>n===1?'1 turnaus':n+' turnausta',i:'<path d="M3.500 7l4.500 4.500L12 5l4 6.500L20.500 7 19 18.500H5z"/>'},
+  {k:'bots',g:3,n:'Bottien kaataja',d:'Voita jokainen viidestä bottitasosta.',L:[5],i:ICO.bot,c:LV.map((l,i)=>[i,l.n])},
+  {k:'gho',g:3,n:'Haamun voittaja',d:'Voita oma haamusi.',L:[1],i:ICO.gho},
+  {k:'darts',g:4,n:'Tikat',d:'Heitä tikkoja. Kaikki pelit ja harjoitukset lasketaan.',L:[1000,10000,50000],u:n=>nf(n)+' tikkaa',i:'<path d="M12 2.500v5M5.500 5v5M18.500 5v5"/><path stroke-width="3.400" d="M12 8v4.500M5.500 10.500V15M18.500 10.500V15"/><path d="M12 13v8M9.800 21l2.200-3 2.200 3M5.500 15v6M3.300 21l2.200-3 2.200 3M18.500 15v6M16.300 21l2.200-3 2.200 3"/>'},
+  {k:'week',g:4,n:'Viikkoputki',d:'Pelaa tai harjoittele peräkkäisinä viikkoina.',L:[4,12,26],u:n=>n+' viikkoa',i:'<rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 2.500V6M16 2.500V6M8 15.500l2.500 2 5-4"/>'},
+  {k:'tr',g:4,n:'Harjoitukset',d:'Tee Valmentajan harjoituksia.',L:[5,25,100],u:n=>n+' harjoitusta',i:'<path d="M8 12h8M6.500 6.500v11M17.500 6.500v11M3 9.500v5M21 9.500v5"/>'},
+  {k:'all',g:4,n:'Kaikkien lajien pelaaja',d:'Pelaa jokaista pelimuotoa vähintään kerran.',L:[9],i:'<path d="M5.500 5.500h.01M12 5.500h.01M18.500 5.500h.01M5.500 12h.01M12 12h.01M18.500 12h.01M5.500 18.500h.01M12 18.500h.01M18.500 18.500h.01" stroke-width="4.400"/>',c:GMODES}
+];
+const AK=Object.fromEntries(ACH.map(a=>[a.k,a])),AMAX=ACH.reduce((s,a)=>s+a.L.length,0);
+/* Viikon järjestysnumero paikallisen kalenterin mukaan, viikko alkaa maanantaina. */
+const weekNo=t=>{const d=new Date(t);return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+3)/7)};
+const AC=new Map();
+/* Yhden pelin tapahtumat pelaajalle. Yhtenä lukuna syötetystä vuorosta tikat tiedetään vain, jos luku on 180. */
+function achF(g,pid){
+  const i=g.players.findIndex(p=>p.id===pid),st=rp(g);if(i<0||!st||g.mode==='tr'&&!st.ps[i].darts)return null;
+  const key=g.id+'|'+pid,hit=AC.get(key);if(hit&&hit.st===st)return hit;
+  const me=g.players[i],P=g.players,x=g.mode==='x01',tr=g.mode==='tr',S0=P.map(p=>p.start||g.o.start),hum=P.map((p,j)=>j!==i&&p.bot==null),
+    f={st,tr,mode:g.mode,darts:st.ps[i].darts,w:!tr&&P.length>1&&st.winner===i,hum:hum.some(Boolean),seg:new Set(),trip:0,bull:0,ton:0,max:0,three:0,bf:0,co:0,fish:0,mad:0,D:new Set(),chase:0,leg:0,bots:[],gho:0,fin:!!(g.t&&g.t.m==='f'),tid:g.t&&g.t.id};
+  let leg=-1,got=[],far=false;
+  st.turns.forEach(t=>{
+    if(t.leg!==leg){leg=t.leg;got=P.map(()=>0);far=false}
+    if(x&&!t.bust)got[t.p]+=t.score;
+    if(t.p!==i)return;
+    const T=t.tot?(t.darts[0].t===180?[0,0,0].map(()=>({s:20,m:3})):[]):t.darts;
+    T.forEach(d=>{if(!d.s)return;f.seg.add(d.s);if(d.m===3)f.trip=1;if(d.s===25)f.bull=1});
+    if(T.length===3&&T.every(d=>d.m===3&&d.s===T[0].s))f.three=1;
+    if(!x)return;
+    if(!t.bust){if(t.score>=100)f.ton++;if(t.score===180)f.max++;if(t.score===26&&T.length===3&&T.every(d=>d.m===1)&&[1,5,20].every(s=>T.some(d=>d.s===s)))f.bf=1}
+    if(t.win){
+      if(t.score>=100)f.co++;if(t.score===170)f.fish=1;if(far)f.chase=1;
+      const l=T.at(-1);if(l&&l.m===2){f.D.add(l.s);if(l.s===1)f.mad=1}
+      if(g.o.start===501&&!me.start&&(!f.leg||t.legDarts<f.leg))f.leg=t.legDarts;
+    }else P.forEach((_,j)=>{if(hum[j]&&Math.min(got[j]-got[i],(S0[i]-got[i])-(S0[j]-got[j]))>150)far=true});
+  });
+  if(f.w)P.forEach((p,j)=>{if(j===i)return;if(p.bot==='h'){if(p.src?p.src===pid:p.name==='Haamu '+me.name)f.gho=1}else if(p.bot!=null)f.bots.push(+p.bot)});
+  AC.set(key,f);return f;
+}
+/* Pelaajan merkit. A[k] = saavutetut tasot [{t: aika, id: peli}], V[k] = luku nyt, C[k] = kokoelman löydetyt. */
+function achOf(pid){
+  const V={},B={},A={},C={board:new Set(),dcol:new Set(),bots:new Set(),all:new Set()},hu={};ACH.forEach(a=>{V[a.k]=B[a.k]=0;A[a.k]=[]});
+  const G=D.games.filter(g=>g.end&&g.players.some(p=>p.id===pid)).sort((a,b)=>a.end-b.end);
+  /* Turnauksen muut ihmiset: osallistujat näkyvät turnauksen peleissä, vaikka he eivät osuisi samaan otteluun. */
+  if(G.some(g=>g.t&&g.t.m==='f'))D.games.forEach(g=>{if(g.t&&g.t.id)g.players.forEach(p=>{if(p.bot==null&&p.id!==pid)hu[g.t.id]=1})});
+  let wk=null,wr=0,run=0;
+  G.forEach(g=>{
+    const f=achF(g,pid);if(!f)return;
+    V.darts+=f.darts;const w=weekNo(g.end);if(w!==wk){wr=wk!=null&&w===wk+1?wr+1:1;wk=w}
+    if(f.tr)V.tr++;else{
+      V.game=1;C.all.add(f.mode);
+      if(f.hum){if(f.w){V.wins++;V.win=1;run++}else run=0}
+      if(f.w&&f.fin&&hu[f.tid])V.tour++;
+      f.bots.forEach(b=>C.bots.add(b));
+    }
+    ['ton','max','co'].forEach(k=>V[k]+=f[k]);['trip','bull','three','bf','fish','mad','chase','gho'].forEach(k=>{if(f[k])V[k]=1});
+    f.seg.forEach(s=>{if(s<=20)C.board.add(s)});f.D.forEach(s=>C.dcol.add(s));if(f.leg&&(!V.leg||f.leg<V.leg))V.leg=f.leg;
+    Object.keys(C).forEach(k=>V[k]=C[k].size);V.run=run;V.week=wr;
+    ACH.forEach(a=>{const v=V[a.k],L=A[a.k];while(L.length<a.L.length&&(a.low?v&&v<=a.L[L.length]:v>=a.L[L.length]))L.push({t:g.end,id:g.id})});
+  });
+  if(wk!=null&&weekNo(Date.now())-wk>1)V.week=0;
+  return{V,A,C,got:ACH.reduce((s,a)=>s+A[a.k].length,0)};
+}
+/* Tässä pelissä avautuneet merkit. Samasta merkistä näytetään vain korkein taso, ja helpot aloitusmerkit tulevat viimeisinä. */
+function achNew(g){
+  const R=[];g.players.forEach((p,i)=>{if(p.bot!=null||p.guest||!D.players.some(x=>x.id===p.id))return;const A=achOf(p.id).A;ACH.forEach(a=>{let n=0;A[a.k].forEach((x,j)=>{if(x.id===g.id)n=j+1});if(n)R.push({p,i,a,n})})});
+  const w=r=>(r.a.g?10:0)+(r.a.L.length>1?r.n:2);return R.sort((a,b)=>w(b)-w(a));
+}
+const achName=(a,n)=>a.n+(a.L.length>1&&n?`, ${TIER[n].toLowerCase()}`:'');
+/* n = saavutettu taso, 0 = ei vielä. fr = edistyminen seuraavaan tasoon renkaana lukitun merkin ympärillä. */
+function medal(a,n,fr=0,hid){
+  const m=a.L.length>1;
+  return`<span class="mdl ${n?m?'t'+n:'t0':'off'}" style="--q:${Math.min(1,fr).toFixed(3)}" aria-hidden="true"><svg viewBox="0 0 24 24">${hid?tx('?',18,18.2):a.i}</svg>${m&&!hid?`<i>${[1,2,3].map(j=>`<u${j<=n?' class="on"':''}></u>`).join('')}</i>`:''}</span>`;
+}
+function achSt(a,Z){
+  const n=Z.A[a.k].length,v=Z.V[a.k],full=n>=a.L.length,nx=a.L[Math.min(n,a.L.length-1)],hid=!!a.sec&&!n;
+  const fr=full?1:a.low?(v?nx/v:0):v/nx,s=hid?'Salainen':a.low?(v?`${v} tikkaa`:'Ei vielä'):full?(a.L.length>1&&a.k!=='run'&&a.k!=='week'?a.u(v):dayS(Z.A[a.k].at(-1).t)):!v&&nx===1?'Ei vielä':`${nf(v)}/${nf(nx)}`;
+  return{n,v,full,nx,hid,fr,s};
+}
+function vAch(p){
+  const Z=achOf(p.id),last=ACH.flatMap(a=>Z.A[a.k].map((x,j)=>({a,n:j+1,t:x.t}))).sort((x,y)=>y.t-x.t||y.n-x.n)[0];
+  return`<div class="mh"><p><b>${Z.got}</b> / ${AMAX} merkkiä</p><div class="mbar"><i style="width:${Z.got/AMAX*100}%"></i></div>${last?`<small>Uusin: ${achName(last.a,last.n)} · ${dayS(last.t)}</small>`:'<small>Ensimmäinen merkki avautuu, kun pelaat yhden pelin loppuun.</small>'}</div>
+  ${AGR.map((t,i)=>`<h2>${t}</h2><div class="mw">${ACH.filter(a=>a.g===i).map(a=>{const s=achSt(a,Z),nm=s.hid?'Salainen merkki':a.n;return`<button class="mt${s.n?'':' off'}" data-act="ach" data-v="${a.k}" aria-label="${nm}${s.n&&a.L.length>1?', '+TIER[s.n].toLowerCase():''}${s.hid?'':', '+s.s}">${medal(a,s.n,s.fr,s.hid)}<b>${s.hid?'?':a.n}</b><small>${s.s}</small></button>`}).join('')}</div>`).join('')}
+  <p class="mute sm mnote">Merkit lasketaan pelihistoriasta, joten myös vanhat pelit ovat mukana. Osumakohtaa vaativat merkit kertyvät, kun tikat syötetään yksitellen.</p>`;
+}
+function achDlg(d){
+  const a=AK[d.k],p=curP();if(!a||!p)return'';const Z=achOf(p.id),s=achSt(a,Z),L=Z.A[a.k],end='<div class="row"><button class="btn lt" data-act="x">Sulje</button></div>';
+  if(s.hid)return dlgBox('Salainen merkki',`<div class="mbig">${medal(a,0,0,1)}</div><p class="mct">Tämä merkki paljastuu, kun pelaaja ansaitsee sen.</p>${end}`);
+  const now=a.low?(s.v?`Paras legi: ${s.v} tikkaa`:'Ei vielä voitettua 501-legiä'):a.k==='run'||a.k==='week'?`Putki nyt: ${a.k==='run'?(s.v===1?'1 voitto':s.v+' voittoa'):s.v===1?'1 viikko':s.v+' viikkoa'}`:a.u?`Nyt: ${s.v?a.u(s.v).toLowerCase():'ei vielä yhtään'}`:'';
+  const c=a.c?`<h3 class="dh3">Löydetty ${s.v}/${a.L[0]}</h3><div class="mc">${a.c.map(([k,l])=>`<span${Z.C[a.k].has(k)?' class="on"':''}>${Z.C[a.k].has(k)?ico('ok'):''}${esc(l)}</span>`).join('')}</div>`:'';
+  return dlgBox(a.n,`<div class="mbig">${medal(a,s.n,s.fr)}</div><p class="mct">${a.d}</p>${a.L.length>1?`<ul class="ml">${a.L.map((v,j)=>`<li class="${j<L.length?'on':''}">${medal({...a,L:[1,2,3]},j<L.length?j+1:0,j===L.length?s.fr:0)}<span><b>${TIER[j+1]}</b><small>${a.u(v)}</small></span><em>${j<L.length?dayS(L[j].t):''}</em></li>`).join('')}</ul>`:s.n?`<p class="mct mute">Saavutettu ${dayS(L[0].t)}</p>`:''}${now?`<p class="mct mute">${now}</p>`:''}${c}${end}`);
+}
+/* Loppuyhteenvedon rivi: mitalit ja pelaajat. Koko lista aukeaa painamalla. */
+function achNews(g){
+  const N=achNew(g);if(!N.length)return'';const by=new Map();N.forEach(r=>by.set(r.p,[...(by.get(r.p)||[]),r]));
+  const one=g.players.length<2,txt=[...by].map(([p,L])=>(one?'':esc(p.name)+': ')+L.map(r=>r.a.n).join(', ')).join(' · ');
+  /* Pitkä lista ei mahdu riville: monelta pelaajalta näytetään määrät, yhdeltä kaksi ensimmäistä. */
+  const sh=N.length<4?txt:by.size>1?[...by].map(([p,L])=>esc(p.name)+' '+L.length).join(' · '):[...by].map(([p,L])=>`${one?'':esc(p.name)+': '}${L.slice(0,2).map(r=>r.a.n).join(', ')} ja ${L.length-2} muuta`)[0],pic=N.filter((r,j)=>N.findIndex(x=>x.a===r.a)===j).slice(0,3);
+  return`<button class="mnew" data-act="achs" data-id="${esc(g.id)}" aria-label="${N.length===1?'Uusi merkki':N.length+' uutta merkkiä'}. ${txt}. Näytä merkit"><span class="mst">${pic.map((r,j)=>`<span style="--d:${j}">${medal(r.a,r.n)}</span>`).join('')}</span><span class="mtx"><b>${N.length===1?'Uusi merkki':N.length+' uutta merkkiä'}</b><small>${sh}</small></span></button>`;
+}
+function achsDlg(d){
+  const g=D.games.find(x=>x.id===d.id),N=g?achNew(g):[];
+  return dlgBox(N.length===1?'Uusi merkki':'Uudet merkit',`<ul class="ml new">${N.map(r=>`<li class="on">${medal(r.a,r.n)}<span><b>${achName(r.a,r.n)}</b><small>${r.a.d}</small></span>${g.players.length>1?`<em style="${pcol(g,r.i)}">${esc(r.p.name)}</em>`:''}</li>`).join('')}</ul><div class="row"><button class="btn lt" data-act="achsx">Takaisin</button></div>`);
 }
 
 /* Oma tähtäyspiste: odotettu pistemäärä jokaiseen kohtaan tähdätessä, kun osuma hajoaa normaalijakaumalla. */
@@ -3180,7 +3333,7 @@ function startGame(pl){
       gameOn(S.o,pl,S.o.mode==='x01'&&S.o.hc?hcStarts(pl,S.o.start):[]);
 }
 function gameOn(o,pl,hs,x){
-      S.game={id:nid(),mode:o.mode,o:newOpts(o),players:pl.map((p,i)=>({id:p.id,name:p.name,guest:!!p.guest,...(p.bot!=null?{bot:p.bot,sg:p.sg,bx:p.bx,by:p.by}:{}),...(p.tc!=null?{tc:p.tc}:{}),...(hs[i]&&hs[i]!==o.start?{start:hs[i]}:{})})),darts:[],start:Date.now(),...x};
+      S.game={id:nid(),mode:o.mode,o:newOpts(o),players:pl.map((p,i)=>({id:p.id,name:p.name,guest:!!p.guest,...(p.bot!=null?{bot:p.bot,sg:p.sg,bx:p.bx,by:p.by,...(p.src?{src:p.src}:{})}:{}),...(p.tc!=null?{tc:p.tc}:{}),...(hs[i]&&hs[i]!==o.start?{start:hs[i]}:{})})),darts:[],start:Date.now(),...x};
       S.view='game';S.ack=-1;S.dlg=null;S.resume=null;S.mod=1;S.tv='';LS.set('darts.cur',S.game);
       if(o.mode==='x01')say(S.caller==='en'?`${pl[0].name} to throw first. Game on!`:`${pl[0].name} aloittaa. Peli alkaa!`,['start']);
 }
@@ -3205,6 +3358,9 @@ function act(a,b){
     case'gf':S.gf=v;S.gn=0;break;
     case'gmore':S.gn=(S.gn||0)+1;break;
     case'gm':S.dlg={t:'gm',id:b.dataset.id};break;
+    case'ach':S.dlg={t:'ach',k:v};break;
+    case'achs':S.dlg={t:'achs',id:b.dataset.id};break;
+    case'achsx':S.dlg={t:'summary'};break;
     case'pm':S.dlg={t:'pm',id:b.dataset.id};break;
     case'pcol':{const p=D.players.find(x=>x.id===(S.dlg&&S.dlg.id));if(p)put('player',{...p,col:+v});break}
     case'nav-stats':S.dlg=null;S.view='stats';break;
