@@ -211,8 +211,8 @@ html:not(.lifted) .m-x01 .go .last{display:none}html:not(.lifted) .m-x01 .last{f
 .kp button{min-height:0;padding:0;border-radius:10px;background:linear-gradient(#32251e,#211814);border:1px solid #6f5948;border-top-color:#8f7663;font:700 clamp(22px,5dvh,52px)/1 var(--f)}
 .kp:not(.kpa) [data-act=key]{touch-action:none}.kp .held{background:var(--c);border-color:var(--l);color:#fff}
 #hold{position:fixed;inset:0;z-index:12;background:rgba(10,8,6,.38);touch-action:none}
-.hp{position:absolute;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:20px;background:var(--p3);box-shadow:0 10px 34px rgba(0,0,0,.65),0 0 0 2px var(--l);animation:hp .13s ease-out;transform-origin:var(--a) 100%}.hp.dn{transform-origin:var(--a) 0}
-.hp button{width:clamp(92px,27vw,124px);min-height:70px;display:grid;place-content:center;justify-items:center;gap:3px;padding:0;border:0;border-radius:15px;background:var(--sis);color:var(--dk);touch-action:none}.hp b{font:800 25px/1 var(--f)}.hp small{font-size:14px;font-weight:600;line-height:1;opacity:.75}.hp .on{background:var(--c);color:#fff}.hp .on small{opacity:1}
+.hp{position:absolute;display:flex;flex-direction:column-reverse;gap:6px;padding:6px;border-radius:20px;background:var(--p3);box-shadow:0 10px 34px rgba(0,0,0,.65),0 0 0 2px var(--l);animation:hp .13s ease-out;transform-origin:var(--a) 100%}.hp.dn{transform-origin:var(--a) 0;flex-direction:column}
+.hp button{width:var(--hw,76px);height:var(--hh,58px);min-height:0;display:grid;place-content:center;justify-items:center;gap:3px;padding:0;border:0;border-radius:15px;background:var(--sis);color:var(--dk);touch-action:none}.hp b{font:800 25px/1 var(--f)}.hp small{font-size:14px;font-weight:600;line-height:1;opacity:.75}.hp .on{background:var(--c);color:#fff}.hp .on small{opacity:1}
 .hp i{position:absolute;left:var(--a);bottom:-9px;width:18px;height:18px;margin-left:-9px;background:var(--p3);transform:rotate(45deg);box-shadow:2px 2px 0 var(--l);z-index:-1}.hp.dn i{bottom:auto;top:-9px;box-shadow:-2px -2px 0 var(--l)}
 @keyframes hp{from{transform:scale(.7);opacity:0}}
 .kp .md,.kp .ms,.kp [data-s="50"]{font-size:clamp(18px,3.1dvh,34px)}.kp:not(.kpa) [data-s="25"]{font-size:clamp(21px,4dvh,42px)}.kp .md[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
@@ -3465,7 +3465,8 @@ document.addEventListener('click',e=>{
   flash(f);
 });
 /* ---------- pitkä painallus ----------
-   Kun numeroa pitää hetken pohjassa, näppäimen yläpuolelle aukeaa Tupla ja Tripla. Valinnan voi tehdä kahdella tavalla:
+   Kun numeroa pitää hetken pohjassa, Tupla ja Tripla aukeavat pystyriviin numeron yläpuolelle, tai alapuolelle jos ylhäällä
+   ei ole tilaa. Tupla on aina lähempänä numeroa. Valinnan voi tehdä kahdella tavalla:
    liu'uta sormi vaihtoehdon päälle ja nosta, tai nosta sormi ja napauta vaihtoehtoa. Muualle napauttaminen perii. */
 const HOLDMS=350,HKEY='.kp:not(.kpa) [data-act=key]:not([data-m])';
 /* HO: painallus tai avoin valinta. HSUP: seuraava klikkaus ohitetaan, koska se kuuluu jo käsiteltyyn painallukseen. */
@@ -3478,13 +3479,17 @@ function holdOpen(){
   const n=h.b.dataset.s,r=h.b.getBoundingClientRect(),e=document.createElement('div');h.open=true;h.b.classList.add('held');
   e.id='hold';e.style.cssText=pcol(g,st.cur);e.innerHTML=`<div class="hp" role="group" aria-label="Numero ${n}">${[[2,'Tupla','D'],[3,'Tripla','T']].map(([m,t,k])=>`<button data-m="${m}"><b>${t}</b><small>${k}${n}</small></button>`).join('')}<i></i></div>`;
   document.body.append(e);h.el=e;
-  const p=e.firstChild,w=p.offsetWidth,H=p.offsetHeight,vw=document.documentElement.clientWidth,c=r.left+r.width/2,x=Math.max(6,Math.min(vw-w-6,c-w/2)),up=r.top-H-10>=4;
+  /* Rivi on näppäimen levyinen. Matalalla näytöllä valitaan väljempi puoli ja napit madaltuvat tilan mukaan. */
+  const p=e.firstChild,vw=document.documentElement.clientWidth,A=r.top-14,Z=innerHeight-r.bottom-14,up=A>=134||A>=Z,hh=Math.max(38,Math.min(58,((up?A:Z)-18)/2));
+  p.style.setProperty('--hw',Math.max(76,Math.min(130,r.width))+'px');p.style.setProperty('--hh',hh+'px');
+  const w=p.offsetWidth,H=p.offsetHeight,c=r.left+r.width/2,x=Math.max(4,Math.min(vw-w-4,c-w/2));
   p.style.left=x+'px';p.style.top=(up?r.top-H-10:r.bottom+10)+'px';p.classList.toggle('dn',!up);p.style.setProperty('--a',(c-x)+'px');
   buzz('dart');
 }
-/* Sormen alla oleva vaihtoehto. Osuma-alue on nappia suurempi, koska sormi peittää sen. */
+/* Sormen kohdalla oleva vaihtoehto. Napit ovat pystyrivissä, joten korkeus ratkaisee ja sivusuunnassa on reilusti varaa. */
 function holdAt(x,y){
-  let r=null;const dn=HO.el.firstChild.matches('.dn');HO.el.querySelectorAll('button').forEach(b=>{const q=b.getBoundingClientRect();if(x>=q.left-8&&x<=q.right+8&&y>=q.top-(dn?4:26)&&y<=q.bottom+(dn?26:4))if(!r||x>=q.left)r=b});return r;
+  const p=HO.el.firstChild,q=p.getBoundingClientRect(),dn=p.matches('.dn');if(x<q.left-30||x>q.right+30||(dn?y<q.top-2||y>q.bottom+40:y>q.bottom+2||y<q.top-40))return null;
+  const[d,t]=p.querySelectorAll('button'),a=d.getBoundingClientRect(),b=t.getBoundingClientRect();return(dn?y<(a.bottom+b.top)/2:y>(b.bottom+a.top)/2)?d:t;
 }
 function holdPick(o){
   const h=HO,b=h.b,f=b.isConnected?flashOf(b):null,d={s:b.dataset.s,m:o.dataset.m};holdOff();
