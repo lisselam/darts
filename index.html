@@ -186,26 +186,32 @@ ol.sel{list-style:none;padding:0;margin:0}
 .lg{display:flex;gap:5px;flex:none;color:var(--ink)}.lg i{width:11px;height:11px;border-radius:50%;border:1.5px solid currentColor}.lg i.w{background:currentColor}.card.on .lg{color:#fff}.lg:has(i:nth-child(4)){gap:3px}.lg:has(i:nth-child(4)) i{width:9px;height:9px}
 .cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:2px 0 0;text-align:center}.cs div{display:flex;flex-direction:column-reverse}.cs dt{font-size:13px;font-weight:500;line-height:1.2;color:var(--sis)}.cs dd{margin:0;font:700 20px/1.1 var(--f);white-space:nowrap}
 /* Vuoro on samaa väripintaa kuin heittäjän kortti: pystyssä kortti jatkuu suoraan siihen. */
-.turn{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;background:linear-gradient(170deg,rgba(0,0,0,.32),rgba(0,0,0,.52)),var(--h1);color:#fff;border-radius:16px;padding:8px 10px 6px}.turn .lbl,.turn .mute,.turn .last{color:rgba(255,255,255,.88)}
+.turn{--sh:clamp(31px,5dvh,54px);--lh:32px;position:relative;overflow:hidden;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;background:linear-gradient(170deg,rgba(0,0,0,.32),rgba(0,0,0,.52)),var(--h1);color:#fff;border-radius:16px;padding:8px 10px 6px}.turn .lbl,.turn .mute,.turn .last{color:rgba(255,255,255,.88)}
 .turn .who1{display:none}.turn.end{display:grid;background:var(--p);color:var(--ink);padding:12px 16px}.turn.end>*{margin:0}.turn.end .mute{color:var(--mute)}.turn.end .who1{display:block;font:700 26px/1.1 var(--f)}
 .lbl{font-size:14px;line-height:1.2;order:2;flex:1 1 0;min-width:0}.rem{font:800 34px/1 var(--f);order:1;padding-left:4px}
 .m-x01 .lbl,.m-x01 .rem,.m-cricket .lbl,.m-cricket .rem{display:none}
 .slots{flex:0 0 100%;min-width:0;order:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(92px,auto);gap:5px}
-.slot{background:rgba(0,0,0,.28);border-radius:9px;min-height:clamp(31px,5dvh,54px);display:grid;place-items:center;font:700 clamp(22px,3.5dvh,36px)/1 var(--f)}
+.slot{background:rgba(0,0,0,.28);border-radius:9px;min-height:var(--sh);display:grid;place-items:center;font:700 clamp(22px,3.5dvh,36px)/1 var(--f)}
 .slot.s0{color:rgba(255,255,255,.7)}
 .slot.e{background:none;font-size:16px}.slot.e svg{width:min(76%,clamp(48px,7.8dvh,92px));fill:currentColor;opacity:.5}.slot.nx{padding:0;box-shadow:inset 0 0 0 1.5px #fff}.slot.nx svg{opacity:1}
 .slot.tv{grid-column:1/-1;font-size:clamp(27px,4.4dvh,46px)}.slot.tv.e{background:rgba(0,0,0,.2);color:rgba(255,255,255,.88);font-size:17px}
 .sum{display:flex;align-items:baseline;justify-content:flex-end;align-self:center;gap:8px;padding-right:4px;white-space:nowrap}.sum small{font:700 clamp(18px,2.9dvh,28px)/1 var(--f)}.sum b{font:700 clamp(22px,3.4dvh,36px)/1 var(--f)}.sum[hidden]{display:none}
 .turn .go .co .mute{color:#fff;font-weight:500}
-.lop{order:4;flex:0 0 100%;min-width:0;display:flex;align-items:center;gap:10px;min-height:32px;padding:5px 4px 0;border-top:1px solid rgba(255,226,196,.55)}
+.lop{order:4;flex:0 0 100%;min-width:0;display:flex;align-items:center;gap:10px;height:var(--lh);padding:5px 4px 0;border-top:1px solid rgba(255,226,196,.55)}
 .co{flex:0 1 auto;display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap}.co:empty{display:none}.rt{display:flex;align-items:center;gap:.28em;font:700 23px/1.1 var(--f)}.rt .t{background:linear-gradient(90deg,#efc356,#fbe48c);-webkit-background-clip:text;background-clip:text;color:transparent}.rt svg{width:.82em;fill:none;stroke:#f5d272;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.co b{font:700 20px/1.1 var(--f)}.co .warn{color:#fff;font-weight:600}
-.last{flex:1 1 0;min-width:0;margin:0;font-size:13px;line-height:1.2;color:var(--mute);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.co:empty+.last{text-align:center}.last i{font-style:normal}.last b{font-weight:inherit}
+/* Edellinen tulos: oma rivi tikkojen yläpuolella. Pitkä nimi lyhenee, tulos ja tikat näkyvät aina. */
+.prv{order:0;flex:0 0 100%;min-width:0;display:flex;align-items:center;gap:6px;height:clamp(22px,3.3dvh,34px);padding:0 4px}
+.last{flex:1 1 0;min-width:0;margin:0;display:flex;align-items:baseline;gap:.35em;font-size:clamp(14px,2dvh,20px);line-height:1.2;white-space:nowrap}.last.st{display:block;overflow:hidden;text-overflow:ellipsis}
+.last .ln{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.last b{flex:none;color:#fff;font-weight:700}.last .ld{flex:none;margin-left:auto;display:flex;gap:.55em;color:#fff;font:700 1.12em/1.2 var(--f)}
+@media(max-height:600px) and (orientation:portrait){.game:not(.m-x01):not(.m-co):not(.m-tr) .turn{--lh:26px}.prv{height:20px}}
+/* Ei lopetusta näytettävänä: tikat täyttävät lopetuksen alueen. */
+.wd .slot{min-height:calc(var(--sh) + var(--lh) + 4px);font-size:clamp(30px,min(6.4dvh,11.5vw),76px)}.wd .slot.e svg{width:min(78%,clamp(56px,11dvh,130px))}.wd .slot.tv{font-size:clamp(30px,7dvh,84px)}.wd .slot.tv.e{font-size:19px}
+.wd .sum{flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0}.wd .sum b{font-size:clamp(30px,min(6dvh,11vw),72px)}
 /* X01: lopetus omalla isolla rivillään. Alue on aina samankorkuinen, jotta näppäimet eivät liiku. */
-@media(min-height:601px){html:not(.lifted) .m-x01 .lop{height:clamp(64px,10dvh,124px);flex-direction:column;justify-content:center;gap:clamp(1px,.5dvh,6px);padding:3px 4px 0}
-html:not(.lifted) .m-x01 .co{flex-direction:column;gap:clamp(1px,.4dvh,5px);font-size:clamp(14px,2.1dvh,21px);font-weight:500;line-height:1.15}html:not(.lifted) .m-x01 .rt{font-size:clamp(30px,5dvh,58px);line-height:1}html:not(.lifted) .m-x01 .co b{font-size:clamp(28px,4.6dvh,54px);line-height:1}
-html:not(.lifted) .m-x01 .go .last{display:none}html:not(.lifted) .m-x01 .last{flex:none;max-width:100%;text-align:center;font-size:clamp(14px,2dvh,20px)}html:not(.lifted) .m-x01 .lop:not(.tx) .last i{display:none}html:not(.lifted) .m-x01 .lop:not(.tx) .last b{display:block;font:700 clamp(23px,3.7dvh,42px)/1.15 var(--f);color:#fff}html:not(.lifted) .m-x01 .lop:not(.tx) .last:not(.st) b{word-spacing:.18em}}
-@media(max-width:430px){.m-co .tx .last,.m-hi .tx .last,.m-bob .tx .last{display:none}}
+@media(min-height:601px){html:not(.lifted) .m-x01 .turn{--lh:clamp(58px,9dvh,112px)}
+html:not(.lifted) .m-x01 .wd .slots{grid-template-columns:repeat(3,minmax(0,1fr))}html:not(.lifted) .m-x01 .wd .slot{min-height:calc(var(--sh) + var(--lh)*.54 - 1px)}html:not(.lifted) .m-x01 .wd .sum{grid-column:1/-1;flex-direction:row;align-items:center;gap:10px;height:calc(var(--lh)*.46)}html:not(.lifted) .m-x01 .wd .sum b{font-size:clamp(26px,4.2dvh,50px)}
+html:not(.lifted) .m-x01 .lop{flex-direction:column;justify-content:center;gap:clamp(1px,.5dvh,6px);padding:3px 4px 0}
+html:not(.lifted) .m-x01 .co{flex-direction:column;gap:clamp(1px,.4dvh,5px);font-size:clamp(14px,2.1dvh,21px);font-weight:500;line-height:1.15}html:not(.lifted) .m-x01 .rt{font-size:clamp(30px,5dvh,58px);line-height:1}html:not(.lifted) .m-x01 .co b{font-size:clamp(28px,4.6dvh,54px);line-height:1}}
 .in{position:relative;display:grid}.in:has(>svg){min-height:150px}.in>svg{position:absolute;inset:0;width:100%;height:100%}
 .kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;grid-auto-rows:minmax(36px,1fr)}.lifted .kp{grid-auto-rows:minmax(30px,1fr)}
 .kp button{min-height:0;padding:0;border-radius:10px;background:linear-gradient(#32251e,#211814);border:1px solid #6f5948;border-top-color:#8f7663;font:700 clamp(22px,5dvh,52px)/1 var(--f)}
@@ -247,7 +253,7 @@ html:not(.lifted) .m-x01 .go .last{display:none}html:not(.lifted) .m-x01 .last{f
 .pl:has(.cards:not(.two) .on:first-child)+.tu .turn{border-top-left-radius:0}.pl:has(.cards:not(.two) .on:last-child)+.tu .turn{border-top-right-radius:0}
 .cards.two{gap:5px}.trs em{display:none}.trs .cur em{display:inline}.trs .cur{flex-shrink:0;min-width:max-content}
 }
-@media(min-width:601px) and (orientation:portrait){.wrap.game{--g:8px;padding-inline:14px}.lop{min-height:44px}.co{font-size:17px}.rt{font-size:30px}.last{font-size:16px}.ctrl button{min-height:64px;font-size:15px}.cs dt{font-size:14px}.cs dd{font-size:26px}.cards,.kp{gap:8px}}
+@media(min-width:601px) and (orientation:portrait){.wrap.game{--g:8px;padding-inline:14px}.turn{--lh:44px}.co{font-size:17px}.rt{font-size:30px}.ctrl button{min-height:64px;font-size:15px}.cs dt{font-size:14px}.cs dd{font-size:26px}.cards,.kp{gap:8px}}
 /* vaaka: isot pisteet vasemmalla, syöttö oikealla. Sama asettelu puhelimelle, tabletille ja tietokoneelle. */
 @media(orientation:landscape) and (min-width:601px){
 .wrap.game{height:100dvh;padding-top:calc(8px + var(--st));display:grid;gap:7px 10px;grid-template:"pl tu" auto "pl in" minmax(0,1fr) "pl ct" auto/minmax(0,1.04fr) minmax(0,1fr)}
@@ -259,11 +265,15 @@ html:not(.lifted) .m-x01 .go .last{display:none}html:not(.lifted) .m-x01 .last{f
 .cards.two{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);grid-auto-rows:auto}.cards.two .card.on{grid-column:1/-1;order:-1}.two .card:not(.on){padding:0 12px;min-height:clamp(34px,9dvh,70px)}.two .card:not(.on) .big{font-size:clamp(26px,6dvh,56px)}
 .cards.two:not(:has(.on)){grid-template-rows:none;grid-auto-rows:minmax(0,1fr)}
 .pl>.scroll{height:100%}.cr{height:100%}.cr tbody td{height:auto}.cr th{height:clamp(44px,12dvh,96px)}.cr .tg{font-size:clamp(20px,4.6dvh,44px);width:14%}.cr .pts td{font-size:clamp(26px,7dvh,72px)}.cr th{font-size:clamp(15px,2.8dvh,26px)}.mk{width:clamp(20px,5.4dvh,52px)}
-.slot{min-height:clamp(34px,7.4dvh,76px);font-size:clamp(23px,4.6dvh,46px)}.sum small{font-size:clamp(18px,3.4dvh,34px)}.sum b{font-size:clamp(24px,4.4dvh,46px)}.lop{min-height:clamp(29px,5dvh,50px)}.co{font-size:clamp(13px,2dvh,19px)}.rt{font-size:clamp(21px,3.8dvh,38px)}.last{font-size:clamp(12px,1.9dvh,17px)}
+.turn{--sh:clamp(34px,7.4dvh,76px);--lh:clamp(29px,5dvh,50px)}.slot{font-size:clamp(23px,4.6dvh,46px)}.wd .slot{font-size:clamp(28px,min(8dvh,5.4vw),84px)}.sum small{font-size:clamp(18px,3.4dvh,34px)}.sum b{font-size:clamp(24px,4.4dvh,46px)}.co{font-size:clamp(13px,2dvh,19px)}.rt{font-size:clamp(21px,3.8dvh,38px)}
 .kp button{font-size:clamp(20px,4.6dvh,50px)}.kp .md,.kp .ms{font-size:clamp(16px,3dvh,30px)}.kp.kpa button{font-size:clamp(34px,9dvh,92px)}.kp.kps button:not(.ms){font-size:clamp(24px,5.4dvh,50px)}
 .ctrl{gap:3px}.ctrl button{min-height:clamp(44px,9dvh,72px);padding:0;font-size:clamp(12px,1.9dvh,16px)}
-.m-tr{grid-template:"pl in" auto "tu in" minmax(0,1fr) "tu ct" auto/minmax(0,1.04fr) minmax(0,1fr)!important}.m-tr .turn{height:100%;display:grid;grid-template:auto minmax(0,1fr) auto auto/auto minmax(0,1fr);border-radius:22px;padding:12px 18px}.m-tr .slots{grid-column:1/-1}.m-tr .turn .lbl,.m-tr .turn .rem{grid-column:1/-1;text-align:left}.m-tr .turn .lbl{order:0;font-size:clamp(15px,2.6dvh,24px)}.m-tr .rem{font-size:clamp(64px,26dvh,240px);align-self:center}.trs em{display:none}.trs .cur em{display:inline}.trs .cur{flex-shrink:0;min-width:max-content}
+.m-tr{grid-template:"pl in" auto "tu in" minmax(0,1fr) "tu ct" auto/minmax(0,1.04fr) minmax(0,1fr)!important}.m-tr .turn{height:100%;display:grid;grid-template:auto auto minmax(0,1fr) auto auto/auto minmax(0,1fr);border-radius:22px;padding:12px 18px}.m-tr .prv,.m-tr .lop{grid-column:1/-1}.m-tr .slots{grid-column:1/-1}.m-tr .turn .lbl,.m-tr .turn .rem{grid-column:1/-1;text-align:left}.m-tr .turn .lbl{order:0;font-size:clamp(15px,2.6dvh,24px)}.m-tr .rem{font-size:clamp(64px,26dvh,240px);align-self:center}.trs em{display:none}.trs .cur em{display:inline}.trs .cur{flex-shrink:0;min-width:max-content}
 }
+/* matala vaakanäyttö: vihje kohteen kanssa samalle riville, jotta näppäimille jää tilaa */
+@media(orientation:landscape) and (max-height:480px) and (min-width:601px){.turn{--lh:27px;padding:4px 10px}.prv{height:20px}.lop{padding-top:2px}.rt{line-height:1}.kp{grid-auto-rows:minmax(28px,1fr)}
+.game:not(.m-x01):not(.m-cricket):not(.m-tr) .lop{order:2;flex:0 1 auto;height:auto;padding:0;border:0}.game:not(.m-x01):not(.m-cricket):not(.m-tr) .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.game:not(.m-x01):not(.m-cricket):not(.m-tr) .rem{height:30px}
+.game:not(.m-x01):not(.m-cricket) .wd .slot{min-height:var(--sh);font-size:clamp(23px,4.6dvh,46px)}.game:not(.m-x01):not(.m-cricket) .wd .sum{flex-direction:row;align-items:baseline;gap:8px}.game:not(.m-x01):not(.m-cricket) .wd .sum b{font-size:clamp(24px,4.4dvh,46px)}}
 /* valikot nousevat alhaalta, isolla näytöllä keskelle */
 #ov:empty{display:none}
 #ov{position:fixed;inset:0;background:rgba(10,8,6,.72);display:grid;place-items:center;padding:16px;z-index:9;overscroll-behavior:contain}
@@ -350,7 +360,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:9px 8px;border-bottom:1p
 .modes{height:100%;grid-auto-rows:minmax(0,1fr);gap:clamp(7px,1vw,12px)}.modes button{min-height:76px;font-size:clamp(13px,2.1dvh,18px);border-radius:20px}.modes svg{width:clamp(30px,8dvh,64px)}
 .setup .c2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(14px,2.4vw,32px);align-items:start}
 .heat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.camgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 24px;align-items:start}.camgrid>.ab{grid-column:1/-1}
-.s2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start}}
+.s2:not(.slot){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start}}
 /* turnaus vaakanäytöllä: ottelu vasemmalla, taulukko tai kaavio oikealla */
 @media(orientation:landscape) and (min-width:601px){.tour .tg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(14px,2.4vw,32px);align-items:start}.tour .tb{margin-top:0}.home .hm2:has(.tbar){grid-template-rows:minmax(0,1fr) auto}.hm2:has(.tbar) .hero{grid-area:1/1}.hm2 .tb2{grid-area:2/1;margin:0}.hm2:has(.tbar) .modes{grid-area:1/2/3/3}}
 @media(orientation:landscape) and (min-width:601px) and (max-width:760px){.tt .n{width:46px}.tt th{font-size:12px}.tt .av.s{display:none}.tt td span b{color:var(--l)}.tour .tg{gap:12px}}
@@ -410,8 +420,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:9px 8px;border-bottom:1p
 button.slot{border:0;padding:0;width:100%;color:inherit;position:relative;cursor:pointer}button.slot.s0{color:rgba(255,255,255,.7)}button.slot::after{content:'';position:absolute;inset:-8px 0 -5px}
 .turn.fix .slot.sel{box-shadow:inset 0 0 0 2.5px var(--gold);background:rgba(0,0,0,.45);color:#fff;animation:fxp 1.4s ease-in-out infinite alternate}@keyframes fxp{to{box-shadow:inset 0 0 0 2.5px var(--gold),0 0 12px rgba(245,205,95,.55)}}
 .last button{border:0;padding:0;background:none;font:inherit;color:inherit;position:relative;cursor:pointer;border-radius:6px;min-height:0}.last button::after{content:'';position:absolute;inset:-6px -.12em}
-.lop{position:relative}.fxb{flex:none;margin-block:-4px;margin-left:auto;width:34px;height:26px;padding:0;border:0;background:none;color:rgba(255,255,255,.8);display:grid;place-items:center;position:relative;cursor:pointer;min-height:0}.fxb::after{content:'';position:absolute;inset:-6px -4px}.fxb .i{width:18px;height:18px}
-@media(min-height:601px){html:not(.lifted) .m-x01 .fxb{position:absolute;right:-2px;top:3px}}
+.lop{position:relative}.fxb{flex:none;margin:-4px -4px -4px 0;width:34px;height:26px;padding:0;border:0;background:none;color:rgba(255,255,255,.8);display:grid;place-items:center;position:relative;cursor:pointer;min-height:0}.fxb::after{content:'';position:absolute;inset:-6px -4px}.fxb .i{width:18px;height:18px}
 .in[inert]{opacity:.35}.toast.nt p{margin:0}.toast.nt .i{width:22px;height:22px;flex:none}
 @media(prefers-reduced-motion:reduce){.turn.fix .slot.sel{animation:none}}
 /* koti: turnaus ja etäpeli vierekkäin */
@@ -2610,11 +2619,13 @@ function crTable(g,st){
   const rows=CT.map(t=>`<tr class="${st.mk.every(m=>m[t]>=3)?'cl':''}"><td class="tg">${t===25?'B':t}</td>${pl.map((_,i)=>`<td style="${pcol(g,i)}" class="pc1" aria-label="${st.mk[i][t]} merkintää">${MK[Math.min(3,st.mk[i][t])]}</td>`).join('')}</tr>`).join('');
   return`<div class="scroll"><table class="cr">${head}${rows}<tr class="pts"><td class="mute sm">Pist.</td>${pl.map((_,i)=>`<td style="${pcol(g,i)}" class="pc1">${st.pts[i]}</td>`).join('')}</tr></table></div>`;
 }
+/* Edellinen tulos omalla rivillään tikkojen yläpuolella. Ennen ensimmäistä vuoroa rivi kertoo, mitä pelataan. */
 function lastLine(g,st){
-  const r=st.last;if(!r)return g.mode==='x01'?`<p class="last st">${modeName(g)}<i>, </i><b>${OUTN[g.o.out]||OUTN.double}</b></p>`:'';
-  if(g.mode==='tr'){const k=g.o.steps[r.step].k;return`<p class="last">Edellinen: ${r.bust?'yli':k==='score'?r.score+' pistettä':k==='out'?(r.score?`lopetti ${r.tt}`:'ei lopetusta'):`${trLab(g.o.steps[r.step],r.tt)}, ${r.score} ${r.score===1?'osuma':'osumaa'}`}${r.tot?'':' · '+r.darts.map(lab).join(' ')}</p>`}
-  const what=g.mode==='kil'?(r.score?`vei ${r.score===1?'elämän':r.score+' elämää'}`:'ei osumaa'):isR(g.mode)?(r.win?'Shanghai!':r.halved?'puolitti pisteensä':(r.score>=0?'+':'')+r.score+(r.out?', putosi':'')):r.bust?'yli':g.mode==='co'?(r.hit?`lopetti ${r.score}`:'ei lopetusta'):g.mode==='x01'?r.score:g.mode==='cricket'?`${r.score} merkintää`:`${r.score} osumaa`;
-  return`<p class="last">Edellinen: ${r.tot?`<b>${esc(g.players[r.p].name)} ${what}</b>`:esc(g.players[r.p].name)+' '+what}${r.tot?'':`<i> · </i><b>${r.darts.map((d,i)=>isHum(g,r.p)?`<button data-act="fixo" data-i="${i}" aria-label="Korjaa ${i+1}. tikka, ${lab(d)}">${lab(d)}</button>`:lab(d)).join(' ')}</b>`}</p>`;
+  const r=st.last,tr=g.mode==='tr';if(!r)return`<p class="last st">${modeName(g)}${g.mode==='x01'?', '+(OUTN[g.o.out]||OUTN.double).toLowerCase():''}</p>`;
+  const k=tr?g.o.steps[r.step].k:'';
+  const what=tr?(r.bust?'yli':k==='score'?r.score+' pistettä':k==='out'?(r.score?`lopetti ${r.tt}`:'ei lopetusta'):`${trLab(g.o.steps[r.step],r.tt)}, ${r.score} ${r.score===1?'osuma':'osumaa'}`)
+    :g.mode==='kil'?(r.score?`vei ${r.score===1?'elämän':r.score+' elämää'}`:'ei osumaa'):isR(g.mode)?(r.win?'Shanghai!':r.halved?'puolitti':(r.score>=0?'+':'')+r.score+(r.out?', putosi':'')):r.bust?'yli':g.mode==='co'?(r.hit?`lopetti ${r.score}`:'ei lopetusta'):g.mode==='x01'?r.score:g.mode==='cricket'?`${r.score} ${r.score===1?'merkintä':'merkintää'}`:`${r.score} ${r.score===1?'osuma':'osumaa'}`;
+  return`<p class="last"><span class="ln">Edellinen${tr?'':': '+esc(g.players[r.p].name)}</span> <b>${what}</b>${r.tot?'':` <span class="ld">${r.darts.map((d,i)=>isHum(g,r.p)?`<button data-act="fixo" data-i="${i}" aria-label="Korjaa ${i+1}. tikka, ${lab(d)}">${lab(d)}</button>`:`<span>${lab(d)}</span>`).join(' ')}</span>`}</p>`;
 }
 /* ---------- tikan korjaus ----------
    Tikkaa napautetaan ja tilalle syötetään oikea tulos. Koskee kesken olevaa vuoroa ja viimeisintä ihmisen vuoroa.
@@ -2689,13 +2700,14 @@ const slotCl=d=>!d.s?'s0':d.m===3||d.s===25&&d.m===2?'s3':d.m===2||d.s===25?'s2'
 /* Kynä avaa viimeisimmän ihmisen vuoron myös silloin, kun rivillä näkyy lopetusreitti tai botin tikat. */
 const fixBtn=(g,st)=>fixPrev(g,st)?`<button class="fxb" data-act="fixo" aria-label="Korjaa edellinen vuoro">${ico('pen')}</button>`:'';
 function fixPanel(g,f){
+  const lo=!/^(kil|atc|cricket)$/.test(g.mode)||g.players.some(q=>q.bot!=null);
   const sel=f.i>=0,T=f.T,nm=esc(g.players[f.p].name),vals=/^(x01|co)$/.test(g.mode);
   const slots=f.tot?`<div class="slot tv sel">${S.tv||T[0].t}</div>`:[0,1,2].map(i=>T[i]?`<button class="slot ${slotCl(T[i])}${i===f.i?' sel':''}" data-act="fixs" data-i="${i}" aria-pressed="${i===f.i}" aria-label="${i+1}. tikka, ${lab(T[i])}">${lab(T[i])}</button>`:`<div class="slot e${i===f.i?' sel':''}">${DARTI}</div>`).join('');
   const ti=f.tot&&S.tv?totInfo(g,totBase(S.st)):null;
-  const h=ti&&ti.err&&ti.err.trim()?`<span class="warn">${ti.err}</span>`:f.tot?`<b>Korjaa pisteet</b><span class="mute">${nm}, edellinen vuoro</span>`:!sel?`<b>Valitse tikka</b><span class="mute">${nm}, edellinen vuoro</span>`:f.add?`<b>Syötä ${f.i+1}. tikka</b><span class="mute">Korjattu vuoro jatkuu</span>`:`<b>Korjaa ${f.i+1}. tikka</b><span class="mute">Syötä oikea tulos</span>`;
-  return`<div class="turn fix" aria-live="polite"><div class="lbl">${f.tot?'Korjattava vuoro':'Korjattava tikka'}</div><div class="rem">${f.tot?T[0].t:sel&&T[f.i]?lab(T[f.i]):'?'}</div>
+  const h=ti&&ti.err&&ti.err.trim()?`<span class="warn">${ti.err}</span>`:f.tot?`<b>Korjaa pisteet</b><span class="mute">Syötä oikea pistemäärä</span>`:!sel?`<b>Valitse tikka</b><span class="mute">Napauta väärää tikkaa</span>`:f.add?`<b>Syötä ${f.i+1}. tikka</b><span class="mute">Korjattu vuoro jatkuu</span>`:`<b>Korjaa ${f.i+1}. tikka</b><span class="mute">Syötä oikea tulos</span>`;
+  return`<div class="turn fix" aria-live="polite"><div class="prv">${lo?`<p class="last st">Korjaus: ${nm}, ${f.prev?'edellinen vuoro':'tämä vuoro'}</p>`:`<p class="last">${h}</p>`}</div><div class="lbl">${f.tot?'Korjattava vuoro':'Korjattava tikka'}</div><div class="rem">${f.tot?T[0].t:sel&&T[f.i]?lab(T[f.i]):'?'}</div>
   <div class="slots">${slots}<div class="sum"${f.tot?' hidden':''}>${vals?`<small>Vuoro</small><b>${T.reduce((a,d)=>a+val(d),0)}</b>`:''}</div></div>
-  <div class="lop"><div class="co">${h}</div></div></div>`;
+  ${lo?`<div class="lop"><div class="co">${h}</div></div>`:''}</div>`;
 }function turnPanel(g,st){
   if(st.over)return`<div class="turn end"><div class="who1">${endTxt(g,st)}</div><p class="mute">${eUndo(g,st)?'Voit katsoa yhteenvedon tai perua viimeisen tikan.':'Voit katsoa yhteenvedon.'}</p><div class="row"><button class="btn lt" data-act="summary">Näytä yhteenveto</button></div></div>`;
   const p=g.players[st.cur],t=st.turn;
@@ -2704,8 +2716,8 @@ function fixPanel(g,f){
     lbl='Jäljellä';main=st.rem[st.cur];tot=t.length?st.tRem-st.rem[st.cur]:0;
     if(!st.inn[st.cur])hint='<span class="mute">Pisteet alkavat kertyä tuplasta</span>';
     else{const r=st.rem[st.cur],co=checkout(r,3-t.length,g.o.out);
-      if(co)hint=route('Lopetus',co);
-      else if(r<=coMax(g.o.out))hint=`<span class="mute">Ei lopetusta ${t.length?'tällä vuorolla':'kolmella tikalla'}</span>`}
+      if(co)hint=route(p.bot==null?'Lopetus':`${p.bot==='h'?'Haamu':'Botti'} heittää, lopetus`,co);
+      else if((t.length?st.tRem:r)<=coMax(g.o.out))hint=`<span class="mute">Ei lopetusta ${t.length?'tällä vuorolla':'kolmella tikalla'}</span>`}
   }else if(g.mode==='co'){
     lbl=`Lopetettava · kierros ${st.round+1}/${g.o.targets.length}`;main=st.rem[st.cur];tot=t.length?st.tRem-st.rem[st.cur]:0;
     const co=checkout(st.rem[st.cur],3-t.length,'double');
@@ -2727,10 +2739,13 @@ function fixPanel(g,f){
   if(tt&&S.tv){ti=totInfo(g,totBase(st));hint=ti.err?`<span class="warn">${ti.err}</span>`:ti.tr?'<span class="mute">Paina Kirjaa</span>':ti.bust?'<span class="warn">Yli, pisteet eivät muutu</span>':ti.left?`<span class="mute">Jää</span><b>${ti.left}</b>`:'<span class="mute">Peli poikki!</span>'}
   const tv=tt&&(!t.length||S.tv);
   const slots=tv?`<div class="slot tv${S.tv?'':' e'}" aria-label="Vuoron pisteet">${S.tv||'Syötä vuoron pisteet'}</div>`:[0,1,2].map(i=>t[i]?!isHum(g,st.cur)?`<div class="slot ${slotCl(t[i])}">${lab(t[i])}</div>`:`<button class="slot ${slotCl(t[i])}" data-act="fix" data-i="${i}" aria-label="Korjaa ${i+1}. tikka, ${lab(t[i])}">${lab(t[i])}</button>`:`<div class="slot e${i===t.length?' nx':''}" aria-label="Tikka ${i+1}">${DARTI}</div>`).join('');
-  if(p.bot!=null)hint=`<span class="mute">${p.bot==='h'?'Haamu':'Botti'} heittää…</span>`+hint;
-  return`<div class="turn" aria-live="polite"><div class="lbl">${lbl}</div><div class="rem">${main}</div>
+  if(g.mode==='x01'&&!hint)hint=tt&&!t.length?'<span class="mute">Jää</span><b>–</b>':t.length&&!st.tIn?'<span class="mute">Pisteet kertyvät nyt</span>':'';
+  if(p.bot!=null&&!(g.mode==='x01'&&hint.includes('class="rt"')))hint=`<span class="mute">${p.bot==='h'?'Haamu':'Botti'} heittää…</span>`+hint;
+  /* Kun lopetusta ei ole, tikat saavat sen tilan. Alue pysyy samankorkuisena, joten näppäimet eivät liiku. */
+  const wd=!hint&&(g.mode==='x01'||g.players.some(q=>q.bot!=null));
+  return`<div class="turn${wd?' wd':''}" aria-live="polite"><div class="prv">${lastLine(g,st)}${fixBtn(g,st)}</div><div class="lbl">${lbl}</div><div class="rem">${main}</div>
   <div class="slots">${slots}<div class="sum"${tv?' hidden':''}><small>${g.mode==='kil'?'Elämiä':isR(g.mode)?'Pisteet':g.mode==='x01'||g.mode==='co'||g.mode==='tr'&&/^(score|out)$/.test(g.o.steps[st.step].k)?'Vuoro':g.mode==='cricket'?'Merk.':'Osumat'}</small><b>${tot}</b></div></div>
-  <div class="lop${/class="rt"|<b>/.test(hint)?' go':hint?' tx':''}"><div class="co">${hint}</div>${lastLine(g,st)}${fixBtn(g,st)}</div></div>`;
+  ${hint?`<div class="lop${/class="rt"|<b>/.test(hint)?' go':' tx'}"><div class="co">${hint}</div></div>`:''}</div>`;
 }
 /* Syöttötapa: board, keys tai total. Pistemäärä sopii vain X01:een, muissa peleissä tarvitaan yksittäiset osumat. */
 const totOn=()=>!!S.game&&(S.game.mode==='x01'||trStep()?.k==='score');
