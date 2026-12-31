@@ -431,6 +431,7 @@ button.slot{border:0;padding:0;width:100%;color:inherit;position:relative;cursor
 .in{position:relative}.in>[inert]{opacity:.22}.ew{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:min(290px,92%);display:grid;justify-items:center;gap:4px;text-align:center;padding:14px 20px 16px;border-radius:20px;background:var(--p2);box-shadow:0 10px 30px rgba(0,0,0,.55)}.ew b{font:700 28px/1.1 var(--f)}.ew small{font-size:15px;color:var(--mute);line-height:1.3}
 .ew.off b{color:#ffb35c}
 .eta .grp{padding:0}.eta>.row{margin-top:12px}.eta .lst b{margin-left:auto;padding-left:12px;font-weight:500;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mul{margin:4px 0 6px;padding-left:22px;display:grid;gap:8px;line-height:1.35}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1469,7 +1470,7 @@ async function connect(){
 /* ---------- perheen yhteinen tallennus (Firebase) ---------- */
 /* Perhekoodi on avain tietoihin: sitä ei saa kirjoittaa tähän tiedostoon. Asetukset alla ovat julkisia. */
 const FBC={apiKey:'AIzaSyCYC8ST2hYxQgrkFpcoFtkqoLYoyl4iDCQ',authDomain:'darts-2ea89.firebaseapp.com',projectId:'darts-2ea89',appId:'1:734984375958:web:5c41670f97677efc973cb7'};
-const FBV='https://www.gstatic.com/firebasejs/12.7.0/firebase-',SITE='https://lisselam.github.io/darts/';
+const FBV='https://www.gstatic.com/firebasejs/12.7.0/firebase-',SITE='https://darts-laskuri.web.app/';
 const CODE=/^[A-Za-z0-9]{24,64}$/;
 /* fam: {code, owner, joined}. Ennen ensimmäistä yhdistämistä (joined=false) muutokset jäävät vain laitteelle. */
 let fam=LS.get('darts.fam',null);if(!fam||!CODE.test(fam.code))fam=null;
@@ -1480,7 +1481,7 @@ const saveFam=()=>LS.set('darts.fam',fam),saveOut=()=>LS.set('darts.out',Object.
 const canFam=()=>!inArtifact();
 const canDel=()=>!fam||fam.owner;
 const newCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';let s='';while(s.length<28){for(const b of crypto.getRandomValues(new Uint8Array(40)))if(b<224&&s.length<28)s+=A[b%56]}return s};
-const famLink=own=>(/^https?:$/.test(location.protocol)?location.origin+location.pathname:SITE)+'#liity='+fam.code+(own?'&oma':'');
+const famLink=own=>(/^https?:$/.test(location.protocol)&&!MUUTTO?location.origin+location.pathname:SITE)+'#liity='+fam.code+(own?'&oma':'');
 function parseJoin(t){t=String(t||'').trim();const m=t.match(/#liity=([A-Za-z0-9]+)(&oma)?/);const c=m?m[1]:t;return CODE.test(c)?{code:c,owner:!!(m&&m[2])}:null}
 function famNote(){
   if(!fam)return;const n=Object.keys(outb).length;
@@ -2769,6 +2770,7 @@ function dialog(){
   if(!d)return legPending()?(st.over?summary(g,st):legDlg(g,st)):'';
   if(d.t==='share')return shareDlg(d);
   if(d.t==='addp')return addpDlg();
+  if(/^mu(-|$)/.test(d.t))return muDlg(d);
   if(d.t==='pm')return pmDlg(d);
   if(d.t.startsWith('e-'))return eDlg(d);
   if(d.t==='gm')return gmDlg(d);
@@ -3477,6 +3479,7 @@ function act(a,b){
   if(a.startsWith('fix')){fixAct(a,b);return}
   if(a.startsWith('to-')){tourAct(a.slice(3),b);return}
   if(a.startsWith('e-')){eAct(a.slice(2),b);return}
+  if(a.startsWith('mu-')){muAct(a.slice(3));return}
   const v=b.dataset.v,o=S.view==='eset'?ER.o:S.o;
   switch(a){
     case'nav-play':S.dlg=null;S.view=S.game?'game':'home';break;
@@ -4174,7 +4177,58 @@ async function famHae(k){
   if(j)famLiita(j);else S.dlg={t:'join',v:k,err:err==='x'?'Koodi ei kelpaa tai se on vanhentunut. Hae uusi koodi perheen luojan laitteelta.':err};render();
 }
 /* Kun perhekoodi vaihtuu, vanhaan perheeseen vievä lyhyt koodi poistetaan. */
-function famKPois(){const o=LS.get('darts.fk',null);if(!o||!FB)return;LS.set('darts.fk',null);FB.f.deleteDoc(FB.f.doc(FB.db,'perhekutsut',o.k)).catch(()=>{})}
+function famKPois(){const o=LS.get('darts.fk',null);if(!o||!FB)return;LS.set('darts.fk',null);FB.f.deleteDoc(FB.f.doc(FB.db,'perhekutsut',o.k)).catch(()=>{})}/* ---------- osoitteen vaihto ----------
+   Sovellus muutti 31.12.2026 osoitteeseen SITE. Vanhassa osoitteessa sovellus ehdottaa siirtoa ja vie laitteen tiedot uuteen
+   osoitteeseen linkin #-merkin takana, joten ne eivät kulje palvelimelle. Uusi osoite ottaa tiedot vain vanhalta sivulta. */
+const VANHA='lisselam.github.io',MUUTTO=location.host===VANHA,MKS=['data','prefs','cam','cur','tour','park','fam','out'],MLINK=/^#(peli|liity)=[A-Za-z0-9]+(&oma)?$/,uusiOs=()=>SITE.replace(/^https?:\/\/|\/$/g,'');
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unb64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const gz=async(u,K)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new K('gzip'))).arrayBuffer());
+async function muPaketti(h){
+  const x={h:h||''};MKS.forEach(k=>{const v=LS.get('darts.'+k,null);if(v!=null)x[k]=v});if(eOn(x.cur))delete x.cur;
+  if(ER.me)x.eta={me:ER.me,nimi:ER.nimi,o:ER.o,al:ER.al};
+  const tee=async()=>{const u=new TextEncoder().encode(JSON.stringify(x));return self.CompressionStream?'1'+b64(await gz(u,CompressionStream)):'0'+b64(u)},MAX=400000;
+  let t=await tee();
+  /* Perheen pelaajat ja pelit ovat myös pilvessä, joten suuri historia haetaan sieltä. */
+  if(t.length>MAX&&fam&&fam.joined&&!Object.keys(outb).length){delete x.data;x.fam={...fam,joined:false};t=await tee()}
+  return t.length>MAX?null:t;
+}
+/* Vanha osoite: tyhjä laite ohjataan suoraan, muuten kysytään. Palauttaa true, kun sivu vaihtuu. */
+function muVanha(){
+  if(!MUUTTO)return false;const h=MLINK.test(location.hash)?location.hash:'';
+  if(!D.players.length&&!D.games.length&&!fam&&!S.resume&&!S.tour){location.replace(SITE+h);return true}
+  if(h)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  S.dlg={t:'mu',h};return false;
+}
+/* Uusi osoite: tyhjään laitteeseen tiedot tulevat sellaisinaan, muuten ne yhdistetään. */
+async function muTuo(){
+  const m=/^#muutto=([01])([\w-]+)$/.exec(location.hash);if(!m)return;
+  const os=location.pathname+location.search,ei=()=>{S.dlg={t:'mu-ei'};render()};history.replaceState(null,'',os);
+  let v='',x=null;try{v=new URL(document.referrer).host}catch(e){}if(MUUTTO||v!==VANHA){ei();return}
+  try{const u=unb64(m[2]);x=JSON.parse(new TextDecoder().decode(m[1]==='1'?await gz(u,DecompressionStream):u))}catch(e){}
+  if(!x||typeof x!=='object'){ei();return}
+  let map={};
+  if(!D.players.length&&!D.games.length&&!fam)MKS.forEach(k=>{if(x[k]!=null)LS.set('darts.'+k,x[k])});
+  else{if(x.data)map=importData(JSON.stringify(x.data)).map||{};if(!fam&&x.fam&&CODE.test(x.fam.code))LS.set('darts.fam',{...x.fam,joined:false})}
+  if(x.eta&&!ER.me)LS.set('darts.eta',{...ER,...x.eta,me:map[x.eta.me]||x.eta.me});
+  LS.set('darts.muutto',1);history.replaceState(null,'',os+(MLINK.test(x.h)?x.h:''));location.reload();
+}
+function muDlg(d){
+  const no='<button class="btn" data-act="mu-ei">Ei nyt</button>',u=`<b>${uusiOs()}</b>`;
+  if(d.t==='mu-tuo')return dlgBox('Siirretään tietoja','<p role="status">Hetki vain.</p>');
+  if(d.t==='mu-ei')return dlgBox('Tietoja ei siirretty','<p>Avaa vanha kuvake tai osoite ja yritä sieltä uudelleen. Perheen tiedot saat myös liittämällä laitteen perheeseen asetuksissa.</p><div class="row"><button class="btn lt" data-act="x">Selvä</button></div>');
+  if(d.t==='mu-ok')return dlgBox('Tiedot on siirretty',`<p>Darts on nyt osoitteessa ${u}.</p><p>${isApple()?'Safarin ja Koti-valikon kuvakkeen tiedot ovat erillään. Jos lisäät kuvakkeen, liitä se perheeseen koodilla.':'Lisää sovellus aloitusnäytölle selaimen valikosta ja poista vanha kuvake.'}</p><p class="mute sm">Puhelin kysyy ilmoitusten, mikrofonin ja kameran luvat uudelleen.</p><div class="row"><button class="btn lt" data-act="x">Selvä</button></div>`);
+  if(d.iso)return dlgBox('Vie tiedot tiedostolla',`<p>Pelejä on liikaa suoraan siirtoon. Vie tiedot tiedostoon ja tuo se uudessa osoitteessa ${u} kohdassa Asetukset.</p><div class="row"><button class="btn pri" data-act="exp">Vie tiedosto</button>${no}</div>`);
+  /* iPhonessa kuvakkeen tiedot eivät siirry linkillä, koska linkki aukeaa Safarin puolelle. */
+  if(isApple()&&isFull())return dlgBox('Darts on muuttanut',`<p>Uusi osoite on ${u}.</p><ol class="mul"><li>Avaa osoite Safarissa ja lisää se Koti-valikkoon.</li><li>Avaa sovellus uudesta kuvakkeesta.</li><li>${fam?'Liitä se perheeseen lyhyellä koodilla, jonka saat tästä.':'Vie tiedot täältä tiedostoon ja tuo ne siellä asetuksissa.'}</li></ol><div class="row">${fam?'<button class="btn pri" data-act="famkoodi">Näytä koodi</button>':'<button class="btn pri" data-act="exp">Vie tiedosto</button>'}${no}</div>`);
+  return dlgBox('Darts on muuttanut',`<p>Uusi osoite on ${u}. Pelaajat, pelit ja asetukset siirtyvät mukana.</p><div class="row"><button class="btn pri" data-act="mu-go" ${d.busy?'disabled':''}>Siirrä ja avaa</button>${no}</div>`);
+}
+async function muAct(a){
+  const d=S.dlg||{};
+  if(a==='ei'){S.dlg=null;render();if(d.h)location.hash=d.h;return}
+  if(a!=='go'||d.busy)return;S.dlg={...d,busy:true};render();
+  const t=await muPaketti(d.h).catch(()=>null);if(t){location.href=SITE+'#muutto='+t;setTimeout(()=>{if(S.dlg&&S.dlg.busy){S.dlg={...d,busy:false};render()}},4000)}else{S.dlg={...d,iso:true};render()}
+}
 /* ---------- käynnistys ---------- */
 requestAnimationFrame(drawCam);
 PHONE.addEventListener('change',()=>render());
@@ -4185,10 +4239,12 @@ function boot(h){
   if(h.game&&Array.isArray(h.game.darts)){S.game=h.game;S.view=h.view||'game';S.ack=h.ack??-1}
   else{const c=LS.get('darts.cur',null);if(c&&Array.isArray(c.darts)&&MODES[c.mode])S.resume=c}
   if(!S.sel.length)S.sel=[{id:'guest-a',guest:true,name:'Pelaaja 1'},{id:'guest-b',guest:true,name:'Pelaaja 2'}];
-  famHash();eHash();render();connect();if(ER.on&&canEta())etYhdista();
+  if(muVanha())return;if(/^#muutto=/.test(location.hash)){S.dlg={t:'mu-tuo'};render();muTuo();return}
+  famHash();eHash();if(LS.get('darts.muutto',0)===1){LS.set('darts.muutto',2);if(!S.dlg&&S.view==='home')S.dlg={t:'mu-ok'}}
+  render();connect();if(ER.on&&canEta())etYhdista();
 }
 /* Sovellus aukeaa myös ilman verkkoa, kun se on kerran avattu nettiosoitteesta. */
-if(/\.github\.io$/.test(location.hostname)&&navigator.serviceWorker)(SWR=navigator.serviceWorker.register('sw.js')).catch(()=>{});
+if(/\.(github\.io|web\.app)$/.test(location.hostname)&&navigator.serviceWorker)(SWR=navigator.serviceWorker.register('sw.js')).catch(()=>{});
 try{window.claude?.hot?.snapshot?.(()=>({view:S.view,game:S.game,ack:S.ack,tour:S.tour}))}catch(e){}
 const H=window.claude?.hot;
 H&&H.ready?H.ready(boot):boot(H?.data??{});
