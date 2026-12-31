@@ -352,7 +352,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:9px 8px;border-bottom:1p
 .heat{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.camgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 24px;align-items:start}.camgrid>.ab{grid-column:1/-1}
 .s2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start}}
 /* turnaus vaakanäytöllä: ottelu vasemmalla, taulukko tai kaavio oikealla */
-@media(orientation:landscape) and (min-width:601px){.tour .tg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(14px,2.4vw,32px);align-items:start}.tour .tb{margin-top:0}.home .hm2:has(.tbar){grid-template-rows:minmax(0,1fr) auto}.hm2:has(.tbar) .hero{grid-area:1/1}.hm2 .tbar{grid-area:2/1;margin:0}.hm2:has(.tbar) .modes{grid-area:1/2/3/3}}
+@media(orientation:landscape) and (min-width:601px){.tour .tg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(14px,2.4vw,32px);align-items:start}.tour .tb{margin-top:0}.home .hm2:has(.tbar){grid-template-rows:minmax(0,1fr) auto}.hm2:has(.tbar) .hero{grid-area:1/1}.hm2 .tb2{grid-area:2/1;margin:0}.hm2:has(.tbar) .modes{grid-area:1/2/3/3}}
 @media(orientation:landscape) and (min-width:601px) and (max-width:760px){.tt .n{width:46px}.tt th{font-size:12px}.tt .av.s{display:none}.tt td span b{color:var(--l)}.tour .tg{gap:12px}}
 @media(orientation:landscape) and (max-height:480px){.dlg:has([data-act=to-wo]){padding-block:11px}.dlg:has([data-act=to-wo]) .row{margin-top:8px}.dlg:has([data-act=to-wo]) .btn{min-height:44px}.dlg:has([data-act=to-wo]) :is(p,.dh3){margin:4px 0 0}.dlg:has([data-act=to-wo]) .dh3{margin-top:10px}.dlg .tmgo .btn.pri{flex:1 1 40%}.pod{padding:8px 10px 10px}.pod .tcup{height:50px}.pod .nl{margin-top:2px;font-size:13px}.pod h2{font-size:28px}.stp{min-height:112px;margin-top:2px}.ps{gap:3px}.ps>i{font-size:26px;padding-top:4px}.p1>i{height:42px}.p2>i{height:32px}.p3>i{height:24px;font-size:20px;padding-top:2px}.pw{gap:1px}.pw .av{width:30px;height:30px;font-size:16px}.p1 .pw .av{width:38px;height:38px;font-size:20px}.ps:has(.pw+.pw) .pw{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px;justify-content:center}.ps:has(.pw+.pw) .av{width:24px;height:24px;font-size:13px}.pw b{font-size:13.5px}.pod .row{margin-top:8px}.pod .row .btn{min-height:44px}.home .hm2:has(.tbar){row-gap:8px}.hm2 .tbar{min-height:48px}.home .hero{padding-block:10px 12px}.vs2{margin:8px 0}.vs2 .av{width:50px;height:50px;font-size:25px}.dlg:has(.tds){width:min(660px,100%);display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:0 16px;padding-block:16px}.dlg:has(.tds) .tds{grid-area:1/2/4/3;margin:0}.dlg:has(.tds) .tdst{align-self:center}.dlg:has(.tds) li{height:min(34px,8.6dvh)}.dlg:has(.tds) h2{margin:0}}
 @media(orientation:landscape) and (min-width:601px) and (max-width:900px){.kps1{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -414,6 +414,23 @@ button.slot{border:0;padding:0;width:100%;color:inherit;position:relative;cursor
 @media(min-height:601px){html:not(.lifted) .m-x01 .fxb{position:absolute;right:-2px;top:3px}}
 .in[inert]{opacity:.35}.toast.nt p{margin:0}.toast.nt .i{width:22px;height:22px;flex:none}
 @media(prefers-reduced-motion:reduce){.turn.fix .slot.sel{animation:none}}
+/* koti: turnaus ja etäpeli vierekkäin */
+.tb2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.tb2.one{grid-template-columns:1fr}.tb2 .tbar{margin:0}
+.tb2:not(.one) .tbar{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:3px;align-content:center;padding:0 12px 0 14px}.tb2:not(.one) .tbar .i{grid-row:1/3}.tb2:not(.one) .tbar b{font-size:20px;align-self:end}.tb2:not(.one) .tbar small{margin:0;font-size:13px;line-height:1.15;align-self:start}
+.tbar.net{background:linear-gradient(100deg,rgba(125,180,255,.2),rgba(125,180,255,.05) 65%),var(--p)}.tbar.net .i{color:#7db4ff}.tbar em{font-style:normal;font-weight:600;color:var(--ink)}
+@media(orientation:portrait) and (max-width:600px){.home .tb2{flex:none;margin-top:clamp(6px,1.2cqh,8px)}.home .tb2 .tbar{margin:0}.tb2:not(.one) .tbar{row-gap:1px}.tb2:not(.one) .tbar b{font-size:clamp(18px,2.9cqh,20px)}.tb2:not(.one) .tbar small{font-size:12.5px}
+@container (max-height:540px){.home .tb2{position:absolute;z-index:5;top:calc(var(--st) + 2px);right:60px;margin:0;display:flex;gap:6px}.home .tb2 .tbar{position:static;display:flex;padding:0 12px}.home .tb2 .tbar b{font-size:17px;align-self:center}.home .tb2:not(.one) .tbar .i{display:none}}}
+/* etäpeli */
+.er{display:flex;align-items:center;gap:12px;padding:9px 14px;min-height:60px}.er+.er{border-top:1px solid var(--p3)}.er .av{flex:none}.er .t{flex:1;min-width:0;display:grid;gap:1px}.er .t b{font-weight:600;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.er .t small{font-size:14px;color:var(--mute);line-height:1.25}.er em{font-style:normal;color:var(--ink);font-weight:600}.er .btn{flex:none;min-height:42px;padding:0 14px}.er .ic{flex:none;margin-right:-8px}
+.kood{font:800 40px/1.1 var(--f);letter-spacing:.06em;text-align:center;font-variant-numeric:tabular-nums}div.kood{padding:10px 0 12px}
+.ef{display:grid;gap:6px}.ef label{font-weight:600;font-size:15px;margin-top:6px}.ef label:first-child{margin-top:0}.ef input{width:100%}.ef input.kood{font-size:30px;text-transform:uppercase;min-height:56px}.ef .btn{margin-top:12px}
+.egoo{margin:14px 0 10px}.lnk{background:none;border:0;padding:6px 2px;color:var(--ink);text-decoration:underline;font:inherit}
+.eset .ms9{margin-bottom:4px}.eset .ms9 button{min-height:74px}.eset .ms9 [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink);background:var(--p2,var(--p))}
+.ech{display:flex;align-items:center;gap:14px;margin:4px 0 12px}.ech svg{width:58px;height:58px;flex:none;fill:none;stroke:var(--sis);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.ech text{fill:var(--sis);stroke:none;font:800 26px var(--f);text-anchor:middle}.ech .r{stroke:#ff5a50}.ech .rf{fill:#ff5a50;stroke:none}.ech b{display:block;font:700 26px/1.1 var(--f)}.ech span{color:var(--mute);font-size:15px;line-height:1.35}
+/* vastustajan vuoro: näppäimet himmenevät, ja päällä lukee, kuka heittää */
+.in{position:relative}.in>[inert]{opacity:.22}.ew{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:min(290px,92%);display:grid;justify-items:center;gap:4px;text-align:center;padding:14px 20px 16px;border-radius:20px;background:var(--p2);box-shadow:0 10px 30px rgba(0,0,0,.55)}.ew b{font:700 28px/1.1 var(--f)}.ew small{font-size:15px;color:var(--mute);line-height:1.3}
+.ew.off b{color:#ffb35c}
+.eta .grp{padding:0}.eta>.row{margin-top:12px}.eta .lst b{margin-left:auto;padding-left:12px;font-weight:500;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1035,12 +1052,12 @@ function botDart(pl,a){
   const[ax,ay]=aimXY(a),sg=pl.sg!=null?pl.sg:(LV[pl.bot]||LV[1]).s,[nx,ny]=gauss(),x=Math.round((ax+(pl.bx||0)+nx*sg)*10)/10,y=Math.round((ay+(pl.by||0)+ny*sg)*10)/10;
   return{...scoreXY(x,y),x,y,b:1};
 }
-const isBotTurn=()=>{const g=S.game,st=S.st;return!!(g&&st&&!st.over&&g.players[st.cur]&&g.players[st.cur].bot!=null)};
+const isBotTurn=()=>{const g=S.game,st=S.st;return!!(g&&st&&!st.over&&g.players[st.cur]&&(g.players[st.cur].bot!=null||eWait()))};
 let botT=0;
 function botTick(){
   clearTimeout(botT);botT=0;
   const g=S.game,st=S.st;
-  if(S.view!=='game'||!isBotTurn()||S.dlg||legPending())return;
+  if(S.view!=='game'||!isBotTurn()||S.dlg||legPending()||eOn(S.game))return;
   botT=setTimeout(()=>{
     botT=0;const st2=S.st;
     if(S.game!==g||S.view!=='game'||!isBotTurn()||S.dlg||legPending())return;
@@ -1326,7 +1343,7 @@ function firstTick(){
 const firstName=(d,i)=>`<span class="fn" style="${pcol({players:d.pl},i)}">${esc(d.pl[i].name)}</span>`;
 function firstEnd(d){
   const r=firstOrder(d);
-  return `<div class="row">${r?'<button class="btn pri" data-act="firstok">'+(d.tb?'Jatka turnausta':d.tm?'Aloita ottelu':'Aloita peli')+'</button>':d.t==='draw'?'<button class="btn pri" disabled>Aloita peli</button>':''}${d.t==='bull'&&d.log.some(x=>!x.b)?'<button class="btn" data-act="bundo">Peru heitto</button>':''}<button class="btn" data-act="firstgo" data-v="back">Takaisin</button></div>`;
+  return `<div class="row">${r?'<button class="btn pri" data-act="firstok">'+(d.tb?'Jatka turnausta':d.tm?'Aloita ottelu':'Aloita peli')+'</button>':d.t==='draw'?'<button class="btn pri" disabled>Aloita peli</button>':''}${d.t==='bull'&&d.log.some(x=>!x.b)?'<button class="btn" data-act="bundo">Peru heitto</button>':''}${d.e?'':'<button class="btn" data-act="firstgo" data-v="back">Takaisin</button>'}</div>`;
 }
 const firstDlg=d=>dlgBox('Kuka aloittaa?',`<div class="pick firstp"><button data-act="firstgo" data-v="bull"><b>Heitä bulliin</b><span>Lähin aloittaa. Merkitse osumat tauluun.</span></button><button data-act="firstgo" data-v="draw"><b>${d.pl.length===2?'Kolikonheitto':'Hyrrä'}</b><span>${d.pl.length===2?'Kolikko':'Hyrrä'} arpoo aloittajan.</span></button><button data-act="firstgo" data-v="order"><b>Listan järjestys</b><span>${esc(d.pl[0].name)} aloittaa.</span></button></div><div class="row"><button class="btn" data-act="x">Peruuta</button></div>`);
 const firstRest=(d,r)=>r.length>2?`<p class="mute sm">Sitten ${r.slice(1).map(i=>esc(d.pl[i].name)).join(', ')}.</p>`:'';
@@ -1366,7 +1383,7 @@ function del(kind,id){
   const key=kind==='player'?'players':'games';D[key]=D[key].filter(x=>x.id!==id);persist();
   const k=kind[0]+'_'+id;if(fam){if(fam.joined)famQueue(k,null)}else if(db)write(k,null);else pend.push([k,null]);
 }
-function saveGame(g){put('game',{id:g.id,mode:g.mode,o:g.o,players:g.players,darts:g.darts,start:g.start,end:g.end,winner:g.winner,...(g.t?{t:g.t}:{})})}
+function saveGame(g){put('game',{id:g.id,mode:g.mode,o:g.o,players:g.players,darts:g.darts,start:g.start,end:g.end,winner:g.winner,...(g.t?{t:g.t}:{}),...(g.e?{e:g.e}:{})})}
 
 /* ---------- vienti ja tuonti ---------- */
 const inArtifact=()=>!!(window.claude&&window.claude.use);
@@ -1469,9 +1486,10 @@ function famNote(){
   if(!fam)return;const n=Object.keys(outb).length;
   syncNote(famErr||(!fam.joined?'Yhdistetään perheeseen…':n?`Perhe: ${n===1?'1 muutos odottaa':n+' muutosta odottaa'} lähetystä`:famSrv.players&&famSrv.games?'Perhe: tallennettu':'Perhe: odotetaan yhteyttä'));
 }
+const fbMods=()=>Promise.all(['app','auth','firestore'].map(m=>import(FBV+m+'.js')));
 function fbInit(){
   return fbLoad||(fbLoad=(async()=>{
-    const[a,u,f]=await Promise.all(['app','auth','firestore'].map(m=>import(FBV+m+'.js')));
+    const[a,u,f]=await fbMods();
     const app=a.initializeApp(FBC),auth=u.getAuth(app);
     await auth.authStateReady();if(!auth.currentUser)await u.signInAnonymously(auth);
     return FB={f,db:f.getFirestore(app)};
@@ -1508,7 +1526,7 @@ function famApply(){
     const local=JSON.stringify(D);D=overlay();fam.joined=true;saveFam();
     const r=importData(local),m=r.map||{};
     [S.game,S.resume].forEach(g=>g&&g.players.forEach(p=>{if(m[p.id])p.id=m[p.id]}));if(S.tour){S.tour.pl.forEach(p=>{if(m[p.id])p.id=m[p.id]});saveTour()}if(S.game&&!S.st?.over)LS.set('darts.cur',S.game);
-    S.sel.forEach(s=>{if(m[s.id])s.id=m[s.id]});savePrefs();
+    S.sel.forEach(s=>{if(m[s.id])s.id=m[s.id]});if(m[ER.me]){ER.me=m[ER.me];saveER()}savePrefs();
   }else D=overlay();
   persist();famNote();
   if(JSON.stringify(D)!==before&&S.view!=='game'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''))render();
@@ -1551,10 +1569,10 @@ const dlgBox=(h,b)=>`<div class="dlg" role="dialog" aria-modal="true" aria-label
 function famDialog(d){
   const er=d.err?`<p class="err">${esc(d.err)}</p>`:'',no='<button class="btn" data-act="x">Peruuta</button>';
   if(d.t==='fam'&&fam)return dlgBox('Liitä laite perheeseen',`${er}<div class="chips"><button class="chip" data-act="famwho" data-v="" aria-pressed="${!d.own}">Lapsen tai muun laite</button><button class="chip" data-act="famwho" data-v="1" aria-pressed="${!!d.own}">Oma toinen laite</button></div>
-    <p class="sm">${d.own?'Tällä linkillä liitetty laite saa poistaa pelejä ja pelaajia ja vaihtaa perhekoodin.':'Tällä linkillä liitetty laite näkee ja tallentaa kaiken, mutta siinä ei ole poistonappeja.'} Lue koodi toisen laitteen kameralla tai lähetä linkki.</p><div id="qr"></div>
-    <label for="famurl" class="vh">Liittämislinkki</label><input id="famurl" readonly value="${esc(famLink(d.own))}"><p class="sm"><b>iPhone:</b> lisää sovellus ensin Koti-valikkoon, avaa se sieltä ja liitä linkki kohtaan Asetukset, Liitä perheeseen.</p><p class="mute sm">Linkki on kuin avain: jaa se vain perheelle.</p>
-    <div class="row"><button class="btn pri" data-act="famcopy">${d.ok?'Linkki kopioitu':'Kopioi linkki'}</button><button class="btn" data-act="x">Sulje</button></div>`);
-  if(d.t==='join')return dlgBox('Liitä laite perheeseen',`${er}${fam?'<p class="err">Laite on jo perheessä. Se siirtyy uuteen perheeseen, ja sen tiedot kopioidaan sinne.</p>':''}<p>Tämän laitteen pelaajat ja pelit yhdistetään perheen tietoihin. Samannimiset pelaajat yhdistyvät yhdeksi.</p>${d.code?'':'<label for="joinin">Liittämislinkki tai perhekoodi</label><input id="joinin" autocomplete="off" autocapitalize="off" spellcheck="false">'}<div class="row"><button class="btn pri" data-act="joinok">Liitä laite</button>${no}</div>`);
+    <p class="sm">${d.own?'Tällä linkillä liitetty laite saa poistaa pelejä ja pelaajia ja vaihtaa perhekoodin.':'Tällä linkillä liitetty laite näkee ja tallentaa kaiken, mutta siinä ei ole poistonappeja.'} ${d.k?`Kirjoita koodi toisessa laitteessa kohtaan Asetukset, Liitä perheeseen.</p><div class="kood" aria-label="Perheen lyhyt koodi">${kNay(d.k)}</div><p class="mute sm">Koodi on voimassa tunnin. Kerro se vain perheelle.</p>`:`Lue koodi toisen laitteen kameralla tai lähetä linkki.</p><div id="qr"></div>
+    <label for="famurl" class="vh">Liittämislinkki</label><input id="famurl" readonly value="${esc(famLink(d.own))}"><p class="sm"><b>iPhone:</b> lisää sovellus ensin Koti-valikkoon, avaa se sieltä ja liitä lyhyellä koodilla.</p><p class="mute sm">Linkki on kuin avain: jaa se vain perheelle.</p>`}
+    <div class="row">${d.k?`<button class="btn" data-act="famwho" data-v="${d.own?1:''}">Näytä linkki</button>`:`<button class="btn pri" data-act="famkoodi" ${d.kb?'disabled':''}>${d.kb?'Haetaan koodia…':'Näytä lyhyt koodi'}</button><button class="btn" data-act="famcopy">${d.ok?'Linkki kopioitu':'Kopioi linkki'}</button>`}<button class="btn" data-act="x">Sulje</button></div>`);
+  if(d.t==='join')return dlgBox('Liitä laite perheeseen',`${er}${fam?'<p class="err">Laite on jo perheessä. Se siirtyy uuteen perheeseen, ja sen tiedot kopioidaan sinne.</p>':''}<p>Tämän laitteen pelaajat ja pelit yhdistetään perheen tietoihin. Samannimiset pelaajat yhdistyvät yhdeksi.</p>${d.code?'':`<label for="joinin">Lyhyt koodi tai liittämislinkki</label><input id="joinin" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(d.v||'')}"><p class="mute sm">Koodin saat perheen luojan laitteelta: Asetukset, Liitä uusi laite, Näytä lyhyt koodi.</p>`}<div class="row"><button class="btn pri" data-act="joinok" ${d.busy?'disabled':''}>${d.busy?'Liitetään…':'Liitä laite'}</button>${no}</div>`);
   if(d.t==='rot')return dlgBox('Vaihdetaanko perhekoodi?',d.busy?'<p>Vaihdetaan koodia. Älä sulje sivua.</p>':`${er}<p>Vanha linkki lakkaa toimimasta, ja kaikki muut laitteet pitää liittää uudelleen uudella linkillä. Tiedot säilyvät.</p><div class="row"><button class="btn pri" data-act="rotok">Vaihda koodi</button>${no}</div>`);
   if(d.t==='leave')return dlgBox('Irrotetaanko tämä laite?',`<p>Nykyiset tiedot jäävät tälle laitteelle, mutta uudet pelit eivät enää yhdisty perheeseen.${fam&&fam.owner?' Jos tämä on ainoa laite, jolla on perhekoodi, kopioi liittämislinkki talteen ennen irrottamista.':''}</p><div class="row"><button class="btn pri" data-act="leaveok">Irrota laite</button>${no}</div>`);
   if(d.t==='moved')return dlgBox('Perhekoodi on vaihdettu','<p>Tämä laite ei ole enää perheessä. Pyydä uusi liittämislinkki, niin tiedot palaavat näkyviin.</p><div class="row"><button class="btn pri" data-act="x">Selvä</button></div>');
@@ -1572,12 +1590,15 @@ function famAct(a,b){
     case'famwho':S.dlg={t:'fam',own:!!b.dataset.v};break;
     case'famcopy':{const t=famLink(S.dlg&&S.dlg.own),sel=()=>{const i=$('#famurl');if(i){i.focus();i.select()}};
       try{navigator.clipboard.writeText(t).then(()=>{if(S.dlg&&S.dlg.t==='fam'){S.dlg={...S.dlg,ok:true};render()}},sel)}catch(e){sel()}return}
+    case'famkoodi':famKoodi();return;
     case'famjoin':S.dlg={t:'join'};break;
     case'joinok':{const j=S.dlg&&S.dlg.code?S.dlg:parseJoin($('#joinin')?.value);
-      if(!j){S.dlg={t:'join',err:'Linkki ei kelpaa. Kopioi se kokonaan perheen luojan laitteelta.'};break}
-      if(!fam||fam.code!==j.code)famSet(j.code,j.owner);else if(j.owner){fam.owner=true;saveFam()}S.dlg=null;S.view=S.game?S.view:'stats';break}
+      const t=$('#joinin')?.value||'',k=siisti(t);
+      if(!j&&KOODI.test(k)){famHae(k);return}
+      if(!j){S.dlg={t:'join',v:t.trim().slice(0,200),err:'Koodi tai linkki ei kelpaa. Lyhyessä koodissa on kahdeksan merkkiä, ja linkki pitää kopioida kokonaan.'};break}
+      famLiita(j);break}
     case'famrot':S.dlg={t:'rot'};break;
-    case'rotok':famRotate();return;
+    case'rotok':famKPois();famRotate();return;
     case'famleave':S.dlg={t:'leave'};break;
     case'leaveok':famStop();fam=null;outb={};saveFam();saveOut();S.dlg=null;syncNote('Tallennus: tämä laite');break;
   }
@@ -2046,7 +2067,7 @@ function voHeard(alts){
   if(legPending()||st.over){
     if(p.next&&!st.over){VO.msg='Seuraava legi.';act('ack',{dataset:{}})}
     else voMsg(st.over?'Peli on päättynyt.':'Sano ”seuraava legi” tai ”peru”.');return}
-  if(isBotTurn()){voMsg('Botti heittää. Odota omaa vuoroasi.');return}
+  if(isBotTurn()){voMsg((eWait()?'Kaveri':'Botti')+' heittää. Odota omaa vuoroasi.');return}
   const ds=p.darts||[],left=3-st.turn.length;
   if(ds.length>left){voMsg(`Kuulin ${ds.map(lab).join(' ')}, mutta vuorossa on jäljellä ${left===1?'1 tikka':left+' tikkaa'}.`);return}
   if(p.carry){VO.carry=p.carry;VO.carryAt=Date.now();if(!ds.length){voMsg((p.carry===3?'Tripla':p.carry===2?'Tupla':'Sinkku')+'… sano numero.');return}}
@@ -2312,7 +2333,7 @@ function vHome(){
   ${R?heroBox('Peli kesken',esc(modeName(R)),[R.t&&tourOf(R)?'Turnaus, '+esc(R.t.n):'',modeSub(R)].filter(Boolean).join('<br>'),R.players,`<div class="two"><button class="cta" data-act="resume">${PLAY}Jatka peliä</button><button class="btn" data-act="drop">Hylkää</button></div>`)
     :on?heroBox('Turnaus kesken',tn.lab,`${Z.done}/${Z.n} ottelua pelattu`,tn.P.map(i=>T.pl[i]),`<div class="two"><button class="cta" data-act="to-open">${ico('cup')}Jatka turnausta</button></div>`)
     :heroBox(S.last?'Pelaa uudestaan':'Pikapeli',esc(oName(L.o)),[oSub(L.o),S.last&&L.pl.length>1?esc(L.pl[0].name)+' aloittaa':''].filter(Boolean).join('<br>'),L.pl,`<button class="cta" data-act="again">${PLAY}Aloita</button>`)}
-  <h2 class="sec">Uusi peli</h2><div class="modes">${MSEL.map(([k,n])=>`<button data-act="mode" data-v="${k}"><svg viewBox="0 0 40 40" aria-hidden="true">${MICO[k]}</svg>${n}</button>`).join('')}</div>${on?'':`<button class="tbar" data-act="to-open">${ico('cup')}<b>Turnaus</b><small>${!T?'3–8 pelaajaa':T.end?tName(T,Z.F.w)+' voitti':`${Z.done}/${Z.n} ottelua pelattu`}</small></button>`}</div></div>`;
+  <h2 class="sec">Uusi peli</h2><div class="modes">${MSEL.map(([k,n])=>`<button data-act="mode" data-v="${k}"><svg viewBox="0 0 40 40" aria-hidden="true">${MICO[k]}</svg>${n}</button>`).join('')}</div>${on&&!canEta()?'':`<div class="tb2${on||!canEta()?' one':''}">`}${on?'':`<button class="tbar" data-act="to-open">${ico('cup')}<b>Turnaus</b><small>${!T?'3–8 pelaajaa':T.end?tName(T,Z.F.w)+' voitti':`${Z.done}/${Z.n} ottelua pelattu`}</small></button>`}${canEta()?`<button class="tbar net" data-act="e-open">${ico('net')}<b>Etäpeli</b><small>${eTila()}</small></button>`:''}${on&&!canEta()?'':'</div>'}</div></div>`;
 }
 /* ---------- uusi peli ---------- */
 /* Pelaajalista: sama uudessa pelissä ja turnauksessa. Arvottavassa turnauksessa järjestyksellä ei ole väliä. */
@@ -2324,14 +2345,19 @@ function pSub(p,i,o=S.o){
   if(p.guest)return'Ei tilastoja';
   const a=lvl(p.id);return a==null?'Ei vielä X01-pelejä':'Keskiarvo '+f1(a);
 }
-function vSetup(){
-  const o=S.o,sel=selList(),c=gcol(sel),ok=sel.length&&!(o.mode==='kil'&&sel.length<2);
+/* Pelin säännöt valittavaksi. e = etäpeli, jossa ei ole tasoitusta. */
+function setRules(o,e){
+  const sel=e?[]:selList();
   const op=(l,x)=>`<div class="opt"><span>${l}</span><div class="chips">${x}</div></div>`,yn=(a,v)=>chip(a,'false',!!v,'Ei')+chip(a,'true',!!v,a==='hc'?'Automaattinen':'Kyllä');
-  const legs=op('Legejä voittoon',[1,2,3,5].map(v=>chip('legs',v,o.legs,v)).join(''));S._hs=o.mode==='x01'&&o.hc?hcStarts(sel,o.start):[];
-  const rules=o.mode==='x01'?op('Pisteet',[301,501,701].map(v=>chip('start',v,o.start,v)).join(''))+legs+op('Lopetus',chip('out','double',o.out,'Tupla')+chip('out','master',o.out,'Tupla/tripla')+chip('out','single',o.out,'Vapaa'))+op('Aloitus tuplalla',yn('din',o.din))+op('Tasoitus',yn('hc',o.hc))+(o.hc?'<p class="mute sm">Heikompi pelaaja aloittaa pienemmästä pistemäärästä keskiarvojen suhteessa, joten kaikki tarvitsevat suunnilleen yhtä monta tikkaa. Keskiarvo lasketaan 10 viimeisimmästä X01-pelistä.</p>':'')
+  const legs=op('Legejä voittoon',[1,2,3,5].map(v=>chip('legs',v,o.legs,v)).join(''));if(!e)S._hs=o.mode==='x01'&&o.hc?hcStarts(sel,o.start):[];
+  return o.mode==='x01'?op('Pisteet',[301,501,701].map(v=>chip('start',v,o.start,v)).join(''))+legs+op('Lopetus',chip('out','double',o.out,'Tupla')+chip('out','master',o.out,'Tupla/tripla')+chip('out','single',o.out,'Vapaa'))+op('Aloitus tuplalla',yn('din',o.din))+(e?'':op('Tasoitus',yn('hc',o.hc)))+(o.hc&&!e?'<p class="mute sm">Heikompi pelaaja aloittaa pienemmästä pistemäärästä keskiarvojen suhteessa, joten kaikki tarvitsevat suunnilleen yhtä monta tikkaa. Keskiarvo lasketaan 10 viimeisimmästä X01-pelistä.</p>':'')
     :o.mode==='cricket'?op('Pisteytys',chip('cut','false',o.cut,'Normaali')+chip('cut','true',o.cut,'Cut-throat'))+legs+(o.cut?'<p class="mute sm">Cut-throatissa pisteet menevät vastustajille ja pienin pistemäärä voittaa.</p>':'')
     :o.mode==='co'?op('Lopetukset',Object.keys(CO_RANGES).map(k=>chip('range',k,o.range||'2-170',k.replace('-','–'))).join(''))+op('Kierroksia',[10,20,30].map(v=>chip('rounds',v,o.rounds||10,v)).join(''))
     :o.mode==='sh'?op('Numerot',chip('rounds',7,o.rounds===20?20:7,'1–7')+chip('rounds',20,o.rounds===20?20:7,'1–20')):isR(o.mode)||o.mode==='kil'?'':legs;
+}
+function vSetup(){
+  const o=S.o,sel=selList(),c=gcol(sel),ok=sel.length&&!(o.mode==='kil'&&sel.length<2);
+  const rules=setRules(o);
   return`<div class="wrap setup">${ab(MSEL.find(m=>m[0]===o.mode)[1],{back:'home'})}<p class="lead">${MODEDESC[o.mode].replace(/^Bob's 27: a/,'A')}</p>
   <div class="c2"><div><h2>Pelaajat</h2>${plList(sel,c,pSub)}${o.mode==='kil'&&sel.length<2?'<p class="mute sm">Killer vaatii vähintään kaksi pelaajaa.</p>':''}</div>
   ${rules?`<div><h2>Säännöt</h2><div class="grp">${rules}</div></div>`:''}</div>
@@ -2374,6 +2400,7 @@ const PCOL=[['#c42b27','#ff8278','#b30c0e','#520104'],['#1d63c4','#9bd0fb','#165
 /* ---------- kuvakkeet, pelaajien värit ja yhteiset osat ---------- */
 const ICO={peli:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/>',til:'<path d="M5 20v-7M12 20V4M19 20v-11"/>',val:'<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/>',
   set:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>',back:'<path d="M15 5l-7 7 7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',grip:'<path d="M5 9h14M5 15h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',ok:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',
+  net:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.500 3.800 5.600 3.800 9s-.8 6.500-3.800 9c-3-2.500-3.800-5.600-3.800-9s.8-6.500 3.800-9z"/>',bell:'<path d="M6 17v-6a6 6 0 0 1 12 0v6l2 1.500H4zM10 21.500h4"/>',
   undo:'<path d="M9 6L4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',more:'<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="4"/>',pad:'<path d="M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01" stroke-width="4"/>',
   ohi:'<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',stop:'<path d="M14 4H5v16h9M10 12h11M17 8l4 4-4 4"/>',share:'<path d="M12 15V4M8 7l4-4 4 4M5 12v8h14v-8"/>',cup:'<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1.500 5 4 5M16 6h4c0 3-1.500 5-4 5M12 14v4M8 20h8"/>',
   pen:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',bin:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>',bot:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9.500 13h.01M14.500 13h.01" stroke-width="2.600"/>',gho:'<path d="M5 20V11a7 7 0 0 1 14 0v9l-2.500-2-2.250 2L12 18l-2.250 2-2.250-2z"/><path d="M9.700 11h.01M14.300 11h.01" stroke-width="2.800"/>',flag:'<path d="M6 21V4h12l-3 4 3 4H6"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',warn:'<path d="M12 5v9M12 18.500h.01" stroke-width="2.800"/>'};
@@ -2423,6 +2450,7 @@ function goBack(){
   if(S.dlg){if(S.dlg.busy)return render();act(S.dlg.t==='share'?'shclose':'x',{dataset:{}});return}
   if(S.view==='game'){if(fixOn())fixEnd();else if(!legPending())S.dlg={t:'menu'}}
   else if(S.view==='set')S.view=S.from||'home';
+  else if(S.view==='eset')S.view='eta';else if(S.view==='eta')S.view='home';
   else S.view=S.view!=='setup'&&S.game?'game':'home';
   render();
 }
@@ -2483,7 +2511,7 @@ function lastLine(g,st){
    (-1 = ei vielä valittu), p: pelaaja, prev: jo päättynyt vuoro, win: vuoro voitti legin, tot: vuoro on yksi pistemäärä,
    add: korjaus jatkoi vuoroa, joten siitä puuttuu tikka}. Peli muuttuu vasta, kun korjaus on kokonainen. */
 let FXN=0;
-const isHum=(g,i)=>!!g.players[i]&&g.players[i].bot==null;
+const isHum=(g,i)=>!!g.players[i]&&g.players[i].bot==null&&!(eOn(g)&&i!==g.e.me);
 const fixOn=()=>{const f=S.fix,g=S.game;return f&&g&&S.view==='game'&&f.g===g.id&&f.n===g.darts.length?f:null};
 /* Tila juuri ennen korjattavaa tikkaa: näppäimistö ja tarkistukset toimivat kuin tikka heitettäisiin nyt. */
 const fixSt=(g,f)=>replay({...g,darts:[...g.darts.slice(0,f.a),...f.T.slice(0,Math.max(0,f.i))]});
@@ -2516,6 +2544,7 @@ function fixPut(d){
   const g=S.game,f=fixOn();if(!f||f.i<0)return;
   const T=[...f.T];if(d)T[f.i]=d;else T.splice(f.i,1);const q=fixCalc(g,f,T);S.mod=1;S.tv='';
   if(q.more){S.fix={...f,T,i:T.length,add:true};if(TAP)buzz('dart');render();return}
+  if(q.cut&&eOn(g)){fixEnd();render();note('Korjaus muuttaisi heittovuoroja kaverin jo heitettyä, joten sitä ei voi tehdä etäpelissä.');return}
   if(q.cut){S.dlg={t:'fixq',q};render();return}
   fixDone(g,f,q);
 }
@@ -2527,9 +2556,9 @@ function fixDone(g,f,q){
   const e=q.open&&!f.prev||q.open?document.querySelectorAll('.slots .slot')[Math.min(f.i,q.k-1)]:document.querySelector('.turn .last');
   e?.animate?.([{backgroundColor:'rgba(255,255,255,.55)'},{}],{duration:700,easing:'ease-out'});
 }
-function note(t){
+function note(t,ic='pen'){
   document.querySelector('.toast')?.remove();const e=document.createElement('div');e.className='toast nt';e.setAttribute('role','status');
-  e.innerHTML=`${ico('pen')}<p>${esc(t)}</p>`;document.body.append(e);setTimeout(()=>e.remove(),5000);
+  e.innerHTML=`${ico(ic)}<p>${esc(t)}</p>`;document.body.append(e);setTimeout(()=>e.remove(),5000);
 }
 function fixAct(a,b){
   const g=S.game,f=fixOn(),i=b.dataset.i==null?-1:+b.dataset.i;if(!g||S.view!=='game')return;
@@ -2557,7 +2586,7 @@ function fixPanel(g,f){
   <div class="slots">${slots}<div class="sum"${f.tot?' hidden':''}>${vals?`<small>Vuoro</small><b>${T.reduce((a,d)=>a+val(d),0)}</b>`:''}</div></div>
   <div class="lop"><div class="co">${h}</div></div></div>`;
 }function turnPanel(g,st){
-  if(st.over)return`<div class="turn end"><div class="who1">${endTxt(g,st)}</div><p class="mute">Voit katsoa yhteenvedon tai perua viimeisen tikan.</p><div class="row"><button class="btn lt" data-act="summary">Näytä yhteenveto</button></div></div>`;
+  if(st.over)return`<div class="turn end"><div class="who1">${endTxt(g,st)}</div><p class="mute">${eUndo(g,st)?'Voit katsoa yhteenvedon tai perua viimeisen tikan.':'Voit katsoa yhteenvedon.'}</p><div class="row"><button class="btn lt" data-act="summary">Näytä yhteenveto</button></div></div>`;
   const p=g.players[st.cur],t=st.turn;
   let lbl,main,tot=0,hint='';
   if(g.mode==='x01'){
@@ -2583,10 +2612,10 @@ function fixPanel(g,f){
     hint=co?route('Reitti',co):`<span class="mute">${s.k==='score'?(trGoal(s)||'Tavoittele korkeaa keskiarvoa'):`${q.h}/${s.k==='out'?q.n:q.d} · ${trGoal(s)||'osuta mahdollisimman monta'}`}</span>`;
   }else if(g.mode==='cricket'){lbl='Pisteet';main=st.pts[st.cur];tot=t.length?st.tMk:0}
   else{lbl='Kohde';const tg=st.tg[st.cur];main=tg===25?'Bull':tg;tot=t.length?st.tH:0}
-  const tt=inp()==='total'&&p.bot==null;let ti;
+  const tt=inp()==='total'&&isHum(g,st.cur);let ti;
   if(tt&&S.tv){ti=totInfo(g,totBase(st));hint=ti.err?`<span class="warn">${ti.err}</span>`:ti.tr?'<span class="mute">Paina Kirjaa</span>':ti.bust?'<span class="warn">Yli, pisteet eivät muutu</span>':ti.left?`<span class="mute">Jää</span><b>${ti.left}</b>`:'<span class="mute">Peli poikki!</span>'}
   const tv=tt&&(!t.length||S.tv);
-  const slots=tv?`<div class="slot tv${S.tv?'':' e'}" aria-label="Vuoron pisteet">${S.tv||'Syötä vuoron pisteet'}</div>`:[0,1,2].map(i=>t[i]?p.bot!=null?`<div class="slot ${slotCl(t[i])}">${lab(t[i])}</div>`:`<button class="slot ${slotCl(t[i])}" data-act="fix" data-i="${i}" aria-label="Korjaa ${i+1}. tikka, ${lab(t[i])}">${lab(t[i])}</button>`:`<div class="slot e${i===t.length?' nx':''}" aria-label="Tikka ${i+1}">${DARTI}</div>`).join('');
+  const slots=tv?`<div class="slot tv${S.tv?'':' e'}" aria-label="Vuoron pisteet">${S.tv||'Syötä vuoron pisteet'}</div>`:[0,1,2].map(i=>t[i]?!isHum(g,st.cur)?`<div class="slot ${slotCl(t[i])}">${lab(t[i])}</div>`:`<button class="slot ${slotCl(t[i])}" data-act="fix" data-i="${i}" aria-label="Korjaa ${i+1}. tikka, ${lab(t[i])}">${lab(t[i])}</button>`:`<div class="slot e${i===t.length?' nx':''}" aria-label="Tikka ${i+1}">${DARTI}</div>`).join('');
   if(p.bot!=null)hint=`<span class="mute">${p.bot==='h'?'Haamu':'Botti'} heittää…</span>`+hint;
   return`<div class="turn" aria-live="polite"><div class="lbl">${lbl}</div><div class="rem">${main}</div>
   <div class="slots">${slots}<div class="sum"${tv?' hidden':''}><small>${g.mode==='kil'?'Elämiä':isR(g.mode)?'Pisteet':g.mode==='x01'||g.mode==='co'||g.mode==='tr'&&/^(score|out)$/.test(g.o.steps[st.step].k)?'Vuoro':g.mode==='cricket'?'Merk.':'Osumat'}</small><b>${tot}</b></div></div>
@@ -2648,14 +2677,14 @@ function vGame(){
   /* Korjauksen aikana kortit näyttävät pelin oikean tilanteen, mutta korostavat korjattavan pelaajan. */
   const cs=f?{...rl,cur:f.p,turn:[],ld:rl.ld.map((n,i)=>n+(i===rl.cur?rl.turn.length:0))}:st;
   const pn=f?pins(f.T,f.prev):st.turn.length?pins(st.turn):st.last?pins(st.last.darts,true):'';
-  const im=inp();totBase(st);
+  const im=inp(),ew=!f&&eWait();totBase(st);
   const pad=im==='total'?totpad():im==='keys'?keypad():board('board',pn),tf=im==='total'&&!st.turn.length,np=g.players.length;
   const b=(a,i,t,x='')=>`<button data-act="${a}" ${x}>${ico(i)}${t}</button>`;
   return`<div class="wrap game m-${g.mode}" style="${pcol(g,st.over&&st.winner>=0?st.winner:st.cur)}">
   <section class="pl" aria-label="Pelaajat">${g.mode==='tr'?trPanel(g,cs):g.mode==='cricket'?crTable(g,cs):`<div class="cards n${np}${np>4?' two':''}" style="--n:${np>4?Math.ceil(np/2):np}">${g.players.map((_,i)=>card(g,cs,i)).join('')}</div>`}</section>
   <section class="tu">${f?fixPanel(g,f):turnPanel(g,st)}${vTalk(st)}</section>
-  <section class="in"${f&&f.i<0?' inert':''}>${st.over?'':pad}</section>
-  <section class="ct"><div class="ctrl">${f?b('fixx','undo','Peruuta')+(im==='board'?b('miss','ohi','Ohi'):'')+(fixCanDel(g,f)?b('fixdel','bin','Poista tikka'):'')+(f.tot?'':b('inputt','pad','Syöttö')):b('undo','undo','Peru',g.darts.length?'':'disabled')}${f||st.over||tf?'':(im!=='board'?'':b('miss','ohi','Ohi'))+`<button class="end" data-act="endturn">${ico('ok')}Vuoro valmis</button>`}${f||st.over?'':b('inputt','pad','Syöttö')}<button data-act="menu">${wlCan()?wlIcon():''}${ico('menu')}Valikko</button></div>
+  <section class="in"${f&&f.i<0?' inert':''}>${st.over?'':ew?pad.replace(/^<(\w+)/,'<$1 inert')+eEw():pad}</section>
+  <section class="ct"><div class="ctrl">${f?b('fixx','undo','Peruuta')+(im==='board'?b('miss','ohi','Ohi'):'')+(fixCanDel(g,f)?b('fixdel','bin','Poista tikka'):'')+(f.tot?'':b('inputt','pad','Syöttö')):b('undo','undo','Peru',eUndo(g,st)?'':'disabled')}${f||st.over||tf?'':(im!=='board'?'':b('miss','ohi','Ohi',ew?'disabled':''))+`<button class="end" data-act="endturn" ${ew?'disabled':''}>${ico('ok')}Vuoro valmis</button>`}${f||st.over?'':b('inputt','pad','Syöttö')}<button data-act="menu">${wlCan()?wlIcon():''}${ico('menu')}Valikko</button></div>
     ${CAM.on?`<div class="camsm">${CAM.u.filter(u=>u.on).map(u=>`<canvas class="camc" id="camc${u.i}" aria-label="Kameran ${u.i+1} kuva"></canvas>`).join('')}<div><p id="camst" class="mute sm" aria-live="polite">${esc(CAM.status)}</p>${CAM.cfg.use?'':'<p class="mute sm">Kamera ei syötä peliin (asetus pois).</p>'}</div></div>`:''}
   </section></div>`;
 }
@@ -2717,7 +2746,7 @@ function summary(g,st){
   if(g.mode==='tr')return trSummary(g,st);
   const i=g.players.length<2?0:st.winner,T=tourOf(g);
   return`<div class="dlg eos" role="dialog" aria-modal="true" aria-labelledby="dh">${winHead(g,i,endTxt(g,st),`${T?'Turnaus, '+esc(g.t.n):esc(modeName(g))}${g.players.some(p=>!p.guest)?' · tallennettu':''}`,1)}${goalNews(g)}${achNews(g)}${resTbl(g,st)}
-  <div class="row r3">${T?`<button class="btn pri" data-act="to-next">${T.end?'Palkintojenjako':'Jatka turnausta'}</button>`:`<button class="btn pri" data-act="rematch">${g.players.length>1?'Uusintaottelu':'Pelaa uudestaan'}</button><button class="btn" data-act="newgame">Uusi peli</button>`}<button class="btn" data-act="share" data-id="${esc(g.id)}" data-back="summary" aria-label="Jaa tuloskortti">${ico('share')}Jaa</button><button class="btn" data-act="undo" aria-label="Peru viimeinen tikka">Peru tikka</button></div></div>`;
+  <div class="row r3">${T?`<button class="btn pri" data-act="to-next">${T.end?'Palkintojenjako':'Jatka turnausta'}</button>`:`<button class="btn pri" data-act="rematch">${g.players.length>1?'Uusintaottelu':'Pelaa uudestaan'}</button><button class="btn" data-act="newgame">${eOn(g)?'Valmis':'Uusi peli'}</button>`}<button class="btn" data-act="share" data-id="${esc(g.id)}" data-back="summary" aria-label="Jaa tuloskortti">${ico('share')}Jaa</button>${eUndo(g,st)?'<button class="btn" data-act="undo" aria-label="Peru viimeinen tikka">Peru tikka</button>':''}</div></div>`;
 }
 function legDlg(g,st){
   const r=st.last,p=g.players[r.p];
@@ -2741,11 +2770,12 @@ function dialog(){
   if(d.t==='share')return shareDlg(d);
   if(d.t==='addp')return addpDlg();
   if(d.t==='pm')return pmDlg(d);
+  if(d.t.startsWith('e-'))return eDlg(d);
   if(d.t==='gm')return gmDlg(d);
   if(d.t==='fixq')return fixDlg(d);
   if(d.t==='ach')return achDlg(d);
   if(d.t==='achs')return achsDlg(d);
-  if(d.t==='drop')return dlgBox('Hylätäänkö peli?','<p>Keskeneräistä peliä ei tallenneta tilastoihin.</p><div class="row"><button class="btn pri" data-act="dropok">Hylkää peli</button><button class="btn" data-act="x">Peruuta</button></div>');
+  if(d.t==='drop')return dlgBox('Hylätäänkö peli?','<p>'+(eOn(S.resume)?'Peli päättyy myös kaverilta, eikä sitä tallenneta tilastoihin.':'Keskeneräistä peliä ei tallenneta tilastoihin.')+'</p><div class="row"><button class="btn pri" data-act="dropok">Hylkää peli</button><button class="btn" data-act="x">Peruuta</button></div>');
   if(d.t==='goal')return goalDlg(d);
   if(d.t==='trbusy')return dlgBox('Peli on kesken',`<p>Aloittamasi peli tai harjoitus on vielä kesken. Jos aloitat uuden, kesken jäänyt hylätään.</p><div class="row"><button class="btn pri" data-act="trforce">Hylkää ja aloita</button><button class="btn" data-act="${S.game?'nav-play':'resume'}">Jatka kesken olevaa</button><button class="btn" data-act="x">Peruuta</button></div>`);
   if(d.t==='quit'&&g&&g.mode==='tr')return dlgBox('Lopetetaanko harjoitus?',`<p>Voit tallentaa tähän asti heitetyt vaiheet harjoitushistoriaan tai hylätä harjoituksen.</p><div class="row"><button class="btn pri" data-act="trstop" ${g.darts.length>=3?'':'disabled'}>Tallenna ja lopeta</button><button class="btn" data-act="quitok">Hylkää</button><button class="btn" data-act="x">Jatka harjoitusta</button></div>`);
@@ -3367,19 +3397,20 @@ function coAct(a,b){
 }
 
 let lastDlg='',lastV='';
-const VORD={home:0,setup:1,set:1,tset:1,tour:1.5,game:2};
+const VORD={home:0,setup:1,set:1,tset:1,eta:1,tour:1.5,eset:1.5,game:2};
 function render(){
   holdOff();
   if(VO.on&&S.view!=='game'){VO.msg='';voOff()}
   if(S.view==='game'&&!S.game||S.view==='tour'&&!S.tour)S.view='home';
   if(S.fix&&!fixOn())fixEnd();
+  if(S.view==='home')eUnpark();
   const v=S.view,chg=v!==lastV,A=$('#app'),O=$('#ov'),sc=[...document.querySelectorAll('.who,.scr')].map(e=>e.scrollLeft),ds=$('#ov .dlg')?.scrollTop||0;
   const tab=v==='stats'?'nav-stats':v==='cam'?'nav-cam':v==='coach'?'nav-coach':'nav-play';
   document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.act===tab?'page':'false'));
-  A.innerHTML=v==='stats'?vStats():v==='cam'?vCam():v==='coach'?vCoach():v==='game'?vGame():v==='setup'?vSetup():v==='set'?vSet():v==='tset'?vTset():v==='tour'?vTour():vHome();
+  A.innerHTML=v==='stats'?vStats():v==='cam'?vCam():v==='coach'?vCoach():v==='game'?vGame():v==='setup'?vSetup():v==='set'?vSet():v==='tset'?vTset():v==='tour'?vTour():v==='eta'?vEta():v==='eset'?vEset():vHome();
   /* Siirtymä vain näkymän vaihtuessa: syvemmälle oikealta, takaisin vasemmalta, välilehdet häivyttäen. */
   A.className=!chg||!lastV?'':VORD[v]!=null&&VORD[lastV]!=null?VORD[v]>VORD[lastV]?'v-fwd':'v-back':'v-tab';
-  document.body.classList.toggle('ing',v==='game');document.body.classList.toggle('sub',/^(setup|set|tset|tour)$/.test(v));
+  document.body.classList.toggle('ing',v==='game');document.body.classList.toggle('sub',/^(setup|set|tset|tour|eta|eset)$/.test(v));
   if(chg)scrollTo(0,0);else document.querySelectorAll('.who,.scr').forEach((e,i)=>{if(sc[i])e.scrollLeft=sc[i]});
   const ov=dialog();O.innerHTML=ov;O.className=ov&&!lastDlg?'op':'';
   if(ov){const x=$('#ov .dlg'),h=t=>(/<h2 id="dh">(.*?)<\/h2>/.exec(t)||[])[1];
@@ -3390,7 +3421,7 @@ function render(){
   if(S.dlg&&S.dlg.t==='share')shMake();
   wlSync();
   applyLift();backSync();
-  botTick();firstTick();tdTick();confRun();
+  botTick();firstTick();tdTick();confRun();etTidy();
 }
 /* Tehoste juuri päättyneestä vuorosta: 180 ja vähintään sadan lopetus. */
 function fxTurn(g,st){
@@ -3414,9 +3445,9 @@ function fullToggle(){
 document.addEventListener('fullscreenchange',fullChanged);
 
 /* ---------- toiminnot ---------- */
-function afterChange(speak){
+function afterChange(speak,net){
   S.tv='';
-  const g=S.game,st=replay(g);S.st=st;
+  const g=S.game,st=replay(g);S.st=st;if(!net&&eOn(g))ePush(g);
   if(st.over){g.end=Date.now();g.winner=st.winner;saveGame(g);tourRec(g,st);LS.set('darts.cur',null);g.players.forEach(p=>{if(p.bot==null&&!p.guest)try{checkGoals(p.id)}catch(e){}})}
   else LS.set('darts.cur',g);
   if(speak){announce(g,st);fxTurn(g,st);if(TAP)buzzTurn(g,st)}
@@ -3445,7 +3476,8 @@ function act(a,b){
   if(/^(nav-coach|cper|cmet|ctab|cmin|cheat|goal(n|k|set|rm)|tr(go|mode|force|skip|stop|done))$/.test(a)){coAct(a,b);return}
   if(a.startsWith('fix')){fixAct(a,b);return}
   if(a.startsWith('to-')){tourAct(a.slice(3),b);return}
-  const v=b.dataset.v,o=S.o;
+  if(a.startsWith('e-')){eAct(a.slice(2),b);return}
+  const v=b.dataset.v,o=S.view==='eset'?ER.o:S.o;
   switch(a){
     case'nav-play':S.dlg=null;S.view=S.game?'game':'home';break;
     case'home':S.dlg=null;S.view='home';break;
@@ -3513,15 +3545,15 @@ function act(a,b){
     case'bmiss':bullPut(null);return;
     case'bzoom':S.dlg={...S.dlg,zoom:!S.dlg.zoom};break;
     case'bundo':{const d=S.dlg;if(!d||d.t!=='bull')return;let k=d.log.length-1;while(k>=0&&d.log[k].b)k--;d.log.length=Math.max(0,k);break}
-    case'firstok':{const d=S.dlg,r=d&&firstOrder(d);if(!r)return;if(d.tb)tourTie(d,r);else if(d.tm)tourPlay(d.tm,r);else startGame(r.map(i=>d.pl[i]));break}
+    case'firstok':{const d=S.dlg,r=d&&firstOrder(d);if(!r)return;if(d.e){S.dlg=null;eSay(S.game);break}if(d.tb)tourTie(d,r);else if(d.tm)tourPlay(d.tm,r);else startGame(r.map(i=>d.pl[i]));break}
     case'resume':S.dlg=null;S.game=S.resume;S.resume=null;S.view='game';S.ack=-1;break;
     case'drop':S.dlg={t:'drop'};break;
-    case'dropok':S.dlg=null;S.resume=null;LS.set('darts.cur',null);break;
+    case'dropok':S.dlg=null;if(eOn(S.resume))eLopeta(S.resume);S.resume=null;LS.set('darts.cur',null);break;
     case'key':{let s=+b.dataset.s,m=S.mod;if(b.dataset.m)m=+b.dataset.m;else if(s===50){s=25;m=2}else if(s===25||S.game&&S.game.mode==='atc')m=1;throwDart({s,m});return}
     case'mod':S.mod=S.mod===+v?1:+v;break;
     case'miss':throwDart({s:0,m:0});return;
     case'endturn':{const g=S.game,st=S.st;if(fixOn()||!g||!st||st.over||isBotTurn())return;const k=3-st.turn.length;for(let i=0;i<k;i++)g.darts.push({s:0,m:0});S.mod=1;afterChange(true);return}
-    case'undo':{if(fixOn()){fixEnd();break}const g=S.game;if(!g||!g.darts.length)return;const was=S.st&&S.st.over;
+    case'undo':{if(fixOn()){fixEnd();break}const g=S.game;if(!g||!g.darts.length||eOn(g)&&!eUndo(g,replay(g)))return;const was=S.st&&S.st.over;
       /* Botin tikat perutaan samalla, jotta peruminen palaa ihmisen viimeiseen tikkaan. */
       let k=g.darts.length-1;while(k>=0&&g.darts[k].b)k--;g.darts.length=Math.max(0,k);S.dlg=null;
       if(was){unGoal(g.id);delete g.end;delete g.winner;if(D.games.some(x=>x.id===g.id))del('game',g.id);tourUnrec(g)}
@@ -3529,11 +3561,11 @@ function act(a,b){
     case'ack':S.ack=S.game?S.game.darts.length:-1;break;
     case'summary':S.dlg={t:'summary'};break;
     case'close':S.dlg=null;S.ack=S.game?S.game.darts.length:-1;break;
-    case'rematch':{const g=S.game;if(!g)return;if(g.mode==='tr'){startTr(g.players[0].id,{...g.o,steps:g.o.steps.map(s=>({...s,n:s.n0||s.n}))});break}S.game={id:nid(),mode:g.mode,o:newOpts(g.o),players:g.players.slice(1).concat(g.players.slice(0,1)),darts:[],start:Date.now()};setLast({...S.o,...g.o,mode:g.mode},S.game.players);S.dlg=null;S.ack=-1;S.mod=1;S.tv='';LS.set('darts.cur',S.game);break}
-    case'newgame':S.game=null;S.st=null;S.dlg=null;S.view='home';break;
+    case'rematch':{const g=S.game;if(!g)return;if(eOn(g)){eUusinta(g);return}if(g.mode==='tr'){startTr(g.players[0].id,{...g.o,steps:g.o.steps.map(s=>({...s,n:s.n0||s.n}))});break}S.game={id:nid(),mode:g.mode,o:newOpts(g.o),players:g.players.slice(1).concat(g.players.slice(0,1)),darts:[],start:Date.now()};setLast({...S.o,...g.o,mode:g.mode},S.game.players);S.dlg=null;S.ack=-1;S.mod=1;S.tv='';LS.set('darts.cur',S.game);break}
+    case'newgame':{const e=eOn(S.game);S.game=null;S.st=null;S.dlg=null;S.view=e?'eta':'home';break}
     case'full':S.dlg=null;fullToggle();break;
     case'menu':S.dlg={t:'menu'};break;
-    case'quit':if(S.st&&S.st.over){const t=tourOf(S.game);S.game=null;S.st=null;S.dlg=null;if(t)tourGo();else S.view='home'}else S.dlg={t:'quit'};break;
+    case'quit':if(S.st&&S.st.over){const t=tourOf(S.game),e=eOn(S.game);S.game=null;S.st=null;S.dlg=null;if(t)tourGo();else S.view=e?'eta':'home'}else S.dlg={t:eOn(S.game)?'e-quit':'quit'};break;
     case'quitok':{const t=tourOf(S.game);S.game=null;S.st=null;S.dlg=null;S.view=t?'tour':'home'}LS.set('darts.cur',null);break;
     case'inputt':S.dlg={t:'inp'};break;
     case'tdig':{if(!S.st||S.st.over||isBotTurn()||legPending())return;const n=String(+((S.tv||'')+v));if(+n>180)return;S.tv=n;buzz('dart');break}
@@ -3621,13 +3653,13 @@ document.addEventListener('keydown',e=>{if(HO&&HO.open){holdOff();HSUP=false;if(
 document.addEventListener('click',e=>{if(HSUP){HSUP=false;e.preventDefault();e.stopImmediatePropagation()}},true);
 addEventListener('blur',holdOff);addEventListener('resize',holdOff);
 document.addEventListener('submit',e=>{
-  e.preventDefault();if(e.target.id==='goalf'){goalSave();return}const f=e.target,name=(f.querySelector('input')?.value||'').trim().slice(0,24);
+  e.preventDefault();if(e.target.id==='goalf'){goalSave();return}if(e.target.id.startsWith('e-')){eForm(e.target);return}const f=e.target,name=(f.querySelector('input')?.value||'').trim().slice(0,24);
   if(!name)return;
   if(f.id==='newp'){const old=D.players.find(x=>x.name.trim().toLowerCase()===name.toLowerCase()),p=old||{id:nid(),name,created:Date.now()};if(!old)put('player',p);if(S.sel.length<8&&!S.sel.some(x=>x.id===p.id))S.sel.push({id:p.id});S.dlg=null;savePrefs();render()}
   if(f.id==='renf'){const p=D.players.find(x=>x.id===(S.dlg&&S.dlg.id));if(p)put('player',{...p,name});S.dlg=null;render()}
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&(S.dlg||fixOn()||S.view==='setup'||S.view==='set')){goBack();return}
+  if(e.key==='Escape'&&(S.dlg||fixOn()||/^(setup|set|eta|eset)$/.test(S.view))){goBack();return}
   if(S.view==='game'&&S.game&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&document.activeElement?.tagName!=='INPUT'){e.preventDefault();act('undo',{dataset:{}});return}
   if(S.view==='game'&&S.game&&!S.dlg&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&inp()==='total'){
     if(/^[0-9]$/.test(e.key))act('tdig',{dataset:{v:e.key}});
@@ -3665,6 +3697,449 @@ document.addEventListener('change',e=>{
     f.text().then(t=>importDone(importData(t)),()=>importDone({err:'Tiedostoa ei voitu lukea.'}));return}
   if(e.target.id==='sgr'){S.hm={...(S.hm||{}),sg:+e.target.value};render();$('#sgr')?.focus();return}if(e.target.classList.contains('camdev')){const i=+e.target.dataset.cam;CAM.cfg.u[i].dev=e.target.value;saveCam()}});
 
+/* ---------- etäpeli ----------
+   Kaksi laitetta pelaa samaa peliä Firestoren kautta. Kaverit kirjautuvat Googlella ja liittyvät porukkaan kutsukoodilla.
+   Pelin tiedoissa on kummankin tikat erikseen (da = haastajan, db = haastetun), ja kumpikin laite kirjoittaa vain omansa.
+   Yhteinen tikkalista syntyy, kun tikat jaetaan vuoroille pelin sääntöjen mukaan (eMerge), joten laitteet eivät voi
+   ylikirjoittaa toisiaan. Kirjautuminen on erillään perheen tallennuksesta: kaverit eivät näe perheen tietoja.
+   ER: laitteelle jäävät tiedot {on, uid, me: oma pelaaja, o: viime haasteen säännöt, al: aloittaja, g:{peli:{v,d: omat tikat}}, del:[]}
+   ET: istunnon tila. g.e = {m: pelin tunnus, me: oma paikka pelaajissa}. */
+const EP='porukat/porukka',KOODI=/^[A-Z2-9]{8}$/;
+const lyhyt=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b&31]).join('');
+const siisti=t=>String(t||'').toUpperCase().replace(/[^A-Z0-9]/g,''),kNay=k=>k.slice(0,4)+' '+k.slice(4);
+let ER={on:false,uid:'',me:'',al:-1,g:{},del:[],...LS.get('darts.eta',{})};ER.o={mode:'x01',start:501,out:'double',din:false,cut:false,legs:1,...ER.o};
+const saveER=()=>LS.set('darts.eta',ER);
+const ET={M:null,ld:null,user:undefined,jas:undefined,own:false,jl:null,kut:[],pel:new Map(),live:false,err:'',busy:false,off:[],goff:[],seen:new Set(),bye:new Set(),snd:new Map(),pend:new Map(),uid:'',code:'',luo:false};
+const canEta=()=>/^https?:$/.test(location.protocol)&&!inArtifact();
+const isApple=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
+const eOn=g=>g&&g.e&&g.e.m?g.e:null;
+const eDoc=(...p)=>ET.M.f.doc(ET.M.db,[EP,...p].join('/')),eCol=n=>ET.M.f.collection(ET.M.db,EP+'/'+n);
+const eMe=m=>m.uids[1]===ET.user.uid?1:0,eK=m=>'ab'[eMe(m)],eK2=m=>'ab'[1-eMe(m)];
+const eName=m=>{const u=m.uids[1-eMe(m)],j=(ET.jl||[]).find(x=>x.uid===u);return j?j.nimi:String(m.nimet?.[1-eMe(m)]||'Kaveri')};
+const ms=t=>t&&t.toMillis?t.toMillis():Date.now();
+
+/* ---------- kirjautuminen ja porukka ---------- */
+function etInit(){
+  return ET.ld||(ET.ld=(async()=>{
+    const[a,u,f]=await fbMods(),app=a.initializeApp(FBC,'kaverit'),auth=u.getAuth(app);auth.languageCode='fi';
+    ET.M={u,f,auth,db:f.getFirestore(app)};ET.err='';u.onAuthStateChanged(auth,etUser);
+  })().catch(()=>{ET.ld=null;ET.err='Etäpeliin ei saada yhteyttä. Tarkista verkko.';etR();if(ER.on||S.view==='eta')setTimeout(etInit,15000)}));
+}
+/* Seuranta alkaa uudelleen, jos se katkeaa virheeseen. */
+function etSub(L,q,fn){
+  const o={dead:false,t:0,un:null},go=()=>{if(!o.dead)o.un=ET.M.f.onSnapshot(q(),{includeMetadataChanges:true},s=>{if(!o.dead)fn(s)},()=>{if(!o.dead)o.t=setTimeout(go,15000)})};
+  L.push(()=>{o.dead=true;clearTimeout(o.t);o.un&&o.un()});go();
+}
+const etOff=L=>{L.forEach(f=>f());L.length=0};
+function etGroupOff(){etOff(ET.goff);ET.jl=null;ET.kut=[];ET.pel=new Map();ET.own=false;clearTimeout(ET.lt);ET.live=false;ET.snd.clear()}
+function etUser(u){
+  etOff(ET.off);etGroupOff();ET.user=u||null;ET.jas=undefined;ET.busy=false;
+  if(u){if(ER.uid!==u.uid){ER.uid=u.uid;ER.g={};ER.del=[]}ER.on=true;saveER();etSub(ET.off,()=>eDoc('jasenet',u.uid),etJas)}
+  else if(ER.on){ER.on=false;saveER()}
+  etR();
+}
+function etJas(s){
+  if(!s.exists()){if(!s.metadata.fromCache){etGroupOff();ET.jas=null;etR()}return}
+  const d=s.data();if(!d.liittynyt)return; /* palvelin ei ole vielä vahvistanut liittymistä */
+  const was=ET.jas&&!ET.jas.poistettu;ET.jas=d;ET.busy=false;
+  if(d.poistettu)etGroupOff();else if(!was)etGroup();
+  etR();
+}
+function etGroup(){
+  etSub(ET.goff,()=>eDoc(),s=>{const o=s.exists()&&s.data().omistaja===ET.user.uid;
+    if(o&&!ET.own){ET.own=true;etSub(ET.goff,()=>eCol('kutsut'),k=>{ET.kut=k.docs.map(d=>d.id);etR()})}etR()});
+  etSub(ET.goff,()=>eCol('jasenet'),s=>{ET.jl=s.docs.map(d=>({uid:d.id,...d.data()})).filter(j=>typeof j.nimi==='string');etR()});
+  etSub(ET.goff,()=>ET.M.f.query(eCol('pelit'),ET.M.f.where('uids','array-contains',ET.user.uid)),etPelit);
+  enVarmista();
+}
+const eKav=()=>(ET.jl||[]).filter(j=>j.uid!==ET.user.uid&&!j.poistettu).sort((a,b)=>a.nimi.localeCompare(b.nimi,'fi'));
+/* Piirto vain näkymissä, joita etäpelin tiedot koskevat, eikä koskaan kesken kirjoittamisen. */
+function etR(){
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''))return;
+  if(/^(eta|eset|home)$/.test(S.view)||S.dlg&&/^e-/.test(S.dlg.t))render();
+}
+
+/* ---------- pelin kokoaminen ---------- */
+/* Säännöt ja tikat tulevat toisen laitteesta, joten niistä otetaan vain kelvolliset arvot. */
+function eOpts(t){
+  let x;try{x=JSON.parse(t)}catch(e){return null}
+  if(!x||!MSEL.some(m=>m[0]===x.mode))return null;const has=(v,L,d)=>L.includes(v)?v:d,int=(L,n,lo,hi)=>Array.isArray(L)&&L.length===n&&L.every(v=>Number.isInteger(v)&&v>=lo&&v<=hi);
+  const o={mode:x.mode,start:has(x.start,[301,501,701],501),out:has(x.out,['double','master','single'],'double'),din:x.din===true,cut:x.cut===true,legs:has(x.legs,[1,2,3,5],1)};
+  if(o.mode==='sh')o.rounds=x.rounds===20?20:7;
+  if(o.mode==='co'){o.range=has(x.range,Object.keys(CO_RANGES),'2-170');o.rounds=has(x.rounds,[10,20,30],10);if(!int(x.targets,o.rounds,2,170))return null;o.targets=x.targets.slice()}
+  if(o.mode==='kil'){if(!int(x.nums,20,1,20)||new Set(x.nums).size<20)return null;o.nums=x.nums.slice()}
+  return o;
+}
+const eNum=v=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<1000;
+function eDarts(t){
+  let L;try{L=JSON.parse(t)}catch(e){return[]}if(!Array.isArray(L))return[];const R=[];
+  for(const d of L){
+    if(!d||!Number.isInteger(d.s)||!(d.s>=0&&d.s<=20||d.s===25)||!Number.isInteger(d.m)||d.m<0||d.m>3)break;
+    R.push({s:d.s,m:d.m,...(eNum(d.x)&&eNum(d.y)?{x:d.x,y:d.y}:{}),...(Number.isInteger(d.t)&&d.t>=0&&d.t<=180?{t:d.t,n:[1,2,3].includes(d.n)?d.n:3}:{})});
+  }
+  return R;
+}
+/* L[0] ja L[1] = pelaajien omat tikat. Seuraava tikka otetaan aina siltä, jonka vuoro on. */
+function eMerge(g,L){const st=stNew(g),k=[0,0],out=[];while(!st.over){const p=st.cur,d=L[p][k[p]];if(!d)break;k[p]++;stPut(g,st,d,out.length);out.push(d)}return out}
+function eSplit(g){const st=stNew(g),L=[[],[]];g.darts.forEach((d,i)=>{L[st.cur].push(d);stPut(g,st,d,i)});return L}
+/* Oma pelaaja, jolle etäpelien tilastot kertyvät. */
+function eMina(){
+  let p=D.players.find(x=>x.id===ER.me);const n=String(ET.jas&&ET.jas.nimi||'').trim();
+  if(!p&&n){p=D.players.find(x=>x.name.trim().toLowerCase()===n.toLowerCase());if(!p){p={id:nid(),name:n.slice(0,24),created:Date.now()};put('player',p)}ER.me=p.id;saveER()}
+  return p||{id:'eta-mina',name:n||'Minä'};
+}
+const eGid=m=>'e'+m.id+eK(m);
+function eGame(m){
+  const o=eOpts(m.o);if(!o)return null;const i=eMe(m),me=eMina(),ord=m.al===1?[1,0]:[0,1];
+  return{id:eGid(m),mode:o.mode,o,players:ord.map(k=>k===i?{id:me.id,name:me.name,guest:false}:{id:'eta-'+m.uids[k],name:eName(m).slice(0,24),guest:true}),darts:[],start:ms(m.alkoi),e:{m:m.id,me:ord.indexOf(i)}};
+}
+/* Omista tikoista voimassa on uudempi: laitteen tai palvelimen. Laitteen uudemmat lähetetään uudelleen. */
+function eOma(m){
+  const k=eK(m),v=m['v'+k]||0,L=ER.g[m.id];
+  if(!L||L.v<v){ER.g[m.id]={v,d:eDarts(m['d'+k])};saveER()}else if(L.v>v)eSend(m.id);
+  return ER.g[m.id].d;
+}
+/* Omat tikat, jotka odottavat vastustajan tikkaa. Näin käy vain, jos vastustaja perui juuri, kun ehdin jo heittää. */
+const ePend=g=>{const L=ER.g[g.e.m];return L?L.d.slice(eSplit(g)[g.e.me].length):[]};
+const eLists=(m,g)=>{const L=[];L[g.e.me]=eOma(m);L[1-g.e.me]=eDarts(m['d'+eK2(m)]);return L};
+/* Yksi lähetys kerrallaan: kun se on kuitattu, lähtee uusin tilanne. Näin huono yhteys ei kerää jonoa. */
+function eSend(id){
+  const m=ET.pel.get(id),L=ER.g[id];if(!ET.M||!ET.user||!m||!L||m.tila!=='peli'||ET.snd.has(id))return;
+  const k=eK(m),v=L.v;if(v<=(m['v'+k]||0))return;ET.snd.set(id,v);
+  ET.M.f.updateDoc(eDoc('pelit',id),{['d'+k]:JSON.stringify(L.d),['v'+k]:v}).then(()=>{ET.snd.delete(id);if(ER.g[id]&&ER.g[id].v>v)eSend(id)},()=>setTimeout(()=>{ET.snd.delete(id);eSend(id)},5000));
+}
+/* Oman tikan, perumisen tai korjauksen jälkeen: lähetetään omat tikat. */
+function ePush(g){
+  const id=g.e.m,d=eSplit(g)[g.e.me].concat(ET.pend.get(id)||[]),L=ER.g[id]||{v:0,d:[]},m=ET.pel.get(id);if(JSON.stringify(d)===JSON.stringify(L.d))return;
+  ER.g[id]={v:Math.max(L.v,m?m['v'+eK(m)]||0:0)+1,d};saveER();eSend(id);
+}
+const eWait=()=>{const g=S.game,st=S.st,e=eOn(g);return!!(e&&st&&!st.over&&st.cur!==e.me)};
+const eOwner=st=>st.turn.length?st.cur:st.last?st.last.p:-1;
+/* Perua voi vain oman viimeisen tikan. Pelin jälkeen vain, kunnes toinen on poistunut yhteenvedosta. */
+function eUndo(g,st){
+  const e=eOn(g);if(!e)return g.darts.length>0;if(!g.darts.length||eOwner(st)!==e.me)return false;
+  if(!st.over)return true;const m=ET.pel.get(e.m);return!!m&&!m['s'+eK2(m)];
+}
+
+/* ---------- muutokset palvelimelta ---------- */
+const eGames=id=>[S.game,S.resume].filter(g=>eOn(g)&&g.e.m===id);
+const eBusy=()=>S.view==='game'&&S.game&&!(S.st&&S.st.over)||!!S.dlg&&S.dlg.t!=='summary';
+/* Tietokanta kertoo hetken "ei yhteyttä" myös silloin, kun se vain tarkistaa kaverin poistamaa peliä. Siksi katko näytetään vasta, kun se kestää. */
+function etLive(on){clearTimeout(ET.lt);ET.lt=0;if(on||!ET.live){ET.live=on;return}ET.lt=setTimeout(()=>{ET.live=false;etR();etWaitR()},1500)}
+function etPelit(s){
+  const F=new Map(),old=ET.pel,sv=!s.metadata.fromCache;
+  s.docs.forEach(x=>{const d=x.data({serverTimestamps:'estimate'});if(Array.isArray(d.uids)&&eOpts(d.o))F.set(x.id,{...d,id:x.id})});
+  etLive(sv);if(!sv&&!F.size&&old.size){etWaitR();return} /* yhteys poikki eikä muistissa ole vielä mitään */
+  ET.pel=F;old.forEach((m,id)=>{if(!F.has(id))etGone(m)});
+  if(sv){
+    [S.game,S.resume].forEach(g=>{if(eOn(g)&&!F.has(g.e.m)&&!old.has(g.e.m)&&!replay(g).over)etGone({id:g.e.m,tila:'peli',g})});
+    ER.del=ER.del.filter(id=>{if(F.has(id))ePois(id,true);return F.has(id)});for(const k in ER.g)if(!F.has(k))delete ER.g[k];saveER();
+  }
+  F.forEach(m=>{if(ET.bye.has(m.id))return;const o=old.get(m.id);
+    if(m.tila==='haaste'){
+      if(sv&&!s.metadata.hasPendingWrites&&eGames(m.id).length){eGames(m.id).forEach(g=>{if(S.game===g){S.game=null;S.st=null;S.dlg=null;S.view='eta'}else S.resume=null});LS.set('darts.cur',null);render()}
+      if(Date.now()-ms(m.luotu)>864e5){if(sv)ePois(m.id);return}
+      if(eMe(m)&&!ET.seen.has(m.id)){ET.seen.add(m.id);if(eBusy())note(`${eName(m)} haastoi sinut. Vastaa Etäpeli-näkymässä.`,'net');else{S.dlg={t:'e-haaste',id:m.id};render()}}
+    }else if(m.tila==='peli'){
+      if(o&&o.tila==='haaste'&&!eMe(m))etAlku(m,o.al===-1);
+      const G=eGames(m.id);if(G.length)G.forEach(g=>eApply(m,g));else if(!m['s'+eK(m)]){const g=eGame(m);g.darts=eMerge(g,eLists(m,g));eValmis(g)}
+    }});
+  etR();etWaitR();etTidy();
+}
+function etGone(m){
+  const id=m.id;delete ER.g[id];if(S.dlg&&/^e-/.test(S.dlg.t)&&S.dlg.id===id)S.dlg=null;
+  if(ET.bye.has(id)||m.uids&&m['s'+eK(m)])return;
+  if(m.tila==='haaste'){if(!eMe(m))note(`${eName(m)} ei ehdi pelata nyt.`,'net');return}
+  const n=m.uids?eName(m):m.g.players[1-m.g.e.me].name;let hit=!!m.uids;
+  if(eOn(S.game)&&S.game.e.m===id){if(replay(S.game).over)return;S.game=null;S.st=null;S.dlg=null;S.fix=null;if(S.view==='game')S.view='eta';LS.set('darts.cur',null);hit=true}
+  if(eOn(S.resume)&&S.resume.e.m===id){S.resume=null;LS.set('darts.cur',null);hit=true}
+  if(hit){render();note(`${n} lopetti pelin. Peliä ei tallennettu.`,'net')}
+}
+/* Haastettu hyväksyi: peli aukeaa, jos haastaja odottaa Etäpeli-näkymässä, muuten kysytään. */
+function etAlku(m,coin){
+  if(eBusy())note(`${eName(m)} hyväksyi haasteen. Peli odottaa Etäpeli-näkymässä.`,'net');
+  else if(S.view==='eta'||S.view==='eset')eAvaa(m.id,coin);else{S.dlg={t:'e-alku',id:m.id,coin};render()}
+}
+const sama=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function eApply(m,g){
+  const n=eMerge(g,eLists(m,g)),old=g.darts;ET.pend.set(m.id,ePend({...g,darts:n}));if(sama(n,old))return;
+  const grew=n.length>old.length&&sama(n.slice(0,old.length),old);
+  if(g!==S.game){g.darts=n;if(eValmis(g)){if(S.resume===g)S.resume=null;LS.set('darts.cur',null)}else LS.set('darts.cur',g);return}
+  const was=S.st&&S.st.over,f=S.fix&&S.fix.g===g.id?S.fix:null;g.darts=n;
+  /* Oman edellisen vuoron korjaus säilyy, vaikka vastustaja heittää samaan aikaan. */
+  if(f){const e=f.a+f.L;if(n.length>=e&&sama(n.slice(0,e),old.slice(0,e)))f.n=n.length;else S.fix=null}
+  if(was&&!replay(g).over){unGoal(g.id);delete g.end;delete g.winner;if(D.games.some(x=>x.id===g.id))del('game',g.id);if(S.dlg&&S.dlg.t==='summary')S.dlg=null}
+  afterChange(grew&&S.view==='game',true);
+}
+/* Peli päättyi, kun se ei ollut auki. */
+function eValmis(g){
+  const st=replay(g);if(!st.over)return false;if(D.games.some(x=>x.id===g.id))return true;
+  g.end=Date.now();g.winner=st.winner;saveGame(g);if(!g.players[g.e.me].guest)try{checkGoals(g.players[g.e.me].id)}catch(e){}
+  note(st.winner===g.e.me?`Voitit etäpelin ${g.players[1-g.e.me].name} vastaan.`:st.winner<0?'Etäpeli päättyi tasan.':`${g.players[1-g.e.me].name} voitti etäpelin.`,'net');return true;
+}
+/* Kun peli on tallessa ja yhteenveto suljettu, kerrotaan siitä. Jälkimmäinen poistaa pelin pilvestä. */
+function etTidy(){
+  if(!ET.live)return;
+  ET.pel.forEach(m=>{
+    if(m.tila!=='peli'||ET.bye.has(m.id)||eOn(S.game)&&S.game.e.m===m.id)return;const me='s'+eK(m),he='s'+eK2(m);
+    if(m[me]){if(m[he])ePois(m.id);return}
+    if(!D.games.some(g=>g.id===eGid(m)))return;
+    if(m[he])ePois(m.id);else{m[me]=true;ET.M.f.updateDoc(eDoc('pelit',m.id),{[me]:true}).catch(()=>{})}
+  });
+}
+/* Poistaa haasteen tai pelin. Ilman yhteyttä poisto jää odottamaan. */
+function ePois(id,again){
+  ET.bye.add(id);delete ER.g[id];if(!again&&!ER.del.includes(id))ER.del.push(id);saveER();
+  if(ET.M&&ET.user)ET.M.f.deleteDoc(eDoc('pelit',id)).catch(()=>{});
+}
+/* Kesken oleva tavallinen peli jää talteen etäpelin ajaksi ja palaa kotinäkymään sen jälkeen. */
+function ePark(){const g=S.game&&!(S.st&&S.st.over)?S.game:S.resume;if(g&&!eOn(g)&&g.darts.length)LS.set('darts.park',g)}
+function eUnpark(){if(S.game||S.resume)return;const p=LS.get('darts.park',null);if(!p)return;LS.set('darts.park',null);if(Array.isArray(p.darts)&&MODES[p.mode]){S.resume=p;LS.set('darts.cur',p)}}
+function eAvaa(id,coin){
+  const m=ET.pel.get(id);if(!m||m.tila!=='peli')return;
+  const g=eGames(id)[0]||eGame(m);if(!g)return;if(S.game!==g)ePark();g.darts=eMerge(g,eLists(m,g));
+  if(eValmis(g)){S.dlg=null;render();etTidy();return}
+  S.game=g;S.resume=null;S.st=replay(g);S.view='game';S.ack=-1;S.dlg=null;S.fix=null;S.mod=1;S.tv='';LS.set('darts.cur',g);
+  if(coin&&!g.darts.length)S.dlg={...drawNew(m.al===1?[g.players[1],g.players[0]]:g.players.slice()),w:m.al,e:1};
+  else if(!g.darts.length)eSay(g);
+  render();
+}
+const eSay=g=>{if(g.mode==='x01')say(S.caller==='en'?`${g.players[0].name} to throw first. Game on!`:`${g.players[0].name} aloittaa. Peli alkaa!`,['start'])};
+
+/* ---------- haaste ---------- */
+function eHaasta(uid,o,al){
+  const j=(ET.jl||[]).find(x=>x.uid===uid);if(!j||!ET.M)return;
+  if(!navigator.onLine||!ET.live){note('Ei verkkoyhteyttä. Haastetta ei lähetetty.','net');return}
+  /* Uusi haaste samalle kaverille korvaa vanhan. */
+  ET.pel.forEach(m=>{if(m.tila==='haaste'&&!eMe(m)&&m.uids[1]===uid)ePois(m.id)});
+  const M=ET.M.f,r=M.doc(eCol('pelit')),n=newOpts({...o,hc:false});delete n.hc;
+  M.setDoc(r,{uids:[ET.user.uid,uid],nimet:[ET.jas.nimi,j.nimi],o:JSON.stringify(n),al,tila:'haaste',da:'[]',va:0,db:'[]',vb:0,sa:false,sb:false,luotu:M.serverTimestamp()})
+    .then(()=>enLaheta('haaste',r.id),()=>note('Haastetta ei saatu lähetettyä. Yritä uudelleen.','net'));
+  S.view='eta';S.dlg=null;render();
+}
+function eHyvaksy(id){
+  const m=ET.pel.get(id);if(!m||m.tila!=='haaste')return;
+  if(!navigator.onLine||!ET.live){note('Ei verkkoyhteyttä. Yritä hetken päästä uudelleen.','net');return}
+  const coin=m.al===-1,al=coin?crypto.getRandomValues(new Uint8Array(1))[0]&1:m.al;
+  S.dlg=null;ET.M.f.updateDoc(eDoc('pelit',id),{tila:'peli',al,alkoi:ET.M.f.serverTimestamp()}).then(()=>enLaheta('alkaa',id),()=>note('Peliä ei saatu alkamaan. Haaste on ehkä peruttu.','net'));
+  const x=ET.pel.get(id);if(x&&x.tila!=='peli')ET.pel.set(id,{...x,tila:'peli',al});eAvaa(id,coin);
+}
+/* Uusinta: toinen pelaaja aloittaa. Jos kaveri ehti jo haastaa, hyväksytään hänen haasteensa. */
+function eUusinta(g){
+  const m=ET.pel.get(g.e.m),u=g.players[1-g.e.me].id.slice(4),h=[...ET.pel.values()].find(x=>x.tila==='haaste'&&eMe(x)&&x.uids[0]===u);
+  S.game=null;S.st=null;S.dlg=null;S.view='eta';if(h){eHyvaksy(h.id);return}
+  eHaasta(u,{...g.o},g.e.me===0?1:0);
+}
+function eLopeta(g){ePois(g.e.m);LS.set('darts.cur',null)}
+
+/* ---------- näkymät ---------- */
+const eNimi=o=>o.mode==='x01'?String(o.start):MSEL.find(m=>m[0]===o.mode)[1];
+const eSaan=o=>[oSub({...o,hc:false}),o.mode==='x01'&&o.din?'aloitus tuplalla':'',o.mode==='cricket'&&o.cut?'cut-throat':'',o.mode==='co'?`${o.rounds} lopetusta`:'',o.mode==='sh'?`numerot 1–${o.rounds}`:''].filter(Boolean).join(', ');
+const eIka=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<1?'juuri nyt':m<60?m+' min sitten':Math.floor(m/60)+' h sitten'};
+const eOdottaa=()=>[...ET.pel.values()].filter(m=>m.tila==='haaste'&&eMe(m)&&!ET.bye.has(m.id));
+const eKesken=()=>[...ET.pel.values()].filter(m=>m.tila==='peli'&&!m['s'+eK(m)]&&!ET.bye.has(m.id)&&!D.games.some(g=>g.id===eGid(m)));
+function eTila(){
+  if(!ET.user||!ET.jas||ET.jas.poistettu)return'Kaveri netissä';const h=eOdottaa(),k=eKesken();
+  return h.length?`<em>${esc(eName(h[0]))} haastoi</em>`:k.length?`${k.length===1?'1 peli':k.length+' peliä'} kesken`:'Haasta kaveri';
+}
+const eAv=(n,i=1)=>avh({name:n},i);
+const eCol2=u=>{let h=0;for(const c of u)h=(h*31+c.charCodeAt(0))%8;return h};
+const eRow=(u,n,t,x)=>`<div class="er">${eAv(n,eCol2(u))}<span class="t"><b>${esc(n)}</b><small>${t}</small></span>${x}</div>`;
+function vEta(){
+  const W=(b,r='')=>`<div class="wrap eta">${ab('Etäpeli',{back:'home',r})}${b}</div>`,lead='<p class="lead">Pelaa kaveria vastaan netissä. Kumpikin heittää omaan tauluunsa, ja pisteet näkyvät molemmilla heti.</p>';
+  if(!canEta())return W(`${lead}<div class="box"><p>Etäpeli toimii nettisivulla ${SITE.replace(/^https:\/\/|\/$/g,'')}.</p></div>`);
+  const er=ET.err?`<p class="err">${esc(ET.err)}</p>`:'';
+  if(!ET.user){
+    const w=!ET.M||ET.user===undefined||ET.busy;
+    return W(`${lead}${er}${isApple()&&!isFull()?'<div class="box"><p><b>iPhone:</b> lisää sovellus ensin Koti-valikkoon, avaa se sieltä ja kirjaudu vasta siellä. Safarin ja kuvakkeen kirjautumiset ovat erillään.</p></div>':''}
+    <button class="cta egoo" data-act="e-kirj" ${w?'disabled':''}>${ET.err||!w?'Jatka Google-tilillä':'Yhdistetään…'}</button>
+    <p class="mute sm">Kirjautumista tarvitaan vain etäpeliin. Kaverit näkevät antamasi nimen ja yhteiset pelinne, eivät perheen pelejä tai tilastoja. Tiedot tallentuvat Googlen Firebase-palveluun.</p>`);
+  }
+  if(ET.jas===undefined)return W(`${er}<p class="mute">Yhdistetään…</p><div class="row"><button class="btn" data-act="e-ulosok">Kirjaudu ulos</button></div>`);
+  if(ET.jas===null){
+    const p=ET.luo,n=(D.players.find(x=>x.id===ER.me)||{}).name||String(ET.user.displayName||'').split(' ')[0];
+    return W(`<p class="lead">${p?'Perusta kaveriporukka. Saat kutsukoodin, jolla kaverit pääsevät mukaan.':'Kirjoita kutsukoodi, jonka sait kaverilta.'}</p>${er}
+    <form id="e-liity" class="box ef">${p?'':`<label for="e-koodi">Kutsukoodi</label><input id="e-koodi" class="kood" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(ET.code?kNay(ET.code):'')}">`}
+    <label for="e-nimi">Nimesi kavereille</label><input id="e-nimi" maxlength="24" autocomplete="off" value="${esc(n.slice(0,24))}">
+    <button class="btn pri" ${ET.busy?'disabled':''}>${ET.busy?'Hetki…':p?'Perusta porukka':'Liity mukaan'}</button></form>
+    <div class="row"><button class="btn" data-act="e-luo">${p?'Minulla on kutsukoodi':'Perustan porukan'}</button><button class="btn" data-act="e-ulosok">Vaihda tiliä</button></div>`);
+  }
+  if(ET.jas.poistettu)return W('<div class="box"><p>Et ole enää mukana kaveriporukassa. Pyydä perustajaa palauttamaan sinut.</p></div><div class="row"><button class="btn" data-act="e-ulosok">Kirjaudu ulos</button></div>');
+  const K=eKav(),I=eOdottaa(),G=eKesken(),U=[...ET.pel.values()].filter(m=>m.tila==='haaste'&&!eMe(m)&&!ET.bye.has(m.id)),koodi=ET.kut[0];
+  const rows=I.map(m=>{const o=eOpts(m.o);return eRow(m.uids[0],eName(m),`Haastoi sinut: ${esc(eNimi(o))}`,`<button class="btn lt" data-act="e-vastaa" data-id="${m.id}">Vastaa</button>`)}).join('')
+    +G.map(m=>{const g=eGame(m);g.darts=eMerge(g,eLists(m,g));const st=replay(g);return eRow(m.uids[1-eMe(m)],eName(m),`${esc(eNimi(g.o))}, ${st.cur===g.e.me?'<em>sinun vuorosi</em>':'kaverin vuoro'}`,`<button class="btn lt" data-act="e-peli" data-id="${m.id}">Pelaa</button>`)}).join('')
+    +U.map(m=>eRow(m.uids[1],eName(m),`${esc(eNimi(eOpts(m.o)))}, odottaa vastausta`,`<button class="btn" data-act="e-peru" data-id="${m.id}">Peru</button>`)).join('');
+  return W(`${er}${ET.live?'':'<p class="mute sm" role="status">Yhdistetään…</p>'}
+  ${rows?`<h2>Pelit</h2><div class="grp">${rows}</div>`:''}
+  <h2>Kaverit</h2>${K.length?`<div class="grp">${K.map(j=>eRow(j.uid,j.nimi,eVs(j.uid),`<button class="btn lt" data-act="e-haasta" data-id="${esc(j.uid)}">Haasta</button>${ET.own?`<button class="ic" data-act="e-pois" data-id="${esc(j.uid)}" aria-label="Poista ${esc(j.nimi)} porukasta">${ico('x')}</button>`:''}`)).join('')}</div>`:`<div class="box"><p>${ET.jl?ET.own?'Porukassa ei ole vielä muita. Lähetä kaverille kutsu.':'Porukassa ei ole vielä muita.':'Haetaan kavereita…'}</p></div>`}
+  ${ET.own&&koodi?`<h2>Kutsu kaveri</h2><div class="box ekut"><div class="kood" aria-label="Kutsukoodi">${kNay(koodi)}</div><div class="row"><button class="btn lt" data-act="e-jaa">${ico('share')}Jaa kutsu</button><button class="btn" data-act="e-koodi">Vaihda koodi</button></div></div>`:''}
+  ${ET.own&&ET.jl&&ET.jl.some(j=>j.poistettu)?`<p class="mute sm">Poistetut: ${ET.jl.filter(j=>j.poistettu).map(j=>`${esc(j.nimi)} <button class="lnk" data-act="e-palauta" data-id="${esc(j.uid)}">Palauta</button>`).join(', ')}</p>`:''}
+  <h2>Oma profiili</h2><div class="lst"><button data-act="e-nimi">${ico('pen')}<span>Nimi kavereille</span><b>${esc(ET.jas.nimi)}</b></button><button data-act="e-kuka">${ico('user')}<span>Tilastot pelaajalle</span><b>${esc(eMina().name)}</b></button>${enRivi()}<button data-act="e-ulos">${ico('stop')}<span>Kirjaudu ulos</span></button></div>`);
+}
+/* Keskinäiset etäpelit tämän laitteen tilastoista. */
+function eVs(uid){
+  let w=0,l=0,t=0;D.games.forEach(g=>{if(!g.e)return;const i=g.players.findIndex(p=>p.id==='eta-'+uid);if(i<0||g.players[1-i].id!==ER.me)return;g.winner<0?t++:g.winner===i?l++:w++});
+  return w+l+t?`Voitot ${w}–${l}${t?`, ${t} tasan`:''}`:'Ei vielä yhteisiä pelejä';
+}
+function vEset(){
+  const j=(ET.jl||[]).find(x=>x.uid===ET.uid),o=ER.o;if(!j){S.view='eta';return vEta()}
+  return`<div class="wrap setup eset">${ab('Haasta '+esc(j.nimi),{back:'e-open'})}<div class="c2"><div><div class="modes ms9">${MSEL.map(([k,n])=>`<button data-act="e-mode" data-v="${k}" aria-pressed="${o.mode===k}"><svg viewBox="0 0 40 40" aria-hidden="true">${MICO[k]}</svg>${n}</button>`).join('')}</div></div>
+  <div><h2>Säännöt</h2><div class="grp">${setRules(o,true)}<div class="opt"><span>Aloittaja</span><div class="chips">${chip('e-al',-1,ER.al,'Kolikko')}${chip('e-al',0,ER.al,'Minä')}${chip('e-al',1,ER.al,'Kaveri')}</div></div></div></div></div>
+  <div class="gobar"><button class="cta go" data-act="e-laheta" ${ET.live?'':'disabled'}>${ET.live?`${ico('net')}Lähetä haaste`:'Yhdistetään…'}</button></div></div>`;
+}
+/* Peite näppäinten päällä vastustajan vuorolla. */
+const eEw=()=>{const g=S.game,n=esc(g.players[1-g.e.me].name),off=!ET.live||!navigator.onLine;return`<div class="ew${off?' off':''}" role="status"><b>${off?'Ei yhteyttä':n+' heittää'}</b><small>${off?'Peli jatkuu, kun verkko palaa. Tikkasi ovat tallessa.':'Näppäimet aukeavat, kun on sinun vuorosi.'}</small></div>`};
+function etWaitR(){if(S.view!=='game'||!eWait())return;const e=document.querySelector('.ew'),h=eEw();if(e&&e.outerHTML!==h)e.outerHTML=h}
+addEventListener('online',()=>etWaitR());addEventListener('offline',()=>etWaitR());
+function eDlg(d){
+  const m=d.id&&ET.pel.get(d.id),no='<button class="btn" data-act="x">Peruuta</button>';
+  if(d.t==='e-haaste'){if(!m)return'';const o=eOpts(m.o),n=esc(eName(m));
+    return dlgBox(`${n} haastoi sinut`,`<div class="ech"><svg viewBox="0 0 40 40" aria-hidden="true">${o.mode==='x01'?MICO.x01.replace('501',o.start):MICO[o.mode]}</svg><div><b>${o.mode==='x01'?'X01':esc(eNimi(o))}</b><span>${[eSaan(o),m.al===-1?'kolikko ratkaisee aloittajan':m.al===1?'sinä aloitat':n+' aloittaa'].filter(Boolean).join('<br>')}</span></div></div><p class="mute sm">Lähetetty ${eIka(ms(m.luotu))}. Pelaat nimellä ${esc(eMina().name)}.</p>
+    <div class="row"><button class="btn pri" data-act="e-hyv" data-id="${m.id}">Hyväksy ja pelaa</button><button class="btn" data-act="e-hyl" data-id="${m.id}">En ehdi nyt</button><button class="btn" data-act="x">Myöhemmin</button></div>`)}
+  if(d.t==='e-alku'){if(!m)return'';return dlgBox(`${esc(eName(m))} hyväksyi haasteen`,`<p>Peli voi alkaa.</p><div class="row"><button class="btn pri" data-act="e-alku" data-id="${m.id}">Pelaa</button><button class="btn" data-act="x">Myöhemmin</button></div>`)}
+  if(d.t==='e-kuka')return dlgBox('Kenelle tilastot kertyvät?',`<div class="pick">${byName().map(p=>`<button class="pp" data-act="e-kukaok" data-id="${esc(p.id)}" aria-pressed="${p.id===ER.me}">${avp(p.id,'s')}<b>${esc(p.name)}</b><span class="ck">${ico('ok')}</span></button>`).join('')}</div><p class="mute sm">Etäpelit tallentuvat tämän pelaajan tilastoihin tällä laitteella.</p><div class="row">${no}</div>`);
+  if(d.t==='e-nimi')return dlgBox('Nimesi kavereille',`<form id="e-nimif" class="newp"><label for="e-uusi" class="vh">Nimi</label><input id="e-uusi" maxlength="24" autocomplete="off" value="${esc(ET.jas?.nimi||'')}"><button class="btn lt">Tallenna</button><button class="btn" type="button" data-act="x">Peruuta</button></form>`);
+  if(d.t==='e-pois'){const j=(ET.jl||[]).find(x=>x.uid===d.u);return j?dlgBox(`Poistetaanko ${esc(j.nimi)} porukasta?`,`<p>Hän ei enää näe porukkaa eikä voi pelata etäpelejä kanssanne. Pelatut pelit säilyvät tilastoissa.</p><div class="row"><button class="btn pri" data-act="e-poisok" data-id="${esc(j.uid)}">Poista porukasta</button>${no}</div>`):''}
+  if(d.t==='e-koodi')return dlgBox('Vaihdetaanko kutsukoodi?',`<p>Vanha koodi lakkaa toimimasta. Jo liittyneet pysyvät mukana.</p><div class="row"><button class="btn pri" data-act="e-koodiok">Vaihda koodi</button>${no}</div>`);
+  if(d.t==='e-ulos')return dlgBox('Kirjaudutaanko ulos?',`<p>Et saa haasteita ennen kuin kirjaudut uudelleen. Pelatut pelit säilyvät tilastoissa.</p><div class="row"><button class="btn pri" data-act="e-ulosok">Kirjaudu ulos</button>${no}</div>`);
+  if(d.t==='e-quit'){const g=S.game;if(!eOn(g))return'';return dlgBox('Lopetetaanko peli?',`<p>Jos lopetat, peli päättyy myös kaverilta eikä sitä tallenneta tilastoihin.</p><div class="row"><button class="btn pri" data-act="e-quitok">Lopeta peli</button><button class="btn" data-act="e-tauko">Jatka myöhemmin</button><button class="btn" data-act="x">Jatka pelaamista</button></div>`)}
+  return enDlg(d);
+}
+async function eKirj(){
+  const M=ET.M;if(!M||ET.busy)return;ET.err='';const p=new M.u.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+  const w=M.u.signInWithPopup(M.auth,p);ET.busy=true;render();
+  try{await w}catch(e){const c=String(e&&e.code||'');ET.err=/closed-by-user|cancelled-popup/.test(c)?'':/popup-blocked/.test(c)?'Selain esti kirjautumisikkunan. Salli ponnahdusikkunat tälle sivulle ja yritä uudelleen.':/unauthorized-domain|operation-not-allowed|configuration-not-found/.test(c)?'Google-kirjautumista ei ole vielä otettu käyttöön tälle sivulle.':/network/.test(c)?'Ei verkkoyhteyttä.':'Kirjautuminen ei onnistunut. Yritä uudelleen.'}
+  ET.busy=false;render();
+}
+/* Uloskirjautuessa kesken olevat pelit jäävät pilveen, joten ne jatkuvat, kun kirjautuu uudelleen. */
+async function eUlos(){
+  await Promise.race([enLopeta(),new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
+  if(eOn(S.game)){S.game=null;S.st=null;LS.set('darts.cur',null)}if(eOn(S.resume)){S.resume=null;LS.set('darts.cur',null)}
+  S.dlg=null;ET.code='';ET.luo=false;ER.g={};saveER();try{await ET.M.u.signOut(ET.M.auth)}catch(e){}render();
+}
+async function eForm(f){
+  const M=ET.M&&ET.M.f,ts=()=>M.serverTimestamp();document.activeElement?.blur?.();
+  if(f.id==='e-nimif'){const n=f.querySelector('input').value.trim().slice(0,24);S.dlg=null;render();if(n&&M&&n!==ET.jas.nimi)M.updateDoc(eDoc('jasenet',ET.user.uid),{nimi:n}).catch(()=>note('Nimeä ei saatu vaihdettua.','net'));return}
+  if(f.id!=='e-liity'||!M||ET.busy)return;
+  const n=$('#e-nimi').value.trim().slice(0,24),k=siisti($('#e-koodi')?.value),J={nimi:n,liittynyt:ts(),poistettu:false};ET.err='';if(!ET.luo)ET.code=k;
+  if(!n)ET.err='Kirjoita nimi.';else if(!ET.luo&&!KOODI.test(k))ET.err='Kutsukoodissa on kahdeksan merkkiä.';else if(!navigator.onLine)ET.err='Ei verkkoyhteyttä.';
+  if(ET.err){render();return}
+  ET.busy=true;render();
+  try{
+    if(ET.luo){const b=M.writeBatch(ET.M.db);b.set(eDoc(),{omistaja:ET.user.uid,luotu:ts()});b.set(eDoc('jasenet',ET.user.uid),J);b.set(eDoc('kutsut',lyhyt()),{luotu:ts()});await b.commit()}
+    else await M.setDoc(eDoc('jasenet',ET.user.uid),{...J,koodi:k});
+    ET.code='';
+  }catch(e){ET.err=e&&e.code==='permission-denied'?ET.luo?'Porukka on jo perustettu. Pyydä perustajalta kutsukoodi.':'Kutsukoodi ei kelpaa. Pyydä porukan perustajalta uusi koodi.':'Yhteys ei toiminut. Yritä uudelleen.'}
+  ET.busy=false;render();
+}
+function eJaa(){
+  const k=ET.kut[0];if(!k)return;const url=SITE+'#kutsu='+k,t=`Tule pelaamaan dartsia kanssani netissä. Avaa sivu, valitse Etäpeli ja kirjaudu Google-tililläsi. Kutsukoodi on ${kNay(k)}.`;
+  if(navigator.share)navigator.share({title:'Darts',text:t,url}).catch(()=>{});
+  else navigator.clipboard?.writeText(t+' '+url).then(()=>note('Kutsu kopioitu leikepöydälle.','share'),()=>note(`Kutsukoodi on ${kNay(k)}.`,'share'));
+}
+function eAct(a,b){
+  const id=b.dataset.id,v=b.dataset.v,M=ET.M&&ET.M.f;
+  switch(a){
+    case'open':S.dlg=null;S.view='eta';if(canEta())etInit();break;
+    case'kirj':eKirj();return;
+    case'ulos':S.dlg={t:'e-ulos'};break;
+    case'ulosok':eUlos();return;
+    case'luo':ET.luo=!ET.luo;ET.err='';break;
+    case'haasta':ET.uid=id;S.view='eset';break;
+    case'mode':ER.o.mode=v;if(v==='co'&&![10,20,30].includes(ER.o.rounds))ER.o.rounds=10;break;
+    case'al':ER.al=+v;break;
+    case'laheta':saveER();eHaasta(ET.uid,ER.o,ER.al);return;
+    case'vastaa':S.dlg={t:'e-haaste',id};break;
+    case'hyv':eHyvaksy(id);return;
+    case'hyl':case'peru':S.dlg=null;ePois(id);break;
+    case'peli':eAvaa(id);return;
+    case'alku':{const c=S.dlg&&S.dlg.coin;S.dlg=null;eAvaa(id,c);return}
+    case'kuka':S.dlg={t:'e-kuka'};break;
+    case'kukaok':ER.me=id;saveER();S.dlg=null;break;
+    case'nimi':S.dlg={t:'e-nimi'};break;
+    case'jaa':eJaa();return;
+    case'koodi':S.dlg={t:'e-koodi'};break;
+    case'koodiok':{const B=M.writeBatch(ET.M.db);ET.kut.forEach(k=>B.delete(eDoc('kutsut',k)));B.set(eDoc('kutsut',lyhyt()),{luotu:M.serverTimestamp()});B.commit().catch(()=>note('Koodia ei saatu vaihdettua.','net'));S.dlg=null;break}
+    case'pois':S.dlg={t:'e-pois',u:id};break;
+    case'poisok':case'palauta':M.updateDoc(eDoc('jasenet',id),{poistettu:a==='poisok'}).catch(()=>note('Muutos ei onnistunut.','net'));S.dlg=null;break;
+    case'quitok':if(eOn(S.game)){eLopeta(S.game);S.game=null;S.st=null}S.dlg=null;S.view='eta';break;
+    case'tauko':S.game=null;S.st=null;S.dlg=null;S.view='eta';LS.set('darts.cur',null);break;
+    default:enAct(a,b);return;
+  }
+  render();
+}
+/* Kutsulinkki täyttää koodin valmiiksi, ja ilmoituksen linkki (#eta) avaa näkymän. */
+function eHash(){
+  if(location.hash==='#eta'&&canEta()){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}S.view='eta';etInit();return}
+  const m=/^#kutsu=([A-Za-z0-9]{8})$/.exec(location.hash);if(!m||!canEta())return;ET.code=siisti(m[1]);ET.luo=false;
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}S.view='eta';etInit();
+}
+window.addEventListener('hashchange',()=>{if(/^#(kutsu=|eta$)/.test(location.hash)){eHash();render()}});/* ---------- ilmoitus haasteesta ----------
+   Laitekohtainen valinta. PUSH on ilmoituspalvelun osoite. Palvelu tarkistaa pelin tietokannasta kutsujan omilla oikeuksilla.
+   EN: {id: laitteen tunnus, on: ilmoitukset päällä, s: tallennettu tilaus} */
+const PUSH='https://darts-ilmoitukset.lisselam.workers.dev';
+let EN={id:'',on:false,s:'',...LS.get('darts.push',{})},SWR=null;const saveEN=()=>LS.set('darts.push',EN);
+const enId=()=>{if(!/^[0-9a-f]{16}$/.test(EN.id)){EN.id=[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,'0')).join('');saveEN()}return EN.id};
+const enTuki=()=>!PUSH||!navigator.serviceWorker?'':!('PushManager'in window)||!('Notification'in window)?isApple()&&!isFull()?'koti':'ei':Notification.permission==='denied'?'esto':'ok';
+const enRivi=()=>enTuki()?`<button data-act="e-ilm">${ico('bell')}<span>Ilmoitus haasteesta</span><b>${EN.on&&enTuki()==='ok'?'Päällä':'Pois'}</b></button>`:'';
+async function enKutsu(p,x){
+  const r=await fetch(PUSH+p,x&&{method:'POST',keepalive:true,headers:{authorization:'Bearer '+await ET.user.getIdToken(),'content-type':'application/json'},body:JSON.stringify(x)});
+  if(!r.ok)throw Error('Ilmoituspalvelu '+r.status);return r;
+}
+async function enTilaa(){
+  const reg=await(SWR||navigator.serviceWorker.ready),o={userVisibleOnly:true,applicationServerKey:await(await enKutsu('/avain')).text()};
+  /* Palvelun avain on voinut vaihtua: silloin vanha tilaus puretaan ensin. */
+  const s=await reg.pushManager.subscribe(o).catch(async e=>{if(e.name!=='InvalidStateError')throw e;await(await reg.pushManager.getSubscription())?.unsubscribe();return reg.pushManager.subscribe(o)});
+  const j=s.toJSON(),m=ET.user.uid+' '+j.endpoint;if(EN.s===m)return;
+  await ET.M.f.setDoc(eDoc('tilaukset',ET.user.uid+'_'+enId()),{uid:ET.user.uid,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,paivitetty:ET.M.f.serverTimestamp()});EN.s=m;saveEN();
+}
+async function enPois(){
+  EN.on=false;const had=EN.s;EN.s='';saveEN();if(!had)return;
+  const s=await(await navigator.serviceWorker.ready).pushManager.getSubscription();
+  await Promise.allSettled([s&&s.unsubscribe(),ET.M.f.deleteDoc(eDoc('tilaukset',ET.user.uid+'_'+enId()))]);
+}
+/* Kutsutaan suoraan napin painalluksesta, koska iPhone näyttää lupakysymyksen vain silloin. */
+async function enPaalle(){
+  let p='';try{p=await Notification.requestPermission();if(p==='granted'){await enTilaa();EN.on=true;saveEN();note('Saat ilmoituksen, kun kaveri haastaa sinut.','bell')}}catch(e){note('Ilmoituksia ei saatu päälle. Yritä hetken päästä uudelleen.','bell')}
+  if(p==='denied')S.dlg={t:'e-ilm'};render();
+}
+/* Avatessa: puhelin on voinut vaihtaa tai pudottaa tilauksen. */
+function enVarmista(){if(EN.on&&enTuki()==='ok'&&Notification.permission==='granted'&&navigator.onLine)enTilaa().catch(()=>{})}
+const enLopeta=async()=>{if(PUSH&&EN.on)await enPois()};
+function enLaheta(p,id){if(PUSH&&ET.user)enKutsu('/'+p,{peli:id}).catch(()=>{})}
+function enDlg(d){
+  if(d.t!=='e-ilm')return'';const t=enTuki();
+  return dlgBox('Ilmoitus haasteesta',`<p>${t==='koti'?'Lisää sovellus ensin iPhonen Koti-valikkoon ja avaa se sieltä. Ilmoitukset saa päälle vasta silloin.':t==='esto'?'Ilmoitukset on estetty tälle sivulle. Salli ne selaimen tai puhelimen asetuksista ja yritä uudelleen.':'Tämä selain ei tue ilmoituksia.'}</p><div class="row"><button class="btn lt" data-act="x">Selvä</button></div>`);
+}
+function enAct(a){
+  if(a!=='ilm')return;if(enTuki()!=='ok'){S.dlg={t:'e-ilm'};render();return}
+  if(EN.on)enPois().catch(()=>{}).then(()=>render());else enPaalle();
+}
+/* Ilmoituksen napautus avaa Etäpeli-näkymän. */
+navigator.serviceWorker?.addEventListener?.('message',e=>{if(e.data&&e.data.eta&&S.view!=='game'){S.dlg=null;S.view='eta';if(canEta())etInit();render()}});
+
+/* ---------- perheen lyhyt koodi ----------
+   Tunnin voimassa oleva kahdeksan merkin koodi, jonka takana on perheen varsinainen koodi. */
+const aika=(p,t=12000)=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n(Error('aika')),t))]);
+async function famKoodi(){
+  const own=!!(S.dlg&&S.dlg.own),c=fam.code,o=LS.get('darts.fk',null);let k='',err='';S.dlg={t:'fam',own,kb:true};render();
+  try{
+    const{db,f}=await aika(fbInit());
+    if(o&&o.c===c&&o.own===own&&Date.now()-o.t<3e6)k=o.k;
+    else{if(o&&(o.c!==c||Date.now()-o.t>36e5))f.deleteDoc(f.doc(db,'perhekutsut',o.k)).catch(()=>{});const n=lyhyt();await aika(f.setDoc(f.doc(db,'perhekutsut',n),{f:c,o:own,luotu:f.serverTimestamp()}));k=n;LS.set('darts.fk',{k,c,own,t:Date.now()})}
+  }catch(e){err='Koodia ei saatu. Tarkista verkko ja yritä uudelleen.'}
+  if(S.dlg&&S.dlg.t==='fam'&&S.dlg.kb){S.dlg={t:'fam',own,k,err};render()}
+}
+function famLiita(j){if(!fam||fam.code!==j.code)famSet(j.code,j.owner);else if(j.owner){fam.owner=true;saveFam()}S.dlg=null;S.view=S.game?S.view:'stats'}
+async function famHae(k){
+  let j=null,err='';S.dlg={t:'join',busy:true,v:k};render();
+  try{const{db,f}=await aika(fbInit()),d=(await aika(f.getDocFromServer(f.doc(db,'perhekutsut',k)))).data();if(d&&CODE.test(d.f))j={code:d.f,owner:!!d.o};else err='x'}
+  catch(e){err=e&&e.code==='permission-denied'?'x':'Yhteys ei toiminut. Tarkista verkko ja yritä uudelleen.'}
+  if(!S.dlg||S.dlg.t!=='join'||!S.dlg.busy)return;
+  if(j)famLiita(j);else S.dlg={t:'join',v:k,err:err==='x'?'Koodi ei kelpaa tai se on vanhentunut. Hae uusi koodi perheen luojan laitteelta.':err};render();
+}
+/* Kun perhekoodi vaihtuu, vanhaan perheeseen vievä lyhyt koodi poistetaan. */
+function famKPois(){const o=LS.get('darts.fk',null);if(!o||!FB)return;LS.set('darts.fk',null);FB.f.deleteDoc(FB.f.doc(FB.db,'perhekutsut',o.k)).catch(()=>{})}
 /* ---------- käynnistys ---------- */
 requestAnimationFrame(drawCam);
 PHONE.addEventListener('change',()=>render());
@@ -3675,10 +4150,10 @@ function boot(h){
   if(h.game&&Array.isArray(h.game.darts)){S.game=h.game;S.view=h.view||'game';S.ack=h.ack??-1}
   else{const c=LS.get('darts.cur',null);if(c&&Array.isArray(c.darts)&&MODES[c.mode])S.resume=c}
   if(!S.sel.length)S.sel=[{id:'guest-a',guest:true,name:'Pelaaja 1'},{id:'guest-b',guest:true,name:'Pelaaja 2'}];
-  famHash();render();connect();
+  famHash();eHash();render();connect();if(ER.on&&canEta())etInit();
 }
 /* Sovellus aukeaa myös ilman verkkoa, kun se on kerran avattu nettiosoitteesta. */
-if(/\.github\.io$/.test(location.hostname)&&navigator.serviceWorker)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(/\.github\.io$/.test(location.hostname)&&navigator.serviceWorker)(SWR=navigator.serviceWorker.register('sw.js')).catch(()=>{});
 try{window.claude?.hot?.snapshot?.(()=>({view:S.view,game:S.game,ack:S.ack,tour:S.tour}))}catch(e){}
 const H=window.claude?.hot;
 H&&H.ready?H.ready(boot):boot(H?.data??{});

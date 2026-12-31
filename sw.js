@@ -10,3 +10,12 @@ self.addEventListener('fetch',e=>{
     e.respondWith(caches.open(C).then(c=>c.match(r).then(m=>m||fetch(r).then(x=>{if(x.ok)c.put(r,x.clone());return x}))));
   }
 });
+/* Ilmoitus haasteesta. Näkyvissä oleva sovellus näyttää haasteen itse, mutta Applen laitteilla ilmoitus on pakko näyttää aina. */
+const OMA=()=>self.clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>L.filter(c=>c.url.startsWith(self.registration.scope)));
+self.addEventListener('push',e=>{
+  let d;try{d=e.data.json()}catch(x){d={otsikko:'Kaveri haastoi sinut',teksti:'Avaa Etäpeli ja vastaa.'}}
+  e.waitUntil(OMA().then(L=>!/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&L.some(c=>c.visibilityState==='visible')?0:self.registration.showNotification(d.otsikko,{body:d.teksti,icon:'icon-192.png',badge:'icon-badge.png',lang:'fi',tag:d.peli||'haaste',renotify:true})));
+});
+self.addEventListener('notificationclick',e=>{
+  e.notification.close();e.waitUntil(OMA().then(L=>{if(!L[0])return self.clients.openWindow(self.registration.scope+'#eta');L[0].postMessage({eta:1});return L[0].focus()}));
+});
