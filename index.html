@@ -439,7 +439,7 @@ button.slot{border:0;padding:0;width:100%;color:inherit;position:relative;cursor
 <main id="app"><div class="wrap"><p class="mute">Ladataan…</p></div></main>
 <nav class="nav" aria-label="Näkymät"><button data-act="nav-play"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/></svg></span>Peli</button><button data-act="nav-stats"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg></span>Tilastot</button><button data-act="nav-coach"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg></span>Valmentaja</button><button data-act="nav-cam"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg></span>Kamera</button></nav>
 <div id="ov"></div>
-<video id="camv0" class="camv" playsinline muted aria-hidden="true"></video><video id="camv1" class="camv" playsinline muted aria-hidden="true"></video>
+<video id="camv0" class="camv" playsinline muted aria-hidden="true"></video><video id="camv1" class="camv" playsinline muted aria-hidden="true"></video><video id="camv2" class="camv" playsinline muted aria-hidden="true"></video>
 <script>
 {
 /* ---------- perusteet ---------- */
@@ -1619,10 +1619,10 @@ window.addEventListener('online',()=>{famConnect();famFlush()});
 /* Kalibrointipisteet: tuplarenkaan ulkoreunan ja rajalangan risteykset (taulun mm-koordinaatit). */
 const CAL_B=[9,99,189,279].map(a=>pt(R.do,a));
 const CAL_TXT=['20 ja 1 (ylhäällä)','6 ja 10 (oikealla)','3 ja 19 (alhaalla)','11 ja 14 (vasemmalla)'];
-/* Kaksi kameraa: kumpikin tunnistaa itsenäisesti, ja tulokset yhdistetään (fuse). */
-const NCAM=2;
+/* Yhdestä kolmeen kameraa: jokainen tunnistaa itsenäisesti, ja tulokset yhdistetään (dartFuse). */
+const NCAM=3;
 const mkUnit=i=>({i,on:false,stream:null,devId:'',cx:null,pw:480,ph:360,cs:4,prev:null,ref:null,base:null,refHas:false,mask:null,gw:0,gh:0,maskN:0,
-  B2I:null,I2B:null,V:null,still:0,tip:null,blob:null,calMode:-1,tmp:[],drag:-1,status:'Ei päällä',err:''});
+  B2I:null,I2B:null,curC:null,refC:null,baseC:null,old:null,pose:null,vol:null,still:0,tip:null,blob:null,calMode:-1,tmp:[],drag:-1,status:'Ei päällä',err:''});
 function camCfg(){
   const c=Object.assign({sens:28,use:true},LS.get('darts.cam',{}));
   if(!Array.isArray(c.u))c.u=[{pts:c.pts||null,dev:c.dev||''}];
@@ -1650,35 +1650,24 @@ function homog(src,dst){
   const h=b.map((v,i)=>v/A[i][i]);h.push(1);return h;
 }
 const hap=(h,x,y)=>{const w=h[6]*x+h[7]*y+h[8];return[(h[0]*x+h[1]*y+h[2])/w,(h[3]*x+h[4]*y+h[5])/w]};
-/* Taulun normaalin katoamispiste kuvassa: tikan kärki on sitä lähempänä kuin siivet. */
-function vanish(u,h){
-  const cx=u.pw/2,cy=u.ph/2;
-  const a=h[0]-cx*h[6],b=h[1]-cx*h[7],c=h[3]-cy*h[6],d=h[4]-cy*h[7],e=h[6],f=h[7];
-  let f2=-(a*b+c*d)/(e*f);
-  if(!(f2>0&&isFinite(f2)))f2=-((a*a+c*c)-(b*b+d*d))/(e*e-f*f);
-  if(!(f2>0&&isFinite(f2)))return[cx,cy];
-  const F=Math.sqrt(f2),r1=[a/F,c/F,e],r2=[b/F,d/F,f];
-  const r3=[r1[1]*r2[2]-r1[2]*r2[1],r1[2]*r2[0]-r1[0]*r2[2],r1[0]*r2[1]-r1[1]*r2[0]];
-  if(Math.abs(r3[2])<1e-9)return null;
-  return[F*r3[0]/r3[2]+cx,F*r3[1]/r3[2]+cy];
-}
 function camGeom(u){
-  u.B2I=u.I2B=u.mask=u.V=null;u.maskN=0;
+  u.B2I=u.I2B=u.mask=u.pose=u.vol=u.poses=null;u.posOk=false;u.maskN=0;
   const P=uc(u).pts;if(!P||P.length<4)return;
   const img=P.map(([x,y])=>[x*u.pw,y*u.ph]);
   u.B2I=homog(CAL_B,img);u.I2B=homog(img,CAL_B);
   if(!u.B2I||!u.I2B){u.B2I=u.I2B=null;return}
   const cs=u.cs,gw=u.gw=Math.floor(u.pw/cs),gh=u.gh=Math.floor(u.ph/cs),m=new Uint8Array(gw*gh);let n=0;
   for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const[x,y]=hap(u.I2B,(i+.5)*cs,(j+.5)*cs);if(Math.hypot(x,y)<=215){m[j*gw+i]=1;n++}}
-  u.mask=m;u.maskN=n;u.V=vanish(u,u.B2I);
+  u.mask=m;u.maskN=n;u.mm=mmpx(camPose(u),0,0);
 }
-function camCal(u){camGeom(u);saveCam();u.prev=u.ref=u.base=null;u.refHas=false;u.tip=u.blob=null;
+const camClear=u=>{u.prev=u.ref=u.base=u.refC=u.baseC=u.old=null;u.refHas=u.big=u.wait=false;u.tip=u.blob=null;CAM.full=false};
+function camCal(u){camGeom(u);saveCam();camClear(u);
   uStatus(u,u.mask?'Kalibroitu. Pidä taulu tyhjänä hetki, sitten heitä.':'Kalibrointi ei onnistunut. Yritä uudelleen.');
   setStatus(CAM.ready?'Odottaa tikkaa':'Kalibroi taulu')}
 function grab(u){
   const v=$('#camv'+u.i);if(!v||v.readyState<2||!u.cx)return null;
   u.cx.drawImage(v,0,0,u.pw,u.ph);
-  const d=u.cx.getImageData(0,0,u.pw,u.ph).data,n=u.pw*u.ph,g=new Uint8Array(n);
+  const d=u.cx.getImageData(0,0,u.pw,u.ph).data,n=u.pw*u.ph,g=new Uint8Array(n);u.curC=d;
   for(let i=0,k=0;i<n;i++,k+=4)g[i]=(d[k]*77+d[k+1]*150+d[k+2]*29)>>8;
   return g;
 }
@@ -1692,93 +1681,209 @@ function cellsDiff(u,a,b){
   }
   return act;
 }
-function biggest(u,act){
-  const{gw,gh}=u,set=new Set(act),seen=new Set();let best=[];
-  for(const s of act){
-    if(seen.has(s))continue;const comp=[],st=[s];seen.add(s);
-    while(st.length){const c=st.pop();comp.push(c);const x=c%gw,y=(c-x)/gw;
-      for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){const nx=x+dx,ny=y+dy,k=ny*gw+nx;
-        if((dx||dy)&&nx>=0&&nx<gw&&ny>=0&&ny<gh&&set.has(k)&&!seen.has(k)){seen.add(k);st.push(k)}}}
-    if(comp.length>best.length)best=comp;
+/* Kameran asento taulun suhteen kalibroinnista: palauttaa 3D-pisteen (x,y taulussa, z ulos taulusta) paikan kuvassa. */
+function camPose(u){return u.pose||(u.pose=camPoses(u)[0])}
+function camPoses(u){
+  if(u.poses&&u.posK===u.B2I)return u.poses;
+  const h=u.B2I,cx=u.pw/2,cy=u.ph/2,a=h[0]-cx*h[6],b=h[1]-cx*h[7],c=h[3]-cy*h[6],d=h[4]-cy*h[7],e=h[6],f=h[7];
+  const p1=2*(a*b+c*d),q1=2*e*f,p2=a*a+c*c-b*b-d*d,q2=e*e-f*f,s=p1*p1+p2*p2;
+  let F=s?1/Math.sqrt(Math.max(1e-12,-(p1*q1+p2*q2)/s)):u.pw;
+  F=Math.max(u.pw*.42,Math.min(u.pw*2.8,F));
+  const r1=[a/F,c/F,e],r2=[b/F,d/F,f],t=[(h[2]-cx)/F,(h[5]-cy)/F,1],k=(Math.hypot(...r1)+Math.hypot(...r2))/2;
+  let r3=[r1[1]*r2[2]-r1[2]*r2[1],r1[2]*r2[0]-r1[0]*r2[2],r1[0]*r2[1]-r1[1]*r2[0]];const m=k/Math.hypot(...r3)*(r3[2]>0?-1:1);r3=r3.map(v=>v*m);
+  const P={F,H:h,n:[F*r3[0]+cx*r3[2],F*r3[1]+cy*r3[2],r3[2]],p:0},L=[P],l1=Math.hypot(...r1),l2=Math.hypot(...r2),dt=r1[0]*r2[0]+r1[1]*r2[1]+r1[2]*r2[2];
+  /* Kaukana oleva kamera: perspektiivi on niin heikko, ettei kuvasta näe, katsotaanko taulua esimerkiksi ylhäältä vai alhaalta.
+     Molemmat asennot otetaan ehdolle, ja tikat ratkaisevat, kumpi on oikea. */
+  if(Math.abs(l1-l2)/k>.06||Math.abs(dt)/(k*k)>.06||F>=u.pw*2.79){
+    const X=h[2],Y=h[5],A=h[0]-X*h[6],B=h[1]-X*h[7],C=h[3]-Y*h[6],D=h[4]-Y*h[7],E=A*A+B*B+C*C+D*D,det=A*D-B*C,q=Math.sqrt(Math.max(0,E*E-4*det*det)),S=Math.sqrt((E+q)/2),g1=Math.sqrt(Math.max(0,1-(A*A+C*C)/S/S)),g2=Math.sqrt(Math.max(0,1-(B*B+D*D)/S/S))*(A*B+C*D>0?-1:1),z=-Math.abs(det)/S/S*S/(u.pw*2.2);
+    const nx=C*g2-g1*D,ny=g1*B-A*g2;if(Math.hypot(nx,ny)>.12*S)for(const sg of[1,-1])L.push({F:u.pw*2.2,H:h,n:[sg*nx+X*z,sg*ny+Y*z,z],p:0});
   }
-  return best;
+  u.poses=L;u.posK=u.B2I;return L;
 }
-/* Kärjen paikka: tikan pääakselin pää. Siipipää on leveämpi; epäselvässä tilanteessa ratkaisee perspektiivi.
-   q kertoo, kuinka luotettava tulos on: pitkä näkyvä tikka ja selvä ero päiden välillä. */
-function tipFrom(u,cur,ref,comp){
-  const{pw,cs,gw,gh}=u,t=CAM.cfg.sens,P=[],cells=new Set();
-  /* Mukaan myös naapuriruudut, ettei ohut kärki putoa pois. */
-  for(const c of comp){const i=c%gw,j=(c-i)/gw;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const a=i+dx,b=j+dy;if(a>=0&&a<gw&&b>=0&&b<gh)cells.add(b*gw+a)}}
-  for(const c of cells){const i=c%gw,j=(c-i)/gw;
-    for(let y=j*cs;y<j*cs+cs;y++)for(let x=i*cs;x<i*cs+cs;x++){const o=y*pw+x;if(Math.abs(cur[o]-ref[o])>t)P.push([x+.5,y+.5])}}
-  if(P.length<8)return null;
-  let mx=0,my=0;P.forEach(p=>{mx+=p[0];my+=p[1]});mx/=P.length;my/=P.length;
-  let sxx=0,syy=0,sxy=0;P.forEach(([x,y])=>{const dx=x-mx,dy=y-my;sxx+=dx*dx;syy+=dy*dy;sxy+=dx*dy});
-  const th=.5*Math.atan2(2*sxy,sxx-syy),ex=Math.cos(th),ey=Math.sin(th);
-  const T=P.map(([x,y])=>(x-mx)*ex+(y-my)*ey).sort((a,b)=>a-b);
-  const lo=T[Math.floor(T.length*.005)],hi=T[Math.ceil(T.length*.995)-1],L=hi-lo;
-  if(L<8)return{x:mx,y:my,P,q:.2};
-  const q=L*.3,nA=T.filter(v=>v<lo+q).length,nB=T.filter(v=>v>hi-q).length;
-  const A=[mx+lo*ex,my+lo*ey],B=[mx+hi*ex,my+hi*ey];
-  let useA=nA<=nB;
-  const V=u.V;
-  if(V){const dA=Math.hypot(A[0]-V[0],A[1]-V[1]),dB=Math.hypot(B[0]-V[0],B[1]-V[1]);
-    if(Math.max(dA,dB)/Math.max(1,Math.min(dA,dB))>1.1&&!(nA>nB*1.6||nB>nA*1.6))useA=dA<dB}
-  const p=useA?A:B,clear=Math.abs(nA-nB)/Math.max(1,nA+nB);
-  return{x:p[0],y:p[1],P,q:(.25+clear)*Math.min(1,L/(u.pw*.08))};
+const p3=(Q,x,y,z)=>{const h=Q.H,n=Q.n,w=h[6]*x+h[7]*y+h[8]+n[2]*z;return[(h[0]*x+h[1]*y+h[2]+n[0]*z)/w,(h[3]*x+h[4]*y+h[5]+n[1]*z)/w]};
+/* Vertailukuvan pieni siirtymä ja kirkkausero: taulu tärähtää osumasta, ja kameran valotus elää. */
+function camAlign(u,cur,ref){
+  const{pw:w,ph:h,cs,gw,mask}=u,H=new Uint32Array(256);let dx=0,dy=0,n=0;
+  /* Valotus: vaaleiden kohtien kirkkaussuhteen mediaani. Tikka ja varjot ovat vähemmistönä. */
+  for(let j=1;j<u.gh-1;j++)for(let i=1;i<gw-1;i++){if(!mask[j*gw+i])continue;const k=((j*cs+1)*w+i*cs+1)*4+1,r=ref[k]+ref[k+4]+ref[k+w*4]+ref[k+w*4+4],c=cur[k]+cur[k+4]+cur[k+w*4]+cur[k+w*4+4];if(r>280&&r<980){H[Math.max(0,Math.min(255,(c/r*128)|0))]++;n++}}
+  let g=1;if(n>50){let a=0,m=0;while(a+H[m]<n/2)a+=H[m++];g=(m+(n/2-a)/Math.max(1,H[m]))/128;if(g<.6||g>1.6)g=1}
+  for(let it=0;it<4;it++){
+    let a=0,b=0,c=0,p=0,q=0;
+    for(let j=1;j<u.gh-1;j++)for(let i=1;i<gw-1;i++){if(!mask[j*gw+i])continue;
+      const x=i*cs+((j*7+i*3)&3),y=j*cs+((i*5+j)&3),X=x+dx,Y=y+dy,ix=X|0,iy=Y|0;if(ix<1||iy<1||ix>w-3||iy>h-3)continue;
+      const fx=X-ix,fy=Y-iy,k=(iy*w+ix)*4+1,L=q=>ref[q]*(1-fx)*(1-fy)+ref[q+4]*fx*(1-fy)+ref[q+w*4]*(1-fx)*fy+ref[q+w*4+4]*fx*fy;
+      const r=cur[(y*w+x)*4+1]-g*L(k);if(Math.abs(r)>(it?22:60))continue;
+      const jx=g*(L(k+4)-L(k-4))/2,jy=g*(L(k+w*4)-L(k-w*4))/2;a+=jx*jx;b+=jx*jy;c+=jy*jy;p+=jx*r;q+=jy*r}
+    const D=a*c-b*b;if(!(D>1))break;dx+=(c*p-b*q)/D;dy+=(a*q-b*p)/D;if(Math.abs(dx)>6||Math.abs(dy)>6)return{dx:0,dy:0,g,o:0};
+  }
+  return{dx,dy,g,o:0};
 }
-const bigLimit=u=>Math.max(40,u.maskN*.06);
+/* Alue, jossa tikka voi näkyä: taulu ja sen edessä oleva tila 16 cm:iin asti. */
+function camVol(u){
+  if(u.vol&&u.volK===u.B2I)return u.vol;const m=new Uint8Array(u.gw*u.gh);
+  for(const{H:h,n}of camPoses(u))for(const z of[0,40,80,120,160]){const a=h[0],b=h[1],c=h[2]+n[0]*z,d=h[3],e=h[4],f=h[5]+n[1]*z,g=h[6],i=h[7],k=h[8]+n[2]*z;
+    const I=[e*k-f*i,c*i-b*k,b*f-c*e,f*g-d*k,a*k-c*g,c*d-a*f,d*i-e*g,b*g-a*i,a*e-b*d],R0=z?188:215;
+    for(let j=0;j<u.gh;j++)for(let q=0;q<u.gw;q++){const[x,y]=hap(I,(q+.5)*u.cs,(j+.5)*u.cs);if(Math.hypot(x,y)<=R0)m[j*u.gw+q]=1}}
+  u.vol=m;u.volK=u.B2I;return m}
+/* Muutoskartta: +1 tikka, vähän varjo, -1 ennallaan. Varjo himmentää taulua mutta säilyttää sen värin. */
+function camChange(u,cur,ref){
+  const{pw:w,ph:h,cs,gw,gh}=u,mask=camVol(u),al=camAlign(u,cur,ref),n=w*h,D=new Float32Array(n*3),W=new Float32Array(n*3);
+  let x0=w,x1=0,y0=h,y1=0;for(let j=0;j<gh;j++)for(let i=0;i<gw;i++)if(mask[j*gw+i]){x0=Math.min(x0,i*cs);x1=Math.max(x1,i*cs+cs);y0=Math.min(y0,j*cs);y1=Math.max(y1,j*cs+cs)}
+  x0=Math.max(8,x0);y0=Math.max(8,y0);x1=Math.min(w-9,x1);y1=Math.min(h-9,y1);
+  const ox=Math.floor(al.dx),oy=Math.floor(al.dy),fx=al.dx-ox,fy=al.dy-oy,a=(1-fx)*(1-fy),b=fx*(1-fy),c=(1-fx)*fy,d=fx*fy,hist=new Uint32Array(256);let cnt=0;
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=(y*w+x)*3,k=((y+oy)*w+x+ox)*4,q=(y*w+x)*4;for(let s=0;s<3;s++){const v=al.g*(ref[k+s]*a+ref[k+4+s]*b+ref[k+w*4+s]*c+ref[k+w*4+4+s]*d)+al.o;W[i+s]=v;D[i+s]=cur[q+s]-v}
+    if(((x+y)&3)===0&&mask[((y/cs)|0)*gw+((x/cs)|0)]){hist[Math.min(255,Math.abs(D[i+1])*4|0)]++;cnt++}}
+  let med=0,acc=0;while(med<255&&(acc+=hist[med])<cnt/2)med++;
+  const sig=Math.max(.6,med/4*1.48),T=Math.max(7,CAM.cfg.sens*.32,sig*2.6),V=new Float32Array(n),G=new Float32Array(n);
+  let N=0,M=0;
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){if(!mask[((y/cs)|0)*gw+((x/cs)|0)])continue;
+    let r=0,g=0,l=0,R=0,g2=0,l2=0,hf=0;for(let yy=-1;yy<=1;yy++)for(let xx=-1;xx<=1;xx++){const i=((y+yy)*w+x+xx)*3,k=(xx?1:2)*(yy?1:2)/16;r+=D[i]*k;g+=D[i+1]*k;l+=D[i+2]*k;R+=W[i]*k;g2+=W[i+1]*k;l2+=W[i+2]*k}
+    /* Rajalankojen kohdalla pienikin siirtymä näkyy: kynnys nousee kuvan jyrkkyyden mukaan. */
+    const i=(y*w+x)*3;hf=(Math.abs(W[i+4]-W[i-2])+Math.abs(W[i+w*3+1]-W[i-w*3+1]))*.09;
+    const m=Math.max(Math.abs(r),Math.abs(g),Math.abs(l)),t=T+hf,o=y*w+x;G[o]=m/t;if(m<t){V[o]=-Math.min(1,2*(1-m/t));continue}
+    const C=[R+r,g2+g,l2+l],s=(C[0]*R+C[1]*g2+C[2]*l2)/(R*R+g2*g2+l2*l2+1),e=Math.max(Math.abs(C[0]-s*R),Math.abs(C[1]-s*g2),Math.abs(C[2]-s*l2)),br=Math.max(R,g2,l2);
+    const sh=s<1.35&&s>.33&&e<Math.max(t*.9,br*.05);V[o]=sh?(s<1?.12:.02):Math.min(1,.4+.6*(m/t-1));N++;if(!sh)M++}
+  return{V,G,N,M,T,x0,x1,y0,y1};
+}
+/* Tikan sovitus: kokeillaan kärjen paikkoja ja kallistuksia ja valitaan se, jossa tikan akseli osuu muutokseen ja kärjen edessä taulu on ennallaan. */
+const DART_L=[2,6,10,15,20,26,33,40,48,56,64,72,82,92,102,112,122,132],DART_P=[-5,-9,-14,-20];
+function dartFit(u,ch,old){
+  const{pw:w,ph:h}=u,Q=camPose(u),V=ch.V,at=(x,y)=>{x|=0;y|=0;return x<0||y<0||x>=w||y>=h?0:old&&old[y*w+x]&&V[y*w+x]<0?0:V[y*w+x]};
+  /* Tikan kuvapisteet harvennettuna ja kärjen ehdokkaat. */
+  const X=[],C=[];for(let y=ch.y0;y<ch.y1;y++)for(let x=ch.x0;x<ch.x1;x++)if(V[y*w+x]>.3)X.push([x+.5,y+.5]);
+  for(let y=ch.y0;y<ch.y1;y+=2)for(let x=ch.x0;x<ch.x1;x+=2){if(ch.G[y*w+x]<.8)continue;const[bx,by]=hap(u.I2B,x+.5,y+.5);if(Math.hypot(bx,by)<=212)C.push([bx,by])}
+  if(X.length<12||C.length<4)return null;
+  const thin=(P,n)=>{if(P.length<=n)return P;const o=[],k=P.length/n;for(let i=0;i<n;i++)o.push(P[(i*k)|0]);return o},X1=thin(X,90),X2=thin(X,400);
+  const val=(x,y,dx,dy,PX)=>{
+    const n=1/Math.hypot(dx,dy,1),ax=dx*n,ay=dy*n,A=p3(Q,x,y,0),B=p3(Q,x+ax*146,y+ay*146,n*146),M=p3(Q,x+ax*26,y+ay*26,n*26),N=p3(Q,x+ax*104,y+ay*104,n*104);
+    const ex=B[0]-A[0],ey=B[1]-A[1],L=Math.hypot(ex,ey)||1e-6,ux=ex/L,uy=ey/L,k=mmpx(Q,x,y),tm=Math.hypot(M[0]-A[0],M[1]-A[1]),tn=Math.hypot(N[0]-A[0],N[1]-A[1]),k2=k*L/Math.max(1,L)*1.25;
+    let s=0;for(const l of DART_L){const p=p3(Q,x+ax*l,y+ay*l,n*l),v=at(p[0],p[1]);s+=Math.min(1,v*1.6)}s/=DART_L.length;
+    let pre=0;for(const l of DART_P){const p=p3(Q,x+ax*l,y+ay*l,n*l);pre-=Math.min(.6,at(p[0],p[1]))}pre/=DART_P.length;
+    let bad=0;for(const[px,py]of PX){const t=(px-A[0])*ux+(py-A[1])*uy,q=Math.abs((py-A[1])*ux-(px-A[0])*uy);
+      const r=t<tm?3*k:t<tn?5.2*k2:23*k2,e=Math.max(q-r-1,-1.5-t-1*k,t-L*1.12-3*k,0);bad+=Math.min(1,e/(5*k+1))*(t<0&&q<7*k?3:1)}
+    const tx=dx/.3,ty=(dy+.15)/.3;return s*1.2+pre*.6-2.4*bad/PX.length-.05*(tx*tx+ty*ty)};
+  const TX=[-.32,-.16,0,.16,.32],TY=[-.6,-.42,-.27,-.13,0,.15];let best=[];
+  for(const[x,y]of thin(C,500)){let b=-99,bx,by;for(const dx of TX)for(const dy of TY){const v=val(x,y,dx,dy,X1);if(v>b){b=v;bx=dx;by=dy}}best.push([b,x,y,bx,by])}
+  best.sort((a,b)=>b[0]-a[0]);const pick=[];for(const b of best){if(pick.every(p=>Math.hypot(p[1]-b[1],p[2]-b[2])>6))pick.push(b);if(pick.length>=6)break}
+  let top=null,sec=-9;for(const b0 of pick){let b=[val(b0[1],b0[2],b0[3],b0[4],X2),...b0.slice(1)],s=[4,4,.09,.09];for(let it=0;it<7;it++){for(let k=0;k<4;k++)for(const sg of[-1,1]){const c=b.slice();c[k+1]+=sg*s[k];if(Math.abs(c[3])>.5||c[4]<-.8||c[4]>.35)continue;c[0]=val(c[1],c[2],c[3],c[4],X2);if(c[0]>b[0])b=c}s=s.map(v=>v*.65)}
+    if(!top||b[0]>top[0])top=b}
+  return{s:top[0],x:top[1],y:top[2],dx:top[3],dy:top[4]};
+}
+const mmpx=(Q,x,y)=>{const a=p3(Q,x-5,y,0),b=p3(Q,x+5,y,0),c=p3(Q,x,y-5,0),d=p3(Q,x,y+5,0);return Math.sqrt(Math.abs((b[0]-a[0])*(d[1]-c[1])-(b[1]-a[1])*(d[0]-c[0])))/10};
+/* Tarkennus: suora rungon keskikohtien läpi, sitten kärki siitä, missä muutos suoralla alkaa. */
+function tipFine(u,ch,F,old){
+  const{pw:w,ph:h}=u,Q=u.pose,V=ch.V,G=ch.G,n=1/Math.hypot(F.dx,F.dy,1),ax=F.dx*n,ay=F.dy*n,k=mmpx(Q,F.x,F.y);
+  const A=p3(Q,F.x,F.y,0),B=p3(Q,F.x+ax*100,F.y+ay*100,n*100),L=Math.hypot(B[0]-A[0],B[1]-A[1]);if(L<14)return{x:A[0],y:A[1],L};
+  let ex=(B[0]-A[0])/L,ey=(B[1]-A[1])/L;const P=[];
+  for(let t=2;t<L*.92;t+=1){const cx=A[0]+ex*t,cy=A[1]+ey*t,r=Math.max(4,4.6*k);let s=0,c=0,edge=0;for(let q=-r;q<=r;q+=.5){const X=(cx-ey*q)|0,Y=(cy+ex*q)|0;if(X<1||Y<1||X>=w-1||Y>=h-1)continue;const v=V[Y*w+X];if(v>.25){s+=v;c+=v*q;if(Math.abs(q)>r-1)edge=1}}if(s>1.5&&!edge)P.push([t,c/s,s])}
+  let m=0,b=0;if(P.length>=8){let Wt=P.map(p=>1);for(let it=0;it<6;it++){let S=0,St=0,Sq=0,Stt=0,Stq=0;P.forEach(([t,q],i)=>{const W=Wt[i];S+=W;St+=W*t;Sq+=W*q;Stt+=W*t*t;Stq+=W*t*q});const D=S*Stt-St*St;if(!D)break;m=(S*Stq-St*Sq)/D;b=(Sq-m*St)/S;Wt=P.map(([t,q])=>{const e=Math.abs(q-m*t-b);return e<.6?1:e<3?.36/(e*e):0})}
+    if(Math.abs(m)>.25||Math.abs(b)>5*k+2){m=b=0}}
+  const ox=A[0]-ey*b,oy=A[1]+ex*b,l=Math.hypot(1,m),fx=(ex-ey*m)/l,fy=(ey+ex*m)/l;
+  /* muutoksen alku suoralla */
+  const lo=-Math.round(34*k),hi=Math.round(L*.45),S=[];for(let t=lo;t<=hi;t++){let v=-1;for(const q of[-.7,0,.7]){const X=Math.round(ox+fx*t-fy*q-.5),Y=Math.round(oy+fy*t+fx*q-.5);if(X>=0&&Y>=0&&X<w&&Y<h){const i=Y*w+X;const c=V[i];v=Math.max(v,c>.3?1:c>0?0:Math.min(0,(G[i]-1)*1.6))}}S.push(v)}
+  let tot=S.reduce((a,v)=>a+v,0),pre=0,bs=-1e9,bt=0;for(let i=0;i<S.length;i++){const sc=tot-pre-pre-Math.abs(lo+i)*.16/Math.max(1,k*.8);if(sc>bs){bs=sc;bt=i}pre+=S[i]}
+  const t=lo+bt;return{x:ox+fx*t,y:oy+fy*t,L,ex:fx,ey:fy};
+}
+/* Yhden kameran tulos: kärki, akselin suunta taulussa ja epävarmuus akselin suunnassa (sa) ja sivulle (sl), mm. */
+function dartFind(u,ch,old){
+  let F=null;const PL=camPoses(u);
+  if(PL.length<2||u.posOk)F=dartFit(u,ch,old);
+  else{let b=null;for(const Q of PL){u.pose=Q;const f=dartFit(u,ch,old);Q.p+=f?f.s:-1;f&&(Q.f=f)}for(const Q of PL)if(!b||Q.p>b.p)b=Q;u.pose=b;F=b.f;for(const Q of PL)Q.f=null;u.posOk=PL.every(Q=>Q===b||b.p-Q.p>1.2)}
+  if(!F||F.s<-.4)return null;
+  const t=tipFine(u,ch,F,old),[x,y]=hap(u.I2B,t.x,t.y),r={x,y,s:F.s,F,t,ch,dx:0,dy:1,sa:12,sl:12};
+  if(t.ex===undefined)return r;
+  const[x2,y2]=hap(u.I2B,t.x+t.ex*6,t.y+t.ey*6),L=Math.hypot(x2-x,y2-y)||1;r.dx=(x2-x)/L;r.dy=(y2-y)/L;
+  /* Kärki voi jatkua aiemman tikan taakse: silloin paikka tiedetään vain sivusuunnassa. */
+  let hid=0;if(old)for(let q=1;q<=7;q++){const X=Math.round(t.x-t.ex*q-.5),Y=Math.round(t.y-t.ey*q-.5);if(X>=0&&Y>=0&&X<u.pw&&Y<u.ph&&old[Y*u.pw+X])hid++}
+  const weak=Math.max(0,1.15-F.s);r.sa=(hid>=3?26:1.6*L/6)+weak*14;r.sl=1+weak*5;r.hid=hid>=3;return r;
+}
+/* Kameroiden yhdistäminen: jokainen antaa suoran, jolla kärki on. Suorien leikkaus kertoo paikan, vaikka kärki jäisi yhdeltä piiloon. */
+function dartFuse(H){
+  if(!H.length)return null;
+  const mix=L=>{let a=0,b=0,c=0,p=0,q=0;for(const h of L){const A=1/(h.sa*h.sa),B=1/(h.sl*h.sl),xx=A*h.dx*h.dx+B*h.dy*h.dy,xy=(A-B)*h.dx*h.dy,yy=A*h.dy*h.dy+B*h.dx*h.dx;a+=xx;b+=xy;c+=yy;p+=xx*h.x+xy*h.y;q+=xy*h.x+yy*h.y}
+    const D=a*c-b*b,x=(c*p-b*q)/D,y=(a*q-b*p)/D;let e=0;for(const h of L){const u=(x-h.x)*h.dx+(y-h.y)*h.dy,v=(y-h.y)*h.dx-(x-h.x)*h.dy;e=Math.max(e,Math.hypot(u/h.sa,v/h.sl))}return{x,y,e,n:L.length,sd:Math.sqrt((a+c)/D/2)}};
+  const S=[];for(let m=1;m<1<<H.length;m++)S.push(H.filter((_,i)=>m>>i&1));
+  let top=null;for(const L of S){const r=mix(L),v=L.reduce((t,h)=>t+1+Math.min(1,Math.max(0,h.s))*.5,0)-(r.e>3?(r.e-3)*1.2:0)-r.sd*.02;if(!top||v>top.v)top={...r,v,L}}
+  return top;
+}
+/* Käsi tai pelaaja taulun edessä: muutos on paljon tikkaa suurempi. Varjoja ei lasketa mukaan. */
+const bigLimit=u=>Math.max(60,u.maskN*.35),bigDart=u=>12000*u.mm*u.mm;
+/* Kun mittasin simulaatiolla, oikean tikan sovitus sai aina yli 1,0 ja pysähtynyt käsi yleensä alle sen. Heikompi muutos varmistetaan pidempään. */
+const DART_OK=1.15,DART_MIN=.7,DART_ALA=7500;
+const setRef=(u,g,empty)=>{u.ref=g;u.refC=u.curC;if(empty){u.base=g;u.baseC=u.curC;u.refHas=false;u.old=null;u.tip=u.blob=null}};
 function tick(){CAM.u.forEach(tickU)}
 function tickU(u){
   if(!u.on||u.calMode>=0||u.drag>=0)return;
+  /* Hidas kone tai kamera voi toistaa samaa kuvaa. Silloin liikkuva käsi näyttäisi pysähtyneeltä. */
+  if(u.fn){if(u.fn===u.fnSeen&&Date.now()-u.fnT<1500)return;u.fnSeen=u.fn;u.fnT=Date.now()}
   const cur=grab(u);if(!cur||!u.mask)return;
   const prev=u.prev;u.prev=cur;
-  if(!u.ref){u.ref=u.base=cur;u.refHas=false;uStatus(u,'Odottaa tikkaa');return}
+  if(!u.ref){setRef(u,cur,true);uStatus(u,'Odottaa tikkaa');return}
   if(!prev)return;
   if(cellsDiff(u,cur,prev).length>2){if(u.still>=3)uStatus(u,'Liikettä…');u.still=0;return}
   u.still++;
-  if(u.still===3)judge(u,cur);
-  else if(u.still===30&&cellsDiff(u,cur,u.ref).length>bigLimit(u)){u.ref=u.base=cur;u.refHas=false;u.tip=u.blob=null;uStatus(u,'Kuva muuttui paljon. Taulu oletetaan nyt tyhjäksi.')}
+  if(u.still===3||u.wait&&(u.still===12||CAM.pend&&u.wp!==CAM.pend))judge(u,cur);
+  else if(u.still===30&&u.big){setRef(u,cur,true);u.big=u.wait=false;CAM.full=false;uStatus(u,'Kuva muuttui paljon. Taulu oletetaan nyt tyhjäksi.')}
 }
 function judge(u,cur){
+  u.big=u.wait=false;u.wp=CAM.pend;
   const act=cellsDiff(u,cur,u.ref);
-  if(act.length<2){u.ref=cur;if(!u.refHas)u.base=cur;uStatus(u,'Odottaa tikkaa');return}
-  if(u.refHas&&cellsDiff(u,cur,u.base).length<3){u.ref=u.base=cur;u.refHas=false;u.tip=u.blob=null;uStatus(u,'Tikat poistettu');outFrom(u);return}
-  if(act.length>bigLimit(u)){uStatus(u,'Kuvassa iso muutos, odotetaan…');return}
-  const r=tipFrom(u,cur,u.ref,biggest(u,act));
-  if(!r){u.ref=cur;return}
-  let same=0;r.P.forEach(([x,y])=>{const o=(y|0)*u.pw+(x|0);if(Math.abs(cur[o]-u.base[o])<=CAM.cfg.sens)same++});
-  if(u.refHas&&same>r.P.length*.6){u.ref=cur;uStatus(u,'Tikka poistettu');return}
-  u.ref=cur;u.refHas=true;u.tip=[r.x,r.y];u.blob=r.P;
-  const[bx,by]=hap(u.I2B,r.x,r.y);
-  uStatus(u,'Näki: '+lab(scoreXY(bx,by)));
-  report(u,{bx,by,q:r.q});
+  if(act.length<2){setRef(u,cur,!u.refHas);uStatus(u,'Odottaa tikkaa');return}
+  if(act.length>bigLimit(u)){u.big=true;uStatus(u,'Kuvassa iso muutos, odotetaan…');return}
+  const mm2=u.mm*u.mm,min=Math.max(20,45*mm2);
+  if(u.refHas&&camChange(u,u.curC,u.baseC).M<min*2){setRef(u,cur,true);uStatus(u,'Tikat poistettu');outFrom(u);return}
+  const ch=camChange(u,u.curC,u.refC);
+  if(ch.M>bigDart(u)){u.big=true;uStatus(u,'Kuvassa iso muutos, odotetaan…');return}
+  if(ch.M<min){setRef(u,cur,!u.refHas);uStatus(u,'Odottaa tikkaa');return}
+  /* Tikka poistettu: muuttunut kohta näyttää taas tyhjältä taululta. */
+  const P=[],w=u.pw,al=camAlign(u,u.curC,u.baseC);let same=0;
+  for(let y=ch.y0;y<ch.y1;y++)for(let x=ch.x0;x<ch.x1;x++){const o=y*w+x;if(ch.V[o]<=.3)continue;P.push([x+.5,y+.5]);const b=(Math.round(y+al.dy)*w+Math.round(x+al.dx))*4+1;if(Math.abs(u.curC[o*4+1]-al.g*u.baseC[b])<=CAM.cfg.sens)same++}
+  if(u.refHas&&same>P.length*.6){setRef(u,cur);uStatus(u,'Tikka poistettu');return}
+  let h=dartFind(u,ch,u.old);if(h&&h.s<DART_MIN)h=null;
+  if(!(h&&(h.s>=DART_OK&&ch.M<DART_ALA*mm2||CAM.pend))&&u.still<12){u.wait=true;uStatus(u,'Muutos näkyy, varmistetaan…');return}
+  const was={ref:u.ref,refC:u.refC,refHas:u.refHas,old:u.old&&u.old.slice()};
+  camSave(u,h);
+  setRef(u,cur);
+  if(!h){uStatus(u,'Muutos ei näyttänyt tikalta');return}
+  u.refHas=true;u.tip=[h.t.x,h.t.y];u.blob=P;
+  if(!u.old)u.old=new Uint8Array(w*u.ph);for(let i=0;i<ch.V.length;i++)if(ch.V[i]>.25)u.old[i]=1;
+  uStatus(u,'Näki: '+lab(scoreXY(h.x,h.y))+(h.hid?', kärki piilossa':''));
+  report(u,h,was);
 }
-/* Yhdistäminen: odotetaan hetki, että kaikki kalibroidut kamerat ehtivät nähdä tikan.
-   Lähellä toisiaan olevat tulokset keskiarvoistetaan luotettavuudella painottaen;
-   jos kamerat ovat eri mieltä, käytetään luotettavampaa. Jos vain yksi näki tikan, käytetään sitä. */
-const FUSE_MS=700,FUSE_MM=20;
-function report(u,h){
-  if(!CAM.pend){CAM.pend=[];CAM.pendT=setTimeout(flush,FUSE_MS)}
-  CAM.pend=CAM.pend.filter(x=>x.i!==u.i);CAM.pend.push({i:u.i,...h});
+/* Yhdistäminen: odotetaan hetki, että kaikki kalibroidut kamerat ehtivät nähdä tikan. */
+const FUSE_MS=900,camBusy=u=>u.on&&u.mask&&u.calMode<0&&(u.still<3||u.big||u.wait);
+function report(u,h,was){
+  if(!CAM.pend){CAM.pend=[];CAM.pend0=Date.now();CAM.pendT=setTimeout(flush,FUSE_MS)}
+  CAM.pend=CAM.pend.filter(x=>x.i!==u.i);CAM.pend.push({i:u.i,x:h.x,y:h.y,dx:h.dx,dy:h.dy,sa:h.sa,sl:h.sl,s:h.s,was});
   if(CAM.pend.length>=CAM.u.filter(x=>x.on&&x.mask).length)flush();
 }
-function fuse(hits){
-  if(hits.length===1)return{x:hits[0].bx,y:hits[0].by,how:`kamera ${hits[0].i+1}`};
-  const[a,b]=hits,d=Math.hypot(a.bx-b.bx,a.by-b.by);
-  if(d<=FUSE_MM){const w=a.q+b.q||1;return{x:(a.bx*a.q+b.bx*b.q)/w,y:(a.by*a.q+b.by*b.q)/w,how:'2 kameraa'}}
-  const h=a.q>=b.q?a:b;return{x:h.bx,y:h.by,how:`kamera ${h.i+1}, toinen eri mieltä`};
-}
 function flush(){
-  clearTimeout(CAM.pendT);const p=CAM.pend;CAM.pend=null;if(!p||!p.length)return;
-  const f=fuse(p),x=Math.round(f.x*10)/10,y=Math.round(f.y*10)/10;
-  camEvent({t:'dart',...scoreXY(f.x,f.y),x,y,how:f.how});
+  clearTimeout(CAM.pendT);const p=CAM.pend;if(!p||!p.length)return;
+  /* Jos jokin kamera näkee vielä liikettä tai käden, odotetaan. Käsi taulun edessä mitätöi havainnon. */
+  if(CAM.u.some(camBusy)&&Date.now()-CAM.pend0<2600){CAM.pendT=setTimeout(flush,150);return}
+  CAM.pend=null;
+  if(CAM.u.some(u=>u.on&&u.mask&&u.big)){for(const h of p){const u=CAM.u[h.i];Object.assign(u,h.was);u.tip=u.blob=null;u.still=0}return}
+  const f=dartFuse(p);if(!f)return;const x=Math.round(f.x*10)/10,y=Math.round(f.y*10)/10;
+  CAM.lastOut=0;
+  camEvent({t:'dart',...scoreXY(f.x,f.y),x,y,un:f.sd>4||f.e>3,how:f.n>1?f.n+' kameraa':`kamera ${f.L[0].i+1}`});
 }
 /* Tikkojen poisto: ensimmäinen kamera, joka huomaa tyhjän taulun, ratkaisee. Muiden ilmoitukset ohitetaan hetken. */
 function outFrom(u){
+  CAM.full=false;
   const now=Date.now();if(now-CAM.lastOut<4000)return;CAM.lastOut=now;
-  if(CAM.pend)flush();
+  clearTimeout(CAM.pendT);CAM.pend=null;
   camEvent({t:'out'});
+}
+/* Vianhaku: viimeisten tunnistusten kuvat pysyvät vain tämän sivun muistissa, kunnes käyttäjä tallentaa ne tiedostoksi. */
+function camSave(u,h){
+  const L=CAM.shots=CAM.shots||[];
+  L.push({kamera:u.i+1,aika:new Date().toISOString(),w:u.pw,h:u.ph,pisteet:uc(u).pts,herkkyys:CAM.cfg.sens,tulos:h?{x:+h.x.toFixed(1),y:+h.y.toFixed(1),s:+h.s.toFixed(2),piilossa:!!h.hid,osuma:lab(scoreXY(h.x,h.y))}:null,cur:u.curC,ref:u.refC});
+  if(L.length>6)L.shift();
+}
+function camExport(){
+  const c=document.createElement('canvas'),x=c.getContext('2d'),png=(d,w,h)=>{c.width=w;c.height=h;x.putImageData(new ImageData(new Uint8ClampedArray(d),w,h),0,0);return c.toDataURL('image/jpeg',.92)};
+  const L=(CAM.shots||[]).map(q=>({...q,cur:png(q.cur,q.w,q.h),ref:png(q.ref,q.w,q.h)}));if(!L.length)return;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({sovellus:'darts-kamera',kuvat:L})],{type:'application/json'}));a.download='darts-kamerakuvat.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
 const legPending=()=>{const g=S.game,st=S.st;return!!(S.view==='game'&&g&&st&&st.last&&(st.last.win||st.over)&&st.closedAt===g.darts.length&&S.ack!==g.darts.length)};
 function camEvent(ev){
@@ -1786,9 +1891,11 @@ function camEvent(ev){
   if(CAM.cfg.use&&!S.dlg&&fixOn()){if(ev.t!=='dart'){setStatus('Tikat poistettu');return}fixEnd();render()}
   const live=CAM.cfg.use&&S.view==='game'&&S.game&&S.st&&!S.st.over&&!S.dlg&&!isBotTurn();
   if(ev.t==='dart'){
-    CAM.log.unshift(lab(ev));CAM.log.length=Math.min(CAM.log.length,8);setStatus('Tunnistettu: '+lab(ev)+(CAM.u.filter(u=>u.on&&u.mask).length>1?` (${ev.how})`:''));
+    /* Vuoro on jo täynnä ja tikat ovat vielä taulussa: uusi havainto on käsi tai liikahtanut tikka. */
+    if(live&&CAM.full&&!S.st.turn.length){setStatus('Poista ensin tikat taulusta');return}
+    CAM.log.unshift(lab(ev));CAM.log.length=Math.min(CAM.log.length,8);setStatus('Tunnistettu: '+lab(ev)+(CAM.u.filter(u=>u.on&&u.mask).length>1?` (${ev.how})`:'')+(ev.un?'. Epävarma, tarkista':''));
     if(CAM.cfg.use&&S.dlg&&S.dlg.t==='bull'){bullPut(ev.x!=null&&Math.hypot(ev.x,ev.y)<=225?[ev.x,ev.y]:null);return}
-    if(live&&!legPending()){throwDart({s:ev.s,m:ev.m,x:ev.x,y:ev.y,cam:1});return}
+    if(live&&!legPending()){throwDart({s:ev.s,m:ev.m,x:ev.x,y:ev.y,cam:1});if(S.st&&!S.st.turn.length)CAM.full=true;return}
   }else{
     setStatus('Tikat poistettu');
     if(live){
@@ -1808,18 +1915,21 @@ async function camStart(i){
     if(!dev||used.includes(dev)){
       try{CAM.devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput')}catch(e){}
       const free=CAM.devs.filter(d=>d.deviceId&&!used.includes(d.deviceId));
-      if(used.length&&!free.length){u.err='Toista kameraa ei löytynyt. Kytke toinen kamera koneeseen ja yritä uudelleen.';render();return}
+      if(used.length&&!free.length){u.err='Uutta kameraa ei löytynyt. Kytke kamera koneeseen ja yritä uudelleen.';render();return}
       dev=used.length?free[0].deviceId:dev&&!used.includes(dev)?dev:'';
     }
-    const res={width:{ideal:1280},height:{ideal:720}};
-    const s=await navigator.mediaDevices.getUserMedia({video:dev?{...res,deviceId:{exact:dev}}:res,audio:false});
+    const ota=r=>navigator.mediaDevices.getUserMedia({video:dev?{...r,deviceId:{exact:dev}}:r,audio:false});
+    /* Useampi kamera samassa USB-väylässä: 15 kuvaa sekunnissa riittää, ja tarvittaessa pienempi kuva. */
+    const s=await ota({width:{ideal:1280},height:{ideal:720},frameRate:{ideal:15}}).catch(e=>{if(!used.length||e.name==='NotAllowedError')throw e;return ota({width:{ideal:640},height:{ideal:480},frameRate:{ideal:10}})});
     const tr=s.getVideoTracks()[0],id=(tr&&tr.getSettings&&tr.getSettings().deviceId)||dev||'';
-    if(id&&used.includes(id)){s.getTracks().forEach(t=>t.stop());u.err='Tämä kamera on jo käytössä toisena kamerana. Valitse listasta toinen laite.';render();return}
+    if(id&&used.includes(id)){s.getTracks().forEach(t=>t.stop());u.err='Tämä kamera on jo käytössä. Valitse listasta toinen laite.';render();return}
     u.stream=s;u.devId=id;if(id){uc(u).dev=id;saveCam()}
     const v=$('#camv'+i);v.srcObject=s;await v.play();
     u.pw=Math.min(960,v.videoWidth||640);u.ph=Math.round(u.pw*v.videoHeight/v.videoWidth)||Math.round(u.pw*.75);
     const cv=document.createElement('canvas');cv.width=u.pw;cv.height=u.ph;u.cx=cv.getContext('2d',{willReadFrequently:true});
-    u.prev=u.ref=u.base=null;u.refHas=false;u.still=0;u.on=true;camGeom(u);
+    camClear(u);u.still=u.fn=0;u.on=true;camGeom(u);
+    /* Laskuri kertoo, milloin kamerasta on tullut uusi kuva. */
+    if(v.requestVideoFrameCallback){const f=()=>{if(v.srcObject!==s)return;u.fn++;v.requestVideoFrameCallback(f)};v.requestVideoFrameCallback(f)}
     try{CAM.devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput')}catch(e){}
     if(!CAM.timer)CAM.timer=setInterval(tick,120);
     uStatus(u,u.mask?'Odottaa tikkaa':'Kalibroi taulu');setStatus(CAM.ready?'Odottaa tikkaa':'Kalibroi taulu');
@@ -1853,7 +1963,7 @@ function drawU(u){
   }
   if(u.blob){x.fillStyle='rgba(227,52,47,.6)';for(let i=0;i<u.blob.length;i+=2){const p=u.blob[i];x.fillRect(p[0]*k-1,p[1]*k-1,2,2)}}
   if(u.tip){x.strokeStyle='#efe1bf';x.lineWidth=3;x.beginPath();x.arc(u.tip[0]*k,u.tip[1]*k,9,0,7);x.stroke()}
-  const P=u.calMode>=0?u.tmp:(uc(u).pts||[]);
+  const P=w<150?[]:u.calMode>=0?u.tmp:(uc(u).pts||[]);
   x.font='700 13px Barlow,sans-serif';x.textAlign='center';x.textBaseline='middle';
   P.forEach((p,i)=>{const px=p[0]*w,py=p[1]*h;x.fillStyle='#e3342f';x.beginPath();x.arc(px,py,9,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();x.fillStyle='#fff';x.fillText(i+1,px,py)});
 }
@@ -2690,15 +2800,15 @@ function vGame(){
   </section></div>`;
 }
 function vCamU(u){
-  const c=uc(u),cal=u.calMode,other=CAM.u.find(x=>x!==u);
+  const c=uc(u),cal=u.calMode,okS=!u.i||CAM.u[u.i-1].on;
   const devSel=CAM.devs.length>1&&!u.on?`<label for="camdev${u.i}" class="vh">Valitse kamera ${u.i+1}</label><select id="camdev${u.i}" data-cam="${u.i}" class="camdev">${CAM.devs.map(d=>`<option value="${esc(d.deviceId)}" ${d.deviceId===c.dev?'selected':''}>${esc(d.label||'Kamera')}</option>`).join('')}</select>`:'';
   return`<div class="camu">
     <h2>Kamera ${u.i+1}${u.i?' <span class="mute sm">valinnainen</span>':''}</h2>
     ${u.on?`<canvas class="camc" id="camc${u.i}" data-cam="${u.i}" aria-label="Kameran ${u.i+1} kuva. Napauta kalibrointipisteet tai vedä niitä."></canvas>`:''}
-    <p id="camst${u.i}" class="mute sm" aria-live="polite">${esc(u.on?u.status:u.i&&!other.on?'Käynnistä ensin kamera 1.':'Ei päällä')}</p>
+    <p id="camst${u.i}" class="mute sm" aria-live="polite">${esc(u.on?u.status:'Ei päällä')}</p>
     ${u.err?`<p class="err">${esc(u.err)}</p>`:''}
     <div class="row">${devSel}
-      ${u.on?`<button class="btn" data-act="camstop" data-v="${u.i}">Sammuta</button>`:`<button class="btn ${u.i?'':'lt'}" data-act="camstart" data-v="${u.i}" ${u.i&&!other.on?'disabled':''}>Käynnistä kamera ${u.i+1}</button>`}
+      ${u.on?`<button class="btn" data-act="camstop" data-v="${u.i}">Sammuta</button>`:`<button class="btn ${u.i?'':'lt'}" data-act="camstart" data-v="${u.i}" ${okS?'':'disabled'}>Käynnistä kamera ${u.i+1}</button>`}
       ${u.on?`<button class="btn ${c.pts?'':'lt'}" data-act="calib" data-v="${u.i}">${cal>=0?'Aloita alusta':c.pts?'Kalibroi uudelleen':'Kalibroi'}</button>`:''}</div>
     ${cal>=0?`<ol class="steps">${CAL_TXT.map((t,k)=>`<li class="${cal===k?'on':''}">Lohkojen ${t}</li>`).join('')}</ol>`:''}
   </div>`;
@@ -2712,19 +2822,20 @@ function vCam(){
   return`<div class="wrap camgrid">${ab('Kamera')}
   <div>${inArt?'<p class="err">claude.ai-linkissä selain estää kameran. Avaa sovellus tiedostona omalla PC:llä Chromessa tai Edgessä.</p>':''}
     ${CAM.on?'':`<div class="camph">${ico('cam')}<p>${sup?'Kamera tunnistaa osumat ja syöttää tikat peliin.':'Tässä näkymässä kamera ei ole käytettävissä.'}</p></div>`}
-    ${CAM.u.map(vCamU).join('')}</div>
+    ${CAM.u.filter(u=>!u.i||u.on||CAM.u[u.i-1].on).map(vCamU).join('')}</div>
   <div>
     <div class="box"><p id="camst" aria-live="polite"><b>${esc(CAM.status)}</b></p>
     ${CAM.log.length?`<div class="log" aria-label="Viimeisimmät tunnistukset">${CAM.log.map(l=>`<span>${esc(l)}</span>`).join('')}</div>`:''}
-    <p class="mute sm">${n>1?'Kaksi kameraa käytössä. Kun kamerat ovat samaa mieltä, tulos on niiden painotettu keskiarvo. Jos ne ovat eri mieltä, käytetään sitä, joka näki tikan selvemmin. Jos vain toinen näki tikan, käytetään sitä.':n?'Yksi kamera käytössä. Toinen kamera vähentää peittyviä tikkoja ja tarkentaa rengasrajoja.':'Käynnistä kamera ja kalibroi se. Sen jälkeen tikat kirjautuvat peliin itsestään.'}</p>
+    <p class="mute sm">${n>1?`${n} kameraa käytössä. Tulos lasketaan kohdasta, jossa kameroiden näkemät tikan suunnat leikkaavat.`:n?'Yksi kamera käytössä. Kun tikan kärki jää toisen tikan taakse, tulos voi olla väärä. Toinen kamera korjaa tämän.':'Käynnistä kamera ja kalibroi se. Sen jälkeen tikat kirjautuvat peliin itsestään.'}</p>
     <div class="row"><button class="btn" data-act="camreset" ${CAM.on?'':'disabled'}>Taulu on nyt tyhjä</button>${S.game?'<button class="btn lt" data-act="nav-play">Takaisin peliin</button>':''}</div></div>
     <h2>Säädöt</h2><div class="grp"><div class="opt"><span>Syötä tikat peliin</span><div class="chips">${chip('camuse','true',c.use,'Kyllä')}${chip('camuse','false',c.use,'Ei')}</div></div>
     <div class="opt"><label for="sens">Herkkyys</label><input type="range" id="sens" min="10" max="60" step="1" value="${70-c.sens}"></div>
     <p class="mute sm">Nosta herkkyyttä, jos tikat jäävät huomaamatta. Laske sitä, jos kamera reagoi valon vaihteluun.</p></div>
     <h2>Ohjeet</h2>
-    ${det('c1','Näin kamera toimii','<p class="sm">Kun tikat poistetaan taulusta, vuoro vaihtuu. Väärän tunnistuksen korjaat perumalla tikan ja napauttamalla oikean kohdan.</p>')}
-    ${det('c2','Asennus','<p class="sm">Kiinnitä kamerat niin, että koko taulu näkyy ja ne pysyvät paikallaan. Yhdellä kameralla paras paikka on taulun yläpuolella vähän edessä. Kahdella kameralla laita ne taulun vasemmalle ja oikealle puolelle, noin 90 asteen kulmaan toisistaan. Tasainen valo ilman varjoja parantaa tunnistusta.</p>')}
+    ${det('c1','Näin kamera toimii','<p class="sm">Kun tikat poistetaan taulusta, vuoro vaihtuu. Väärän tuloksen korjaat napauttamalla tikkaa pelissä ja syöttämällä oikean.</p>')}
+    ${det('c2','Asennus','<p class="sm">Kiinnitä kamerat niin, että koko taulu näkyy ja ne pysyvät paikallaan. Hyvä paikka on noin 40 cm taulun keskeltä sivuun ja 30 cm seinästä irti, viistosti tauluun päin. Älä kuvaa suoraan edestä, koska siivet peittävät tikan kärjen.</p><p class="sm">Laita yksi kamera taulun yläpuolelle. Laita kaksi tai kolme kameraa taulun ympärille kolmasosakierroksen välein. Tasainen valo parantaa tunnistusta.</p>')}
     ${det('c3','Kalibrointi',`<p class="sm">Kalibroi jokainen kamera erikseen. Napauta kameran kuvassa järjestyksessä neljää kohtaa, joissa lohkojen rajalanka kohtaa tuplarenkaan ulkoreunan: ${CAL_TXT.map(t=>t.replace(/ \(.*\)/,'')).join(', ')}. Sen jälkeen kuvaan piirtyvät renkaat. Hienosäädä vetämällä punaisia pisteitä, kunnes renkaat osuvat lankoihin.</p>`)}
+    ${(CAM.shots||[]).length?det('c4','Vianhaku','<p class="sm">Jos tulos oli väärä, tallenna viimeisimmät kamerakuvat tiedostoon. Niistä näkee, missä tunnistus erehtyi. Kuvat eivät lähde laitteelta itsestään.</p><button class="btn" data-act="camexp">Tallenna kamerakuvat</button>'):''}
   </div></div>`;
 }
 
@@ -3506,7 +3617,8 @@ function act(a,b){
     case'camstart':camStart(+v||0);return;
     case'camstop':camStop(+v||0);return;
     case'calib':{const u=CAM.u[+v||0];u.calMode=0;u.tmp=[];u.tip=u.blob=null;uStatus(u,'Napauta kohtaa 1: lohkojen '+CAL_TXT[0]);break}
-    case'camreset':CAM.u.forEach(u=>{u.ref=u.base=u.prev=null;u.refHas=false;u.tip=u.blob=null});CAM.pend=null;setStatus('Tyhjä taulu tallennettu');break;
+    case'camexp':camExport();return;
+    case'camreset':CAM.u.forEach(camClear);CAM.pend=null;setStatus('Tyhjä taulu tallennettu');break;
     case'exp':exportFile();return;
     case'expc':{const t=exportJSON();
       try{navigator.clipboard.writeText(t).then(()=>{S.dlg={t:'expc',ok:true};render()},()=>{S.dlg={t:'expc'};render()})}catch(e){S.dlg={t:'expc'};render()}
