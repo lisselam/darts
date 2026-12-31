@@ -423,10 +423,10 @@ button.slot{border:0;padding:0;width:100%;color:inherit;position:relative;cursor
 /* etäpeli */
 .er{display:flex;align-items:center;gap:12px;padding:9px 14px;min-height:60px}.er+.er{border-top:1px solid var(--p3)}.er .av{flex:none}.er .t{flex:1;min-width:0;display:grid;gap:1px}.er .t b{font-weight:600;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.er .t small{font-size:14px;color:var(--mute);line-height:1.25}.er em{font-style:normal;color:var(--ink);font-weight:600}.er .btn{flex:none;min-height:42px;padding:0 14px}.er .ic{flex:none;margin-right:-8px}
 .kood{font:800 40px/1.1 var(--f);letter-spacing:.06em;text-align:center;font-variant-numeric:tabular-nums}div.kood{padding:10px 0 12px}
-.ef{display:grid;gap:6px}.ef label{font-weight:600;font-size:15px;margin-top:6px}.ef label:first-child{margin-top:0}.ef input{width:100%}.ef input.kood{font-size:30px;text-transform:uppercase;min-height:56px}.ef .btn{margin-top:12px}
-.egoo{margin:14px 0 10px}.lnk{background:none;border:0;padding:6px 2px;color:var(--ink);text-decoration:underline;font:inherit}
+.ef{display:grid;gap:6px}.ef label{font-weight:600;font-size:15px;margin-top:6px}.ef label:first-child{margin-top:0}.ef input{width:100%}.ef input.kood{font-size:30px;text-transform:uppercase;min-height:56px}.ef .btn{margin-top:12px}.ef .row .btn{margin-top:0}.ef .row{margin-top:8px}.ef .lnk{padding:4px 2px}
+.euusi{margin:14px 0 10px}.btn.euusi{width:100%}.ekut>b{display:block;font-size:17px}.ekut{margin-bottom:12px}.ekr{display:flex;gap:10px}.ekr input{flex:1;min-width:0;text-transform:uppercase}.ekr .btn{margin:0;flex:none}.lnk{background:none;border:0;padding:6px 2px;color:var(--ink);text-decoration:underline;font:inherit}
 .eset .ms9{margin-bottom:4px}.eset .ms9 button{min-height:74px}.eset .ms9 [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink);background:var(--p2,var(--p))}
-.ech{display:flex;align-items:center;gap:14px;margin:4px 0 12px}.ech svg{width:58px;height:58px;flex:none;fill:none;stroke:var(--sis);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.ech text{fill:var(--sis);stroke:none;font:800 26px var(--f);text-anchor:middle}.ech .r{stroke:#ff5a50}.ech .rf{fill:#ff5a50;stroke:none}.ech b{display:block;font:700 26px/1.1 var(--f)}.ech span{color:var(--mute);font-size:15px;line-height:1.35}
+.ech{display:flex;align-items:center;gap:14px;margin:12px 0 12px}.ech svg{width:58px;height:58px;flex:none;fill:none;stroke:var(--sis);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.ech text{fill:var(--sis);stroke:none;font:800 26px var(--f);text-anchor:middle}.ech .r{stroke:#ff5a50}.ech .rf{fill:#ff5a50;stroke:none}.ech b{display:block;font:700 26px/1.1 var(--f)}.ech span{color:var(--mute);font-size:15px;line-height:1.35}
 /* vastustajan vuoro: näppäimet himmenevät, ja päällä lukee, kuka heittää */
 .in{position:relative}.in>[inert]{opacity:.22}.ew{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:min(290px,92%);display:grid;justify-items:center;gap:4px;text-align:center;padding:14px 20px 16px;border-radius:20px;background:var(--p2);box-shadow:0 10px 30px rgba(0,0,0,.55)}.ew b{font:700 28px/1.1 var(--f)}.ew small{font-size:15px;color:var(--mute);line-height:1.3}
 .ew.off b{color:#ffb35c}
@@ -3414,7 +3414,7 @@ function render(){
   if(chg)scrollTo(0,0);else document.querySelectorAll('.who,.scr').forEach((e,i)=>{if(sc[i])e.scrollLeft=sc[i]});
   const ov=dialog();O.innerHTML=ov;O.className=ov&&!lastDlg?'op':'';
   if(ov){const x=$('#ov .dlg'),h=t=>(/<h2 id="dh">(.*?)<\/h2>/.exec(t)||[])[1];
-    if(ov!==lastDlg){const f=$('#ov input:not([type=range],[readonly])')||$('#ov .btn');f&&f.focus({preventScroll:true})}
+    if(ov!==lastDlg){const f=$('#ov input:not([type=range],[readonly],[data-nf])')||$('#ov .btn');f&&f.focus({preventScroll:true})}
     if(ds&&x&&h(ov)===h(lastDlg))x.scrollTop=ds}
   lastV=v;lastDlg=ov;
   if(S.dlg&&S.dlg.t==='fam')qrDraw();
@@ -3698,32 +3698,48 @@ document.addEventListener('change',e=>{
   if(e.target.id==='sgr'){S.hm={...(S.hm||{}),sg:+e.target.value};render();$('#sgr')?.focus();return}if(e.target.classList.contains('camdev')){const i=+e.target.dataset.cam;CAM.cfg.u[i].dev=e.target.value;saveCam()}});
 
 /* ---------- etäpeli ----------
-   Kaksi laitetta pelaa samaa peliä Firestoren kautta. Kaverit kirjautuvat Googlella ja liittyvät porukkaan kutsukoodilla.
+   Kaksi laitetta pelaa samaa peliä Firestoren kautta. Haastaja lähettää linkin, jossa on avoimen pelin koodi, ja ensimmäinen
+   laite, joka hyväksyy sen, pääsee mukaan. Samalla syntyy pari (parit/a_b), ja sen jälkeen kaverit voivat haastaa toisensa
+   suoraan. Laite kirjautuu nimettömästi, joten tiliä ei tarvita ja tunnus on laitekohtainen.
    Pelin tiedoissa on kummankin tikat erikseen (da = haastajan, db = haastetun), ja kumpikin laite kirjoittaa vain omansa.
    Yhteinen tikkalista syntyy, kun tikat jaetaan vuoroille pelin sääntöjen mukaan (eMerge), joten laitteet eivät voi
-   ylikirjoittaa toisiaan. Kirjautuminen on erillään perheen tallennuksesta: kaverit eivät näe perheen tietoja.
-   ER: laitteelle jäävät tiedot {on, uid, me: oma pelaaja, o: viime haasteen säännöt, al: aloittaja, g:{peli:{v,d: omat tikat}}, del:[]}
+   ylikirjoittaa toisiaan. Tunnus on eri kuin perheen tallennuksessa: kaverit eivät näe perheen tietoja.
+   ER: laitteelle jäävät tiedot {on, uid, me: oma pelaaja, nimi: hänen nimensä, o: viime haasteen säännöt, al: aloittaja,
+       av:{lähetetty haaste: aloittaja}, g:{peli:{v,d: omat tikat}}, del:[]}
    ET: istunnon tila. g.e = {m: pelin tunnus, me: oma paikka pelaajissa}. */
-const EP='porukat/porukka',KOODI=/^[A-Z2-9]{8}$/;
+const KOODI=/^[A-Z2-9]{8}$/;
 const lyhyt=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b&31]).join('');
 const siisti=t=>String(t||'').toUpperCase().replace(/[^A-Z0-9]/g,''),kNay=k=>k.slice(0,4)+' '+k.slice(4);
-let ER={on:false,uid:'',me:'',al:-1,g:{},del:[],...LS.get('darts.eta',{})};ER.o={mode:'x01',start:501,out:'double',din:false,cut:false,legs:1,...ER.o};
+let ER={on:false,uid:'',me:'',nimi:'',al:-1,av:{},g:{},del:[],...LS.get('darts.eta',{})};ER.o={mode:'x01',start:501,out:'double',din:false,cut:false,legs:1,...ER.o};
 const saveER=()=>LS.set('darts.eta',ER);
-const ET={M:null,ld:null,user:undefined,jas:undefined,own:false,jl:null,kut:[],pel:new Map(),live:false,err:'',busy:false,off:[],goff:[],seen:new Set(),bye:new Set(),snd:new Map(),pend:new Map(),uid:'',code:'',luo:false};
+const ET={M:null,ld:null,user:undefined,jl:null,pel:new Map(),ls:null,live:false,err:'',kerr:'',off:[],seen:new Set(),bye:new Set(),odota:new Set(),avaa:null,snd:new Map(),pend:new Map(),nm:new Set(),uid:''};
 const canEta=()=>/^https?:$/.test(location.protocol)&&!inArtifact();
 const isApple=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
 const eOn=g=>g&&g.e&&g.e.m?g.e:null;
-const eDoc=(...p)=>ET.M.f.doc(ET.M.db,[EP,...p].join('/')),eCol=n=>ET.M.f.collection(ET.M.db,EP+'/'+n);
+const eDoc=(...p)=>ET.M.f.doc(ET.M.db,p.join('/')),eCol=n=>ET.M.f.collection(ET.M.db,n),ePari=(a,b)=>[a,b].sort().join('_');
 const eMe=m=>m.uids[1]===ET.user.uid?1:0,eK=m=>'ab'[eMe(m)],eK2=m=>'ab'[1-eMe(m)];
 const eName=m=>{const u=m.uids[1-eMe(m)],j=(ET.jl||[]).find(x=>x.uid===u);return j?j.nimi:String(m.nimet?.[1-eMe(m)]||'Kaveri')};
 const ms=t=>t&&t.toMillis?t.toMillis():Date.now();
 
-/* ---------- kirjautuminen ja porukka ---------- */
+/* ---------- yhteys ja kaverit ---------- */
 function etInit(){
   return ET.ld||(ET.ld=(async()=>{
-    const[a,u,f]=await fbMods(),app=a.initializeApp(FBC,'kaverit'),auth=u.getAuth(app);auth.languageCode='fi';
-    ET.M={u,f,auth,db:f.getFirestore(app)};ET.err='';u.onAuthStateChanged(auth,etUser);
-  })().catch(()=>{ET.ld=null;ET.err='Etäpeliin ei saada yhteyttä. Tarkista verkko.';etR();if(ER.on||S.view==='eta')setTimeout(etInit,15000)}));
+    const[a,u,f]=await fbMods(),app=a.initializeApp(FBC,'kaverit'),auth=u.getAuth(app);
+    ET.M={u,f,auth,db:f.getFirestore(app)};u.onAuthStateChanged(auth,etUser);
+  })().catch(e=>{ET.ld=null;throw e}));
+}
+/* Nimetön kirjautuminen. Tunnus luodaan vasta, kun etäpeliä käytetään, ja se pysyy laitteessa. */
+function etKirj(){
+  return ET.kp||(ET.kp=(async()=>{
+    await etInit();const{auth,u}=ET.M;await auth.authStateReady();
+    /* Ensimmäisen version Google-kirjautuminen vaihtuu laitteen omaan tunnukseen, jotta kaksi omaa laitetta voi pelata keskenään. */
+    if(auth.currentUser&&!auth.currentUser.isAnonymous)await u.signOut(auth);
+    if(!auth.currentUser)await u.signInAnonymously(auth);ET.err='';return auth.currentUser.uid;
+  })().finally(()=>{ET.kp=null}));
+}
+const eU=()=>ET.M&&ET.M.auth.currentUser;
+function etYhdista(){
+  clearTimeout(ET.ut);etKirj().catch(()=>{ET.err='Etäpeliin ei saada yhteyttä. Tarkista verkko.';etR();ET.ut=setTimeout(()=>{if(ER.on||/^(eta|eset)$/.test(S.view))etYhdista()},5000)});
 }
 /* Seuranta alkaa uudelleen, jos se katkeaa virheeseen. */
 function etSub(L,q,fn){
@@ -3731,32 +3747,31 @@ function etSub(L,q,fn){
   L.push(()=>{o.dead=true;clearTimeout(o.t);o.un&&o.un()});go();
 }
 const etOff=L=>{L.forEach(f=>f());L.length=0};
-function etGroupOff(){etOff(ET.goff);ET.jl=null;ET.kut=[];ET.pel=new Map();ET.own=false;clearTimeout(ET.lt);ET.live=false;ET.snd.clear()}
 function etUser(u){
-  etOff(ET.off);etGroupOff();ET.user=u||null;ET.jas=undefined;ET.busy=false;
-  if(u){if(ER.uid!==u.uid){ER.uid=u.uid;ER.g={};ER.del=[]}ER.on=true;saveER();etSub(ET.off,()=>eDoc('jasenet',u.uid),etJas)}
-  else if(ER.on){ER.on=false;saveER()}
-  etR();
+  etOff(ET.off);ET.jl=null;ET.pel=new Map();ET.ls=null;clearTimeout(ET.lt);ET.live=false;ET.snd.clear();ET.user=u||null;if(!u){etR();return}
+  if(ER.uid!==u.uid){ER.uid=u.uid;ER.g={};ER.del=[];ER.av={}}ER.on=true;saveER();
+  const omat=n=>()=>ET.M.f.query(eCol(n),ET.M.f.where('uids','array-contains',u.uid));
+  etSub(ET.off,omat('parit'),etParit);etSub(ET.off,omat('pelit'),etPelit);enVarmista();etR();
 }
-function etJas(s){
-  if(!s.exists()){if(!s.metadata.fromCache){etGroupOff();ET.jas=null;etR()}return}
-  const d=s.data();if(!d.liittynyt)return; /* palvelin ei ole vielä vahvistanut liittymistä */
-  const was=ET.jas&&!ET.jas.poistettu;ET.jas=d;ET.busy=false;
-  if(d.poistettu)etGroupOff();else if(!was)etGroup();
-  etR();
+function etParit(s){
+  const u=ET.user.uid;
+  ET.jl=s.docs.map(d=>{const x=d.data(),i=x.uids&&x.uids[0]===u?1:0;return{uid:x.uids?.[i],nimi:String(x.nimet?.[i]||''),oma:x.nimet?.[1-i],i}}).filter(j=>j.uid&&j.nimi);
+  if(!s.metadata.fromCache)etNimi();etR();
 }
-function etGroup(){
-  etSub(ET.goff,()=>eDoc(),s=>{const o=s.exists()&&s.data().omistaja===ET.user.uid;
-    if(o&&!ET.own){ET.own=true;etSub(ET.goff,()=>eCol('kutsut'),k=>{ET.kut=k.docs.map(d=>d.id);etR()})}etR()});
-  etSub(ET.goff,()=>eCol('jasenet'),s=>{ET.jl=s.docs.map(d=>({uid:d.id,...d.data()})).filter(j=>typeof j.nimi==='string');etR()});
-  etSub(ET.goff,()=>ET.M.f.query(eCol('pelit'),ET.M.f.where('uids','array-contains',ET.user.uid)),etPelit);
-  enVarmista();
+/* Kun oma nimi vaihtuu, se päivitetään kavereille. */
+function etNimi(){
+  const p=eMe0(),n=p?p.name.trim().slice(0,24):'';if(!n||!ET.user)return;
+  (ET.jl||[]).forEach(j=>{
+    const k=j.uid+' '+n,L=[];if(j.oma===n||ET.nm.has(k))return;ET.nm.add(k);L[j.i]=j.nimi;L[1-j.i]=n;
+    ET.M.f.updateDoc(eDoc('parit',ePari(ET.user.uid,j.uid)),{nimet:L}).then(()=>ET.nm.delete(k),()=>{});
+  });
 }
-const eKav=()=>(ET.jl||[]).filter(j=>j.uid!==ET.user.uid&&!j.poistettu).sort((a,b)=>a.nimi.localeCompare(b.nimi,'fi'));
+const eKav=()=>(ET.jl||[]).slice().sort((a,b)=>a.nimi.localeCompare(b.nimi,'fi'));
 /* Piirto vain näkymissä, joita etäpelin tiedot koskevat, eikä koskaan kesken kirjoittamisen. */
 function etR(){
   if(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''))return;
-  if(/^(eta|eset|home)$/.test(S.view)||S.dlg&&/^e-/.test(S.dlg.t))render();
+  if(!(/^(eta|eset|home)$/.test(S.view)||S.dlg&&/^e-/.test(S.dlg.t)))return;
+  const I=['#e-nimi','#e-koodi'],V=I.map(q=>$(q)?.value);render();I.forEach((q,i)=>{const e=$(q);if(e&&V[i])e.value=V[i]});
 }
 
 /* ---------- pelin kokoaminen ---------- */
@@ -3782,11 +3797,15 @@ function eDarts(t){
 /* L[0] ja L[1] = pelaajien omat tikat. Seuraava tikka otetaan aina siltä, jonka vuoro on. */
 function eMerge(g,L){const st=stNew(g),k=[0,0],out=[];while(!st.over){const p=st.cur,d=L[p][k[p]];if(!d)break;k[p]++;stPut(g,st,d,out.length);out.push(d)}return out}
 function eSplit(g){const st=stNew(g),L=[[],[]];g.darts.forEach((d,i)=>{L[st.cur].push(d);stPut(g,st,d,i)});return L}
-/* Oma pelaaja, jolle etäpelien tilastot kertyvät. */
+/* Oma pelaaja, jolle etäpelien tilastot kertyvät. Kaveri näkee hänen nimensä. */
+const eMe0=()=>D.players.find(x=>x.id===ER.me)||null;
+function eNimeksi(t){
+  const n=t.trim().slice(0,24);let p=D.players.find(x=>x.name.trim().toLowerCase()===n.toLowerCase());
+  if(!p){p={id:nid(),name:n,created:Date.now()};put('player',p)}ER.me=p.id;ER.nimi=p.name;saveER();etNimi();return p;
+}
 function eMina(){
-  let p=D.players.find(x=>x.id===ER.me);const n=String(ET.jas&&ET.jas.nimi||'').trim();
-  if(!p&&n){p=D.players.find(x=>x.name.trim().toLowerCase()===n.toLowerCase());if(!p){p={id:nid(),name:n.slice(0,24),created:Date.now()};put('player',p)}ER.me=p.id;saveER()}
-  return p||{id:'eta-mina',name:n||'Minä'};
+  const p=eMe0();if(!p)return ER.nimi?eNimeksi(ER.nimi):{id:'eta-mina',name:'Minä'};
+  if(ER.nimi!==p.name){ER.nimi=p.name;saveER()}return p;
 }
 const eGid=m=>'e'+m.id+eK(m);
 function eGame(m){
@@ -3827,28 +3846,30 @@ const eBusy=()=>S.view==='game'&&S.game&&!(S.st&&S.st.over)||!!S.dlg&&S.dlg.t!==
 /* Tietokanta kertoo hetken "ei yhteyttä" myös silloin, kun se vain tarkistaa kaverin poistamaa peliä. Siksi katko näytetään vasta, kun se kestää. */
 function etLive(on){clearTimeout(ET.lt);ET.lt=0;if(on||!ET.live){ET.live=on;return}ET.lt=setTimeout(()=>{ET.live=false;etR();etWaitR()},1500)}
 function etPelit(s){
-  const F=new Map(),old=ET.pel,sv=!s.metadata.fromCache;
-  s.docs.forEach(x=>{const d=x.data({serverTimestamps:'estimate'});if(Array.isArray(d.uids)&&eOpts(d.o))F.set(x.id,{...d,id:x.id})});
+  ET.ls=s;const F=new Map(),old=ET.pel,sv=!s.metadata.fromCache;
+  s.docs.forEach(x=>{if(ET.odota.has(x.id))return;const d=x.data({serverTimestamps:'estimate'});if(Array.isArray(d.uids)&&eOpts(d.o))F.set(x.id,{...d,id:x.id})});
   etLive(sv);if(!sv&&!F.size&&old.size){etWaitR();return} /* yhteys poikki eikä muistissa ole vielä mitään */
   ET.pel=F;old.forEach((m,id)=>{if(!F.has(id))etGone(m)});
   if(sv){
     [S.game,S.resume].forEach(g=>{if(eOn(g)&&!F.has(g.e.m)&&!old.has(g.e.m)&&!replay(g).over)etGone({id:g.e.m,tila:'peli',g})});
-    ER.del=ER.del.filter(id=>{if(F.has(id))ePois(id,true);return F.has(id)});for(const k in ER.g)if(!F.has(k))delete ER.g[k];saveER();
+    ER.del=ER.del.filter(id=>{if(F.has(id))ePois(id,true);return F.has(id)});for(const L of[ER.g,ER.av])for(const k in L)if(!F.has(k))delete L[k];saveER();
   }
   F.forEach(m=>{if(ET.bye.has(m.id))return;const o=old.get(m.id);
-    if(m.tila==='haaste'){
+    if(m.tila!=='peli'){
       if(sv&&!s.metadata.hasPendingWrites&&eGames(m.id).length){eGames(m.id).forEach(g=>{if(S.game===g){S.game=null;S.st=null;S.dlg=null;S.view='eta'}else S.resume=null});LS.set('darts.cur',null);render()}
       if(Date.now()-ms(m.luotu)>864e5){if(sv)ePois(m.id);return}
       if(eMe(m)&&!ET.seen.has(m.id)){ET.seen.add(m.id);if(eBusy())note(`${eName(m)} haastoi sinut. Vastaa Etäpeli-näkymässä.`,'net');else{S.dlg={t:'e-haaste',id:m.id};render()}}
-    }else if(m.tila==='peli'){
-      if(o&&o.tila==='haaste'&&!eMe(m))etAlku(m,o.al===-1);
+    }else{
+      /* ER.av: sivu on voinut latautua uudelleen, kun haaste odotti vastausta. */
+      const al=o&&o.tila!=='peli'?o.al:ER.av[m.id];if(al!=null&&!eMe(m)){delete ER.av[m.id];saveER();if(!m.sa)etAlku(m,al===-1)}
       const G=eGames(m.id);if(G.length)G.forEach(g=>eApply(m,g));else if(!m['s'+eK(m)]){const g=eGame(m);g.darts=eMerge(g,eLists(m,g));eValmis(g)}
     }});
+  if(ET.avaa&&F.has(ET.avaa.id)){const a=ET.avaa;ET.avaa=null;eAvaa(a.id,a.coin)}
   etR();etWaitR();etTidy();
 }
 function etGone(m){
   const id=m.id;delete ER.g[id];if(S.dlg&&/^e-/.test(S.dlg.t)&&S.dlg.id===id)S.dlg=null;
-  if(ET.bye.has(id)||m.uids&&m['s'+eK(m)])return;
+  if(ET.bye.has(id)||m.tila==='avoin'||m.uids&&m['s'+eK(m)])return;
   if(m.tila==='haaste'){if(!eMe(m))note(`${eName(m)} ei ehdi pelata nyt.`,'net');return}
   const n=m.uids?eName(m):m.g.players[1-m.g.e.me].name;let hit=!!m.uids;
   if(eOn(S.game)&&S.game.e.m===id){if(replay(S.game).over)return;S.game=null;S.st=null;S.dlg=null;S.fix=null;if(S.view==='game')S.view='eta';LS.set('darts.cur',null);hit=true}
@@ -3889,7 +3910,7 @@ function etTidy(){
 }
 /* Poistaa haasteen tai pelin. Ilman yhteyttä poisto jää odottamaan. */
 function ePois(id,again){
-  ET.bye.add(id);delete ER.g[id];if(!again&&!ER.del.includes(id))ER.del.push(id);saveER();
+  ET.bye.add(id);delete ER.g[id];delete ER.av[id];if(!again&&!ER.del.includes(id))ER.del.push(id);saveER();
   if(ET.M&&ET.user)ET.M.f.deleteDoc(eDoc('pelit',id)).catch(()=>{});
 }
 /* Kesken oleva tavallinen peli jää talteen etäpelin ajaksi ja palaa kotinäkymään sen jälkeen. */
@@ -3907,15 +3928,61 @@ function eAvaa(id,coin){
 const eSay=g=>{if(g.mode==='x01')say(S.caller==='en'?`${g.players[0].name} to throw first. Game on!`:`${g.players[0].name} aloittaa. Peli alkaa!`,['start'])};
 
 /* ---------- haaste ---------- */
+/* uid = kaveri tai tyhjä, jolloin peli on avoin ja siihen pääsee koodilla. */
+function eUusi(id,uid,nimi,o,al,virhe){
+  const M=ET.M.f,n=newOpts({...o,hc:false});delete n.hc;ER.av[id]=al;saveER();
+  return M.setDoc(eDoc('pelit',id),{uids:[ET.user.uid,uid],nimet:[eMina().name.slice(0,24),nimi],o:JSON.stringify(n),al,tila:uid?'haaste':'avoin',da:'[]',va:0,db:'[]',vb:0,sa:false,sb:false,luotu:M.serverTimestamp()})
+    .then(()=>{if(uid)enLaheta('haaste',id)},()=>note(virhe,'net'));
+}
+const ePoikki=()=>!navigator.onLine||!ET.live;
 function eHaasta(uid,o,al){
-  const j=(ET.jl||[]).find(x=>x.uid===uid);if(!j||!ET.M)return;
-  if(!navigator.onLine||!ET.live){note('Ei verkkoyhteyttä. Haastetta ei lähetetty.','net');return}
-  /* Uusi haaste samalle kaverille korvaa vanhan. */
-  ET.pel.forEach(m=>{if(m.tila==='haaste'&&!eMe(m)&&m.uids[1]===uid)ePois(m.id)});
-  const M=ET.M.f,r=M.doc(eCol('pelit')),n=newOpts({...o,hc:false});delete n.hc;
-  M.setDoc(r,{uids:[ET.user.uid,uid],nimet:[ET.jas.nimi,j.nimi],o:JSON.stringify(n),al,tila:'haaste',da:'[]',va:0,db:'[]',vb:0,sa:false,sb:false,luotu:M.serverTimestamp()})
-    .then(()=>enLaheta('haaste',r.id),()=>note('Haastetta ei saatu lähetettyä. Yritä uudelleen.','net'));
-  S.view='eta';S.dlg=null;render();
+  const j=(ET.jl||[]).find(x=>x.uid===uid);S.view='eta';S.dlg=null;
+  if(!ET.M||ePoikki())note('Ei verkkoyhteyttä. Haastetta ei lähetetty.','net');
+  else if(!j)note('Kaveri ei ole enää listallasi. Lähetä hänelle uusi linkki.','net');
+  else{
+    /* Uusi haaste samalle kaverille korvaa vanhan. */
+    ET.pel.forEach(m=>{if(m.tila==='haaste'&&!eMe(m)&&m.uids[1]===uid)ePois(m.id)});
+    eUusi(ET.M.f.doc(eCol('pelit')).id,uid,j.nimi,o,al,'Haastetta ei saatu lähetettyä. Yritä uudelleen.');
+  }
+  render();
+}
+/* Avoin peli: jakovalikko aukeaa heti samasta painalluksesta, ja koodi jää näkyviin. */
+function eAvoin(o,al){
+  if(ePoikki()){note('Ei verkkoyhteyttä. Yritä hetken päästä uudelleen.','net');return}
+  const k=lyhyt();eUusi(k,'','',o,al,'Linkki ei tullut voimaan. Luo uusi linkki.');S.view='eta';S.dlg=null;render();eJaa(k,o);
+}
+function eJaa(k,o){
+  const url=SITE+'#peli='+k,t=`${eMina().name} haastaa sinut dartsiin (${eNimi(o)}). Avaa linkki tai kirjoita koodi ${kNay(k)} Darts-sovelluksen Etäpeliin.`;
+  if(navigator.share)navigator.share({title:'Darts',text:t,url}).catch(()=>{});
+  else if(navigator.clipboard)navigator.clipboard.writeText(t+' '+url).then(()=>note('Linkki kopioitu. Lähetä se kaverille.','share'),()=>note(`Kerro kaverille koodi ${kNay(k)}.`,'share'));
+}
+/* Kaverin linkki tai koodi: haetaan peli ja näytetään se hyväksyttäväksi. */
+async function eHae(k){
+  S.dlg={t:'e-liity',k};S.view='eta';render();let m=null,err='';
+  try{
+    const u=await aika(etKirj());let d=null;
+    /* Koodi voi olla kaverilla ennen kuin peli on ehtinyt palvelimelle, joten puuttuvaa peliä haetaan hetken uudelleen. */
+    for(let i=0;i<3&&!d;i++){
+      if(i)await new Promise(r=>setTimeout(r,1100));if(!S.dlg||S.dlg.k!==k)return;
+      try{const s=await aika(ET.M.f.getDocFromServer(eDoc('pelit',k)));d=s.exists()?s.data():null}catch(e){if(!e||e.code!=='permission-denied')throw e}
+    }
+    if(!d)err='vanha';
+    else if(d.uids.includes(u)){if(S.dlg&&S.dlg.k===k){S.dlg=null;if(d.tila==='peli'&&ET.pel.has(k))eAvaa(k);else render()}return}
+    else if(d.tila==='avoin'&&eOpts(d.o))m={...d,id:k};else err='vanha';
+  }catch(e){err='yhteys'}
+  if(!S.dlg||S.dlg.t!=='e-liity'||S.dlg.k!==k)return;S.dlg={t:'e-liity',k,m,err:err||'',v:!m};render();
+}
+/* Peli avataan vasta, kun palvelin on vahvistanut, että mukaan pääsi juuri tämä laite. */
+async function eLiity(){
+  const d=S.dlg,m=d&&d.m;if(!m||d.busy)return;const n=($('#e-nimi')?.value||'').trim(),k=m.id,no=e=>{S.dlg={...d,busy:false,err:e};render()};
+  if(!eMe0()&&!n){no('Kirjoita nimesi.');return}if(!navigator.onLine){no('Ei verkkoyhteyttä.');return}
+  const me=eMe0()||eNimeksi(n),F=ET.M.f,u=eU().uid,o=m.uids[0],ids=[o,u].sort(),nm={[o]:m.nimet[0],[u]:me.name.trim().slice(0,24)},coin=m.al===-1,al=coin?crypto.getRandomValues(new Uint8Array(1))[0]&1:m.al,b=F.writeBatch(ET.M.db);
+  S.dlg={...d,busy:true,err:''};render();ET.odota.add(k);
+  b.update(eDoc('pelit',k),{uids:[o,u],nimet:[nm[o],nm[u]],tila:'peli',al,alkoi:F.serverTimestamp()});b.set(eDoc('parit',ePari(o,u)),{uids:ids,nimet:ids.map(i=>nm[i]),peli:k,luotu:F.serverTimestamp()});
+  let err='';try{await aika(b.commit())}catch(e){err=e&&e.code==='permission-denied'?'vanha':'yhteys'}
+  ET.odota.delete(k);const auki=S.dlg&&S.dlg.t==='e-liity'&&S.dlg.k===k;
+  if(err){if(auki){S.dlg=err==='vanha'?{t:'e-liity',k,err,v:true}:{...d,busy:false,err:'Yhteys ei toiminut. Yritä uudelleen.'};render()}return}
+  if(auki){S.dlg=null;ET.avaa={id:k,coin}}enLaheta('alkaa',k);if(ET.ls)etPelit(ET.ls);render();
 }
 function eHyvaksy(id){
   const m=ET.pel.get(id);if(!m||m.tila!=='haaste')return;
@@ -3936,45 +4003,34 @@ function eLopeta(g){ePois(g.e.m);LS.set('darts.cur',null)}
 const eNimi=o=>o.mode==='x01'?String(o.start):MSEL.find(m=>m[0]===o.mode)[1];
 const eSaan=o=>[oSub({...o,hc:false}),o.mode==='x01'&&o.din?'aloitus tuplalla':'',o.mode==='cricket'&&o.cut?'cut-throat':'',o.mode==='co'?`${o.rounds} lopetusta`:'',o.mode==='sh'?`numerot 1–${o.rounds}`:''].filter(Boolean).join(', ');
 const eIka=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<1?'juuri nyt':m<60?m+' min sitten':Math.floor(m/60)+' h sitten'};
+const eAvoimet=()=>[...ET.pel.values()].filter(m=>m.tila==='avoin'&&!ET.bye.has(m.id)).sort((a,b)=>ms(b.luotu)-ms(a.luotu));
 const eOdottaa=()=>[...ET.pel.values()].filter(m=>m.tila==='haaste'&&eMe(m)&&!ET.bye.has(m.id));
 const eKesken=()=>[...ET.pel.values()].filter(m=>m.tila==='peli'&&!m['s'+eK(m)]&&!ET.bye.has(m.id)&&!D.games.some(g=>g.id===eGid(m)));
 function eTila(){
-  if(!ET.user||!ET.jas||ET.jas.poistettu)return'Kaveri netissä';const h=eOdottaa(),k=eKesken();
-  return h.length?`<em>${esc(eName(h[0]))} haastoi</em>`:k.length?`${k.length===1?'1 peli':k.length+' peliä'} kesken`:'Haasta kaveri';
+  const h=ET.user?eOdottaa():[],k=ET.user?eKesken():[];
+  return h.length?`<em>${esc(eName(h[0]))} haastoi</em>`:k.length?`${k.length===1?'1 peli':k.length+' peliä'} kesken`:ET.user&&eAvoimet().length?'Odottaa kaveria':(ET.jl||[]).length?'Haasta kaveri':'Kaveri netissä';
 }
 const eAv=(n,i=1)=>avh({name:n},i);
 const eCol2=u=>{let h=0;for(const c of u)h=(h*31+c.charCodeAt(0))%8;return h};
 const eRow=(u,n,t,x)=>`<div class="er">${eAv(n,eCol2(u))}<span class="t"><b>${esc(n)}</b><small>${t}</small></span>${x}</div>`;
+const eIph=k=>isApple()&&!isFull()?`<p class="mute sm"><b>iPhone:</b> ${k?`jos Darts on Koti-valikossasi, avaa se sieltä ja kirjoita koodi ${kNay(k)} Etäpeliin.`:'pelaa aina samasta paikasta, joko Safarista tai Koti-valikon kuvakkeesta.'} Safarin ja kuvakkeen tiedot ovat erillään.</p>`:'';
 function vEta(){
-  const W=(b,r='')=>`<div class="wrap eta">${ab('Etäpeli',{back:'home',r})}${b}</div>`,lead='<p class="lead">Pelaa kaveria vastaan netissä. Kumpikin heittää omaan tauluunsa, ja pisteet näkyvät molemmilla heti.</p>';
+  const W=b=>`<div class="wrap eta">${ab('Etäpeli',{back:'home'})}${b}</div>`,lead='<p class="lead">Lähetä kaverille linkki ja pelatkaa netissä. Kumpikin heittää omaan tauluunsa, ja pisteet näkyvät molemmilla heti.</p>';
   if(!canEta())return W(`${lead}<div class="box"><p>Etäpeli toimii nettisivulla ${SITE.replace(/^https:\/\/|\/$/g,'')}.</p></div>`);
-  const er=ET.err?`<p class="err">${esc(ET.err)}</p>`:'';
-  if(!ET.user){
-    const w=!ET.M||ET.user===undefined||ET.busy;
-    return W(`${lead}${er}${isApple()&&!isFull()?'<div class="box"><p><b>iPhone:</b> lisää sovellus ensin Koti-valikkoon, avaa se sieltä ja kirjaudu vasta siellä. Safarin ja kuvakkeen kirjautumiset ovat erillään.</p></div>':''}
-    <button class="cta egoo" data-act="e-kirj" ${w?'disabled':''}>${ET.err||!w?'Jatka Google-tilillä':'Yhdistetään…'}</button>
-    <p class="mute sm">Kirjautumista tarvitaan vain etäpeliin. Kaverit näkevät antamasi nimen ja yhteiset pelinne, eivät perheen pelejä tai tilastoja. Tiedot tallentuvat Googlen Firebase-palveluun.</p>`);
-  }
-  if(ET.jas===undefined)return W(`${er}<p class="mute">Yhdistetään…</p><div class="row"><button class="btn" data-act="e-ulosok">Kirjaudu ulos</button></div>`);
-  if(ET.jas===null){
-    const p=ET.luo,n=(D.players.find(x=>x.id===ER.me)||{}).name||String(ET.user.displayName||'').split(' ')[0];
-    return W(`<p class="lead">${p?'Perusta kaveriporukka. Saat kutsukoodin, jolla kaverit pääsevät mukaan.':'Kirjoita kutsukoodi, jonka sait kaverilta.'}</p>${er}
-    <form id="e-liity" class="box ef">${p?'':`<label for="e-koodi">Kutsukoodi</label><input id="e-koodi" class="kood" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(ET.code?kNay(ET.code):'')}">`}
-    <label for="e-nimi">Nimesi kavereille</label><input id="e-nimi" maxlength="24" autocomplete="off" value="${esc(n.slice(0,24))}">
-    <button class="btn pri" ${ET.busy?'disabled':''}>${ET.busy?'Hetki…':p?'Perusta porukka':'Liity mukaan'}</button></form>
-    <div class="row"><button class="btn" data-act="e-luo">${p?'Minulla on kutsukoodi':'Perustan porukan'}</button><button class="btn" data-act="e-ulosok">Vaihda tiliä</button></div>`);
-  }
-  if(ET.jas.poistettu)return W('<div class="box"><p>Et ole enää mukana kaveriporukassa. Pyydä perustajaa palauttamaan sinut.</p></div><div class="row"><button class="btn" data-act="e-ulosok">Kirjaudu ulos</button></div>');
-  const K=eKav(),I=eOdottaa(),G=eKesken(),U=[...ET.pel.values()].filter(m=>m.tila==='haaste'&&!eMe(m)&&!ET.bye.has(m.id)),koodi=ET.kut[0];
+  const on=!!ET.user,K=eKav(),I=on?eOdottaa():[],G=on?eKesken():[],A=on?eAvoimet():[],U=on?[...ET.pel.values()].filter(m=>m.tila==='haaste'&&!eMe(m)&&!ET.bye.has(m.id)):[],p=eMe0();
   const rows=I.map(m=>{const o=eOpts(m.o);return eRow(m.uids[0],eName(m),`Haastoi sinut: ${esc(eNimi(o))}`,`<button class="btn lt" data-act="e-vastaa" data-id="${m.id}">Vastaa</button>`)}).join('')
     +G.map(m=>{const g=eGame(m);g.darts=eMerge(g,eLists(m,g));const st=replay(g);return eRow(m.uids[1-eMe(m)],eName(m),`${esc(eNimi(g.o))}, ${st.cur===g.e.me?'<em>sinun vuorosi</em>':'kaverin vuoro'}`,`<button class="btn lt" data-act="e-peli" data-id="${m.id}">Pelaa</button>`)}).join('')
     +U.map(m=>eRow(m.uids[1],eName(m),`${esc(eNimi(eOpts(m.o)))}, odottaa vastausta`,`<button class="btn" data-act="e-peru" data-id="${m.id}">Peru</button>`)).join('');
-  return W(`${er}${ET.live?'':'<p class="mute sm" role="status">Yhdistetään…</p>'}
+  const eka=!K.length&&!rows&&!A.length;
+  return W(`${eka?lead:''}${ET.err?`<p class="err">${esc(ET.err)}</p>`:ER.on&&!ET.live?'<p class="mute sm" role="status">Yhdistetään…</p>':''}
+  ${A.map(m=>`<div class="box ekut"><b>Odottaa kaveria: ${esc(eNimi(eOpts(m.o)))}</b><div class="kood" aria-label="Pelin koodi">${kNay(m.id)}</div><p class="mute sm">Kaveri avaa linkin tai kirjoittaa koodin omassa Etäpelissään. Koodi on voimassa vuorokauden.</p><div class="row"><button class="btn lt" data-act="e-jaa" data-id="${m.id}">${ico('share')}Jaa linkki</button><button class="btn" data-act="e-peru" data-id="${m.id}">Peru peli</button></div></div>`).join('')}
   ${rows?`<h2>Pelit</h2><div class="grp">${rows}</div>`:''}
-  <h2>Kaverit</h2>${K.length?`<div class="grp">${K.map(j=>eRow(j.uid,j.nimi,eVs(j.uid),`<button class="btn lt" data-act="e-haasta" data-id="${esc(j.uid)}">Haasta</button>${ET.own?`<button class="ic" data-act="e-pois" data-id="${esc(j.uid)}" aria-label="Poista ${esc(j.nimi)} porukasta">${ico('x')}</button>`:''}`)).join('')}</div>`:`<div class="box"><p>${ET.jl?ET.own?'Porukassa ei ole vielä muita. Lähetä kaverille kutsu.':'Porukassa ei ole vielä muita.':'Haetaan kavereita…'}</p></div>`}
-  ${ET.own&&koodi?`<h2>Kutsu kaveri</h2><div class="box ekut"><div class="kood" aria-label="Kutsukoodi">${kNay(koodi)}</div><div class="row"><button class="btn lt" data-act="e-jaa">${ico('share')}Jaa kutsu</button><button class="btn" data-act="e-koodi">Vaihda koodi</button></div></div>`:''}
-  ${ET.own&&ET.jl&&ET.jl.some(j=>j.poistettu)?`<p class="mute sm">Poistetut: ${ET.jl.filter(j=>j.poistettu).map(j=>`${esc(j.nimi)} <button class="lnk" data-act="e-palauta" data-id="${esc(j.uid)}">Palauta</button>`).join(', ')}</p>`:''}
-  <h2>Oma profiili</h2><div class="lst"><button data-act="e-nimi">${ico('pen')}<span>Nimi kavereille</span><b>${esc(ET.jas.nimi)}</b></button><button data-act="e-kuka">${ico('user')}<span>Tilastot pelaajalle</span><b>${esc(eMina().name)}</b></button>${enRivi()}<button data-act="e-ulos">${ico('stop')}<span>Kirjaudu ulos</span></button></div>`);
+  ${K.length?`<h2>Kaverit</h2><div class="grp">${K.map(j=>eRow(j.uid,j.nimi,eVs(j.uid),`<button class="btn lt" data-act="e-haasta" data-id="${esc(j.uid)}">Haasta</button><button class="ic" data-act="e-pois" data-id="${esc(j.uid)}" aria-label="Poista ${esc(j.nimi)} kavereista">${ico('x')}</button>`)).join('')}</div>`:''}
+  <button class="${eka?'cta':'btn'} euusi" data-act="e-uusi">${ico('net')}${eka?'Uusi peli linkillä':'Pelaa uuden kaverin kanssa'}</button>
+  <form id="e-koodif" class="box ef"><label for="e-koodi">Sain koodin kaverilta</label><div class="ekr"><input id="e-koodi" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD 2345"><button class="btn lt">Avaa peli</button></div>${ET.kerr?`<p class="err">${ET.kerr}</p>`:''}</form>
+  ${eka?eIph():''}
+  ${p||enTuki()?`<div class="lst">${p?`<button data-act="e-kuka">${ico('user')}<span>Pelaat nimellä</span><b>${esc(p.name)}</b></button>`:''}${eka&&!EN.on?'':enRivi()}</div>`:''}
+  ${eka?'<p class="mute sm">Kirjautumista ei tarvita. Kaveri näkee nimesi ja yhteiset pelinne, ei muita pelejä tai tilastoja. Tiedot tallentuvat Googlen Firebase-palveluun.</p>':''}`);
 }
 /* Keskinäiset etäpelit tämän laitteen tilastoista. */
 function eVs(uid){
@@ -3982,10 +4038,10 @@ function eVs(uid){
   return w+l+t?`Voitot ${w}–${l}${t?`, ${t} tasan`:''}`:'Ei vielä yhteisiä pelejä';
 }
 function vEset(){
-  const j=(ET.jl||[]).find(x=>x.uid===ET.uid),o=ER.o;if(!j){S.view='eta';return vEta()}
-  return`<div class="wrap setup eset">${ab('Haasta '+esc(j.nimi),{back:'e-open'})}<div class="c2"><div><div class="modes ms9">${MSEL.map(([k,n])=>`<button data-act="e-mode" data-v="${k}" aria-pressed="${o.mode===k}"><svg viewBox="0 0 40 40" aria-hidden="true">${MICO[k]}</svg>${n}</button>`).join('')}</div></div>
+  const j=(ET.jl||[]).find(x=>x.uid===ET.uid),o=ER.o;if(ET.uid&&!j){S.view='eta';return vEta()}
+  return`<div class="wrap setup eset">${ab(j?'Haasta '+esc(j.nimi):'Etäpeli linkillä',{back:'e-open'})}<div class="c2"><div><div class="modes ms9">${MSEL.map(([k,n])=>`<button data-act="e-mode" data-v="${k}" aria-pressed="${o.mode===k}"><svg viewBox="0 0 40 40" aria-hidden="true">${MICO[k]}</svg>${n}</button>`).join('')}</div></div>
   <div><h2>Säännöt</h2><div class="grp">${setRules(o,true)}<div class="opt"><span>Aloittaja</span><div class="chips">${chip('e-al',-1,ER.al,'Kolikko')}${chip('e-al',0,ER.al,'Minä')}${chip('e-al',1,ER.al,'Kaveri')}</div></div></div></div></div>
-  <div class="gobar"><button class="cta go" data-act="e-laheta" ${ET.live?'':'disabled'}>${ET.live?`${ico('net')}Lähetä haaste`:'Yhdistetään…'}</button></div></div>`;
+  <div class="gobar"><button class="cta go" data-act="e-laheta" ${ET.live?'':'disabled'}>${ET.live?j?`${ico('net')}Lähetä haaste`:`${ico('share')}Lähetä linkki kaverille`:ET.err?'Ei yhteyttä':'Yhdistetään…'}</button></div></div>`;
 }
 /* Peite näppäinten päällä vastustajan vuorolla. */
 const eEw=()=>{const g=S.game,n=esc(g.players[1-g.e.me].name),off=!ET.live||!navigator.onLine;return`<div class="ew${off?' off':''}" role="status"><b>${off?'Ei yhteyttä':n+' heittää'}</b><small>${off?'Peli jatkuu, kun verkko palaa. Tikkasi ovat tallessa.':'Näppäimet aukeavat, kun on sinun vuorosi.'}</small></div>`};
@@ -3993,120 +4049,99 @@ function etWaitR(){if(S.view!=='game'||!eWait())return;const e=document.querySel
 addEventListener('online',()=>etWaitR());addEventListener('offline',()=>etWaitR());
 function eDlg(d){
   const m=d.id&&ET.pel.get(d.id),no='<button class="btn" data-act="x">Peruuta</button>';
+  const kortti=(m,o,n)=>`<div class="ech"><svg viewBox="0 0 40 40" aria-hidden="true">${o.mode==='x01'?MICO.x01.replace('501',o.start):MICO[o.mode]}</svg><div><b>${o.mode==='x01'?'X01':esc(eNimi(o))}</b><span>${[eSaan(o),m.al===-1?'Kolikko ratkaisee aloittajan':m.al===1?'Sinä aloitat':n+' aloittaa'].filter(Boolean).join('<br>')}</span></div></div>`;
   if(d.t==='e-haaste'){if(!m)return'';const o=eOpts(m.o),n=esc(eName(m));
-    return dlgBox(`${n} haastoi sinut`,`<div class="ech"><svg viewBox="0 0 40 40" aria-hidden="true">${o.mode==='x01'?MICO.x01.replace('501',o.start):MICO[o.mode]}</svg><div><b>${o.mode==='x01'?'X01':esc(eNimi(o))}</b><span>${[eSaan(o),m.al===-1?'kolikko ratkaisee aloittajan':m.al===1?'sinä aloitat':n+' aloittaa'].filter(Boolean).join('<br>')}</span></div></div><p class="mute sm">Lähetetty ${eIka(ms(m.luotu))}. Pelaat nimellä ${esc(eMina().name)}.</p>
+    return dlgBox(`${n} haastoi sinut`,`${kortti(m,o,n)}<p class="mute sm">Lähetetty ${eIka(ms(m.luotu))}. Pelaat nimellä ${esc(eMina().name)}.</p>
     <div class="row"><button class="btn pri" data-act="e-hyv" data-id="${m.id}">Hyväksy ja pelaa</button><button class="btn" data-act="e-hyl" data-id="${m.id}">En ehdi nyt</button><button class="btn" data-act="x">Myöhemmin</button></div>`)}
+  if(d.t==='e-liity'){
+    if(d.v){const y=d.err==='yhteys';return dlgBox(y?'Ei yhteyttä':'Peliä ei löydy',`<p>${y?'Peliä ei saatu haettua. Tarkista verkko ja yritä uudelleen.':'Koodi ei kelpaa. Peli on ehkä peruttu tai vanhentunut, tai joku muu ehti ensin. Pyydä kaverilta uusi linkki.'}</p><div class="row">${y?`<button class="btn pri" data-act="e-hae" data-id="${esc(d.k)}">Yritä uudelleen</button>`:''}<button class="btn" data-act="x">Sulje</button></div>`)}
+    if(!d.m)return dlgBox('Etäpeli',`<p class="mute" role="status">Haetaan peliä…</p><div class="row">${no}</div>`);
+    const q=d.m,o=eOpts(q.o),n=esc(q.nimet[0]),p=eMe0(),L=byName().slice(0,6);
+    return dlgBox(`${n} haastaa sinut`,`${kortti(q,o,n)}${eIph(d.k)}<form id="e-liityf" class="ef">${p?`<p class="mute sm">Pelaat nimellä ${esc(p.name)}. <button type="button" class="lnk" data-act="e-kuka">Vaihda</button></p>`:`<label for="e-nimi">Nimesi</label><input id="e-nimi" maxlength="24" autocomplete="off" ${L.length?'data-nf':''}>${L.length?`<div class="chips">${L.map(x=>`<button type="button" class="chip" data-act="e-kukaok" data-id="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div>`:''}`}${d.err?`<p class="err">${esc(d.err)}</p>`:''}
+    <div class="row"><button class="btn pri" ${d.busy?'disabled':''}>${d.busy?'Hetki…':'Hyväksy ja pelaa'}</button><button type="button" class="btn" data-act="x">En ehdi nyt</button></div></form>`);
+  }
   if(d.t==='e-alku'){if(!m)return'';return dlgBox(`${esc(eName(m))} hyväksyi haasteen`,`<p>Peli voi alkaa.</p><div class="row"><button class="btn pri" data-act="e-alku" data-id="${m.id}">Pelaa</button><button class="btn" data-act="x">Myöhemmin</button></div>`)}
-  if(d.t==='e-kuka')return dlgBox('Kenelle tilastot kertyvät?',`<div class="pick">${byName().map(p=>`<button class="pp" data-act="e-kukaok" data-id="${esc(p.id)}" aria-pressed="${p.id===ER.me}">${avp(p.id,'s')}<b>${esc(p.name)}</b><span class="ck">${ico('ok')}</span></button>`).join('')}</div><p class="mute sm">Etäpelit tallentuvat tämän pelaajan tilastoihin tällä laitteella.</p><div class="row">${no}</div>`);
-  if(d.t==='e-nimi')return dlgBox('Nimesi kavereille',`<form id="e-nimif" class="newp"><label for="e-uusi" class="vh">Nimi</label><input id="e-uusi" maxlength="24" autocomplete="off" value="${esc(ET.jas?.nimi||'')}"><button class="btn lt">Tallenna</button><button class="btn" type="button" data-act="x">Peruuta</button></form>`);
-  if(d.t==='e-pois'){const j=(ET.jl||[]).find(x=>x.uid===d.u);return j?dlgBox(`Poistetaanko ${esc(j.nimi)} porukasta?`,`<p>Hän ei enää näe porukkaa eikä voi pelata etäpelejä kanssanne. Pelatut pelit säilyvät tilastoissa.</p><div class="row"><button class="btn pri" data-act="e-poisok" data-id="${esc(j.uid)}">Poista porukasta</button>${no}</div>`):''}
-  if(d.t==='e-koodi')return dlgBox('Vaihdetaanko kutsukoodi?',`<p>Vanha koodi lakkaa toimimasta. Jo liittyneet pysyvät mukana.</p><div class="row"><button class="btn pri" data-act="e-koodiok">Vaihda koodi</button>${no}</div>`);
-  if(d.t==='e-ulos')return dlgBox('Kirjaudutaanko ulos?',`<p>Et saa haasteita ennen kuin kirjaudut uudelleen. Pelatut pelit säilyvät tilastoissa.</p><div class="row"><button class="btn pri" data-act="e-ulosok">Kirjaudu ulos</button>${no}</div>`);
+  if(d.t==='e-kuka'){const L=byName();return dlgBox('Millä nimellä pelaat?',`${L.length?`<div class="pick">${L.map(p=>`<button class="pp" data-act="e-kukaok" data-id="${esc(p.id)}" aria-pressed="${p.id===ER.me}">${avp(p.id,'s')}<b>${esc(p.name)}</b><span class="ck">${ico('ok')}</span></button>`).join('')}</div>`:''}
+    <form id="e-nimif" class="newp"><label for="e-nimi" class="vh">Uusi nimi</label><input id="e-nimi" maxlength="24" autocomplete="off" ${L.length?'data-nf':''} placeholder="${L.length?'Uusi nimi':'Nimesi'}"><button class="btn lt">${d.next?'Jatka':'Tallenna'}</button></form><p class="mute sm">Kaveri näkee nimen, ja pelit tallentuvat tämän pelaajan tilastoihin.</p><div class="row">${no}</div>`)}
+  if(d.t==='e-pois'){const j=(ET.jl||[]).find(x=>x.uid===d.u);return j?dlgBox(`Poistetaanko ${esc(j.nimi)} kavereista?`,`<p>Ette voi enää haastaa toisianne ilman uutta linkkiä, ja keskeneräiset pelinne päättyvät. Pelatut pelit säilyvät tilastoissa.</p><div class="row"><button class="btn pri" data-act="e-poisok" data-id="${esc(j.uid)}">Poista kaveri</button>${no}</div>`):''}
   if(d.t==='e-quit'){const g=S.game;if(!eOn(g))return'';return dlgBox('Lopetetaanko peli?',`<p>Jos lopetat, peli päättyy myös kaverilta eikä sitä tallenneta tilastoihin.</p><div class="row"><button class="btn pri" data-act="e-quitok">Lopeta peli</button><button class="btn" data-act="e-tauko">Jatka myöhemmin</button><button class="btn" data-act="x">Jatka pelaamista</button></div>`)}
   return enDlg(d);
 }
-async function eKirj(){
-  const M=ET.M;if(!M||ET.busy)return;ET.err='';const p=new M.u.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
-  const w=M.u.signInWithPopup(M.auth,p);ET.busy=true;render();
-  try{await w}catch(e){const c=String(e&&e.code||'');ET.err=/closed-by-user|cancelled-popup/.test(c)?'':/popup-blocked/.test(c)?'Selain esti kirjautumisikkunan. Salli ponnahdusikkunat tälle sivulle ja yritä uudelleen.':/unauthorized-domain|operation-not-allowed|configuration-not-found/.test(c)?'Google-kirjautumista ei ole vielä otettu käyttöön tälle sivulle.':/network/.test(c)?'Ei verkkoyhteyttä.':'Kirjautuminen ei onnistunut. Yritä uudelleen.'}
-  ET.busy=false;render();
-}
-/* Uloskirjautuessa kesken olevat pelit jäävät pilveen, joten ne jatkuvat, kun kirjautuu uudelleen. */
-async function eUlos(){
-  await Promise.race([enLopeta(),new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
-  if(eOn(S.game)){S.game=null;S.st=null;LS.set('darts.cur',null)}if(eOn(S.resume)){S.resume=null;LS.set('darts.cur',null)}
-  S.dlg=null;ET.code='';ET.luo=false;ER.g={};saveER();try{await ET.M.u.signOut(ET.M.auth)}catch(e){}render();
-}
-async function eForm(f){
-  const M=ET.M&&ET.M.f,ts=()=>M.serverTimestamp();document.activeElement?.blur?.();
-  if(f.id==='e-nimif'){const n=f.querySelector('input').value.trim().slice(0,24);S.dlg=null;render();if(n&&M&&n!==ET.jas.nimi)M.updateDoc(eDoc('jasenet',ET.user.uid),{nimi:n}).catch(()=>note('Nimeä ei saatu vaihdettua.','net'));return}
-  if(f.id!=='e-liity'||!M||ET.busy)return;
-  const n=$('#e-nimi').value.trim().slice(0,24),k=siisti($('#e-koodi')?.value),J={nimi:n,liittynyt:ts(),poistettu:false};ET.err='';if(!ET.luo)ET.code=k;
-  if(!n)ET.err='Kirjoita nimi.';else if(!ET.luo&&!KOODI.test(k))ET.err='Kutsukoodissa on kahdeksan merkkiä.';else if(!navigator.onLine)ET.err='Ei verkkoyhteyttä.';
-  if(ET.err){render();return}
-  ET.busy=true;render();
-  try{
-    if(ET.luo){const b=M.writeBatch(ET.M.db);b.set(eDoc(),{omistaja:ET.user.uid,luotu:ts()});b.set(eDoc('jasenet',ET.user.uid),J);b.set(eDoc('kutsut',lyhyt()),{luotu:ts()});await b.commit()}
-    else await M.setDoc(eDoc('jasenet',ET.user.uid),{...J,koodi:k});
-    ET.code='';
-  }catch(e){ET.err=e&&e.code==='permission-denied'?ET.luo?'Porukka on jo perustettu. Pyydä perustajalta kutsukoodi.':'Kutsukoodi ei kelpaa. Pyydä porukan perustajalta uusi koodi.':'Yhteys ei toiminut. Yritä uudelleen.'}
-  ET.busy=false;render();
-}
-function eJaa(){
-  const k=ET.kut[0];if(!k)return;const url=SITE+'#kutsu='+k,t=`Tule pelaamaan dartsia kanssani netissä. Avaa sivu, valitse Etäpeli ja kirjaudu Google-tililläsi. Kutsukoodi on ${kNay(k)}.`;
-  if(navigator.share)navigator.share({title:'Darts',text:t,url}).catch(()=>{});
-  else navigator.clipboard?.writeText(t+' '+url).then(()=>note('Kutsu kopioitu leikepöydälle.','share'),()=>note(`Kutsukoodi on ${kNay(k)}.`,'share'));
+/* Lähettää valitun haasteen. Jos nimeä ei vielä ole, se kysytään ensin. */
+function eLaheta(){if(!eMe0()){S.dlg={t:'e-kuka',next:true};render();return}saveER();if(ET.uid)eHaasta(ET.uid,ER.o,ER.al);else eAvoin(ER.o,ER.al)}
+/* Nimi valittu: jatketaan siitä, mihin jäätiin. */
+function eKukaOk(){const d=S.dlg;if(d&&d.t==='e-kuka')S.dlg=d.pal||null;if(d&&d.next)eLaheta();else render()}
+function eForm(f){
+  const v=(f.querySelector('input')?.value||'').trim();document.activeElement?.blur?.();
+  if(f.id==='e-liityf'){eLiity();return}
+  if(f.id==='e-nimif'){if(v){eNimeksi(v);eKukaOk()}return}
+  if(f.id==='e-koodif'){const k=siisti((/#peli=([A-Za-z0-9]{8})/.exec(v)||[])[1]||v);if(!v)return;ET.kerr=KOODI.test(k)?'':'Koodissa on kahdeksan merkkiä.';if(ET.kerr)etR();else eHae(k)}
 }
 function eAct(a,b){
   const id=b.dataset.id,v=b.dataset.v,M=ET.M&&ET.M.f;
   switch(a){
-    case'open':S.dlg=null;S.view='eta';if(canEta())etInit();break;
-    case'kirj':eKirj();return;
-    case'ulos':S.dlg={t:'e-ulos'};break;
-    case'ulosok':eUlos();return;
-    case'luo':ET.luo=!ET.luo;ET.err='';break;
+    case'open':S.dlg=null;S.view='eta';ET.kerr='';if(canEta()){if(ER.on)etYhdista();else etInit().catch(()=>{})}break;
+    case'uusi':ET.uid='';S.view='eset';etYhdista();break;
     case'haasta':ET.uid=id;S.view='eset';break;
     case'mode':ER.o.mode=v;if(v==='co'&&![10,20,30].includes(ER.o.rounds))ER.o.rounds=10;break;
     case'al':ER.al=+v;break;
-    case'laheta':saveER();eHaasta(ET.uid,ER.o,ER.al);return;
+    case'laheta':eLaheta();return;
+    case'hae':eHae(id);return;
     case'vastaa':S.dlg={t:'e-haaste',id};break;
     case'hyv':eHyvaksy(id);return;
     case'hyl':case'peru':S.dlg=null;ePois(id);break;
     case'peli':eAvaa(id);return;
     case'alku':{const c=S.dlg&&S.dlg.coin;S.dlg=null;eAvaa(id,c);return}
-    case'kuka':S.dlg={t:'e-kuka'};break;
-    case'kukaok':ER.me=id;saveER();S.dlg=null;break;
-    case'nimi':S.dlg={t:'e-nimi'};break;
-    case'jaa':eJaa();return;
-    case'koodi':S.dlg={t:'e-koodi'};break;
-    case'koodiok':{const B=M.writeBatch(ET.M.db);ET.kut.forEach(k=>B.delete(eDoc('kutsut',k)));B.set(eDoc('kutsut',lyhyt()),{luotu:M.serverTimestamp()});B.commit().catch(()=>note('Koodia ei saatu vaihdettua.','net'));S.dlg=null;break}
+    case'kuka':S.dlg={t:'e-kuka',pal:S.dlg};break;
+    case'kukaok':{const p=D.players.find(x=>x.id===id);if(!p)return;ER.me=id;ER.nimi=p.name;saveER();etNimi();eKukaOk();return}
+    case'jaa':{const m=ET.pel.get(id);if(m)eJaa(id,eOpts(m.o));return}
     case'pois':S.dlg={t:'e-pois',u:id};break;
-    case'poisok':case'palauta':M.updateDoc(eDoc('jasenet',id),{poistettu:a==='poisok'}).catch(()=>note('Muutos ei onnistunut.','net'));S.dlg=null;break;
+    case'poisok':
+      ET.pel.forEach(m=>{if(!m.uids.includes(id)||m['s'+eK(m)])return;eGames(m.id).forEach(g=>{if(S.resume===g)S.resume=null;LS.set('darts.cur',null)});ePois(m.id)});
+      M.deleteDoc(eDoc('parit',ePari(ET.user.uid,id))).catch(()=>note('Kaveria ei saatu poistettua.','net'));S.dlg=null;break;
     case'quitok':if(eOn(S.game)){eLopeta(S.game);S.game=null;S.st=null}S.dlg=null;S.view='eta';break;
     case'tauko':S.game=null;S.st=null;S.dlg=null;S.view='eta';LS.set('darts.cur',null);break;
     default:enAct(a,b);return;
   }
   render();
 }
-/* Kutsulinkki täyttää koodin valmiiksi, ja ilmoituksen linkki (#eta) avaa näkymän. */
+/* Pelilinkki (#peli=koodi) avaa haasteen, ja ilmoituksen linkki (#eta) avaa näkymän. Kesken oleva peli jää talteen. */
 function eHash(){
-  if(location.hash==='#eta'&&canEta()){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}S.view='eta';etInit();return}
-  const m=/^#kutsu=([A-Za-z0-9]{8})$/.exec(location.hash);if(!m||!canEta())return;ET.code=siisti(m[1]);ET.luo=false;
-  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}S.view='eta';etInit();
+  const m=/^#peli=([A-Za-z0-9]{8})$/.exec(location.hash);if(!m&&location.hash!=='#eta'||!canEta())return;
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  if(S.game){if(!(S.st&&S.st.over))S.resume=S.game;S.game=null;S.st=null;S.fix=null}S.dlg=null;S.view='eta';if(m)eHae(siisti(m[1]));else etYhdista();
 }
-window.addEventListener('hashchange',()=>{if(/^#(kutsu=|eta$)/.test(location.hash)){eHash();render()}});/* ---------- ilmoitus haasteesta ----------
+window.addEventListener('hashchange',()=>{if(/^#(peli=|eta$)/.test(location.hash)){eHash();render()}});/* ---------- ilmoitus haasteesta ----------
    Laitekohtainen valinta. PUSH on ilmoituspalvelun osoite. Palvelu tarkistaa pelin tietokannasta kutsujan omilla oikeuksilla.
-   EN: {id: laitteen tunnus, on: ilmoitukset päällä, s: tallennettu tilaus} */
+   EN: {on: ilmoitukset päällä, s: tallennettu tilaus}. Tunnus on laitekohtainen, joten laitteella on yksi tilaus (laitteet/tunnus). */
 const PUSH='https://darts-ilmoitukset.lisselam.workers.dev';
-let EN={id:'',on:false,s:'',...LS.get('darts.push',{})},SWR=null;const saveEN=()=>LS.set('darts.push',EN);
-const enId=()=>{if(!/^[0-9a-f]{16}$/.test(EN.id)){EN.id=[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,'0')).join('');saveEN()}return EN.id};
+let EN={on:false,s:'',...LS.get('darts.push',{})},SWR=null;const saveEN=()=>LS.set('darts.push',EN);
 const enTuki=()=>!PUSH||!navigator.serviceWorker?'':!('PushManager'in window)||!('Notification'in window)?isApple()&&!isFull()?'koti':'ei':Notification.permission==='denied'?'esto':'ok';
 const enRivi=()=>enTuki()?`<button data-act="e-ilm">${ico('bell')}<span>Ilmoitus haasteesta</span><b>${EN.on&&enTuki()==='ok'?'Päällä':'Pois'}</b></button>`:'';
 async function enKutsu(p,x){
-  const r=await fetch(PUSH+p,x&&{method:'POST',keepalive:true,headers:{authorization:'Bearer '+await ET.user.getIdToken(),'content-type':'application/json'},body:JSON.stringify(x)});
+  const r=await fetch(PUSH+p,x&&{method:'POST',keepalive:true,headers:{authorization:'Bearer '+await eU().getIdToken(),'content-type':'application/json'},body:JSON.stringify(x)});
   if(!r.ok)throw Error('Ilmoituspalvelu '+r.status);return r;
 }
 async function enTilaa(){
   const reg=await(SWR||navigator.serviceWorker.ready),o={userVisibleOnly:true,applicationServerKey:await(await enKutsu('/avain')).text()};
   /* Palvelun avain on voinut vaihtua: silloin vanha tilaus puretaan ensin. */
   const s=await reg.pushManager.subscribe(o).catch(async e=>{if(e.name!=='InvalidStateError')throw e;await(await reg.pushManager.getSubscription())?.unsubscribe();return reg.pushManager.subscribe(o)});
-  const j=s.toJSON(),m=ET.user.uid+' '+j.endpoint;if(EN.s===m)return;
-  await ET.M.f.setDoc(eDoc('tilaukset',ET.user.uid+'_'+enId()),{uid:ET.user.uid,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,paivitetty:ET.M.f.serverTimestamp()});EN.s=m;saveEN();
+  const j=s.toJSON(),u=eU().uid,m='laite '+u+' '+j.endpoint;if(EN.s===m)return;
+  await ET.M.f.setDoc(eDoc('laitteet',u),{endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,paivitetty:ET.M.f.serverTimestamp()});EN.s=m;saveEN();
 }
 async function enPois(){
   EN.on=false;const had=EN.s;EN.s='';saveEN();if(!had)return;
   const s=await(await navigator.serviceWorker.ready).pushManager.getSubscription();
-  await Promise.allSettled([s&&s.unsubscribe(),ET.M.f.deleteDoc(eDoc('tilaukset',ET.user.uid+'_'+enId()))]);
+  await Promise.allSettled([s&&s.unsubscribe(),eU()&&ET.M.f.deleteDoc(eDoc('laitteet',eU().uid))]);
 }
 /* Kutsutaan suoraan napin painalluksesta, koska iPhone näyttää lupakysymyksen vain silloin. */
 async function enPaalle(){
-  let p='';try{p=await Notification.requestPermission();if(p==='granted'){await enTilaa();EN.on=true;saveEN();note('Saat ilmoituksen, kun kaveri haastaa sinut.','bell')}}catch(e){note('Ilmoituksia ei saatu päälle. Yritä hetken päästä uudelleen.','bell')}
+  let p='';try{p=await Notification.requestPermission();if(p==='granted'){await etKirj();await enTilaa();EN.on=true;saveEN();note('Saat ilmoituksen, kun kaveri haastaa sinut tai vastaa haasteeseesi.','bell')}}catch(e){note('Ilmoituksia ei saatu päälle. Yritä hetken päästä uudelleen.','bell')}
   if(p==='denied')S.dlg={t:'e-ilm'};render();
 }
 /* Avatessa: puhelin on voinut vaihtaa tai pudottaa tilauksen. */
 function enVarmista(){if(EN.on&&enTuki()==='ok'&&Notification.permission==='granted'&&navigator.onLine)enTilaa().catch(()=>{})}
-const enLopeta=async()=>{if(PUSH&&EN.on)await enPois()};
-function enLaheta(p,id){if(PUSH&&ET.user)enKutsu('/'+p,{peli:id}).catch(()=>{})}
+function enLaheta(p,id){if(PUSH&&eU())enKutsu('/'+p,{peli:id}).catch(()=>{})}
 function enDlg(d){
   if(d.t!=='e-ilm')return'';const t=enTuki();
   return dlgBox('Ilmoitus haasteesta',`<p>${t==='koti'?'Lisää sovellus ensin iPhonen Koti-valikkoon ja avaa se sieltä. Ilmoitukset saa päälle vasta silloin.':t==='esto'?'Ilmoitukset on estetty tälle sivulle. Salli ne selaimen tai puhelimen asetuksista ja yritä uudelleen.':'Tämä selain ei tue ilmoituksia.'}</p><div class="row"><button class="btn lt" data-act="x">Selvä</button></div>`);
@@ -4116,7 +4151,7 @@ function enAct(a){
   if(EN.on)enPois().catch(()=>{}).then(()=>render());else enPaalle();
 }
 /* Ilmoituksen napautus avaa Etäpeli-näkymän. */
-navigator.serviceWorker?.addEventListener?.('message',e=>{if(e.data&&e.data.eta&&S.view!=='game'){S.dlg=null;S.view='eta';if(canEta())etInit();render()}});
+navigator.serviceWorker?.addEventListener?.('message',e=>{if(e.data&&e.data.eta&&S.view!=='game'){S.dlg=null;S.view='eta';if(canEta())etYhdista();render()}});
 
 /* ---------- perheen lyhyt koodi ----------
    Tunnin voimassa oleva kahdeksan merkin koodi, jonka takana on perheen varsinainen koodi. */
@@ -4150,7 +4185,7 @@ function boot(h){
   if(h.game&&Array.isArray(h.game.darts)){S.game=h.game;S.view=h.view||'game';S.ack=h.ack??-1}
   else{const c=LS.get('darts.cur',null);if(c&&Array.isArray(c.darts)&&MODES[c.mode])S.resume=c}
   if(!S.sel.length)S.sel=[{id:'guest-a',guest:true,name:'Pelaaja 1'},{id:'guest-b',guest:true,name:'Pelaaja 2'}];
-  famHash();eHash();render();connect();if(ER.on&&canEta())etInit();
+  famHash();eHash();render();connect();if(ER.on&&canEta())etYhdista();
 }
 /* Sovellus aukeaa myös ilman verkkoa, kun se on kerran avattu nettiosoitteesta. */
 if(/\.github\.io$/.test(location.hostname)&&navigator.serviceWorker)(SWR=navigator.serviceWorker.register('sw.js')).catch(()=>{});
