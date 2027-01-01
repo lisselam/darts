@@ -441,6 +441,24 @@ button.slot{border:0;padding:0;width:100%;color:inherit;position:relative;cursor
 .ew.off b{color:#ffb35c}
 .eta .grp{padding:0}.eta>.row{margin-top:12px}.eta .lst b{margin-left:auto;padding-left:12px;font-weight:500;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mul{margin:4px 0 6px;padding-left:22px;display:grid;gap:8px;line-height:1.35}
+
+/* paripeli */
+.sg.pbar{background:var(--p);margin:0 0 10px}.pdr{margin-top:10px}.pdr+p{margin-top:10px}
+.sel.par li:nth-child(odd){margin-top:28px}.sel.par li:nth-child(odd)::after{content:"Pari 1";position:absolute;left:14px;top:-20px;font:700 15px/1 var(--f);letter-spacing:.02em;color:var(--sis)}.sel.par li:nth-child(3)::after{content:"Pari 2"}.sel.par li:nth-child(3){margin-top:36px}.sel.par li:nth-child(3)::before{left:0;top:-34px}.sel.par li.dg::after{display:none}
+.dn{display:flex;flex-direction:column;flex:1;min-width:0;gap:1px;font:700 clamp(15px,2.35dvh,26px)/1.12 var(--f);color:var(--l)}
+.dn>span{display:flex;align-items:center;gap:6px;min-width:0;padding:1px 8px;margin-left:-6px;border-radius:8px;opacity:.72;max-width:100%;width:fit-content}.dn>span>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn .nx{opacity:1}
+.dn .now{opacity:1;background:#fff;color:var(--h2)}.dn .now svg{flex:none;width:1.55em;height:.5em;fill:currentColor}
+.card.on .dn{color:#fff}.cards.duo .nh{height:auto;position:relative}.dx{position:absolute;right:0;top:0;display:flex;align-items:center;gap:6px;height:calc(50% + 1px)}.cards.duo .dn>span:first-child{max-width:calc(100% - var(--dx,0px))}.lgn{font:700 17px/1 var(--f);color:var(--ink)}.card.on .lgn{color:#fff}.cards.duo .dn{margin-right:-4px}
+.cards.duo .big{font-size:clamp(52px,min(12dvh,80vw/var(--w)),190px)}
+.cr.duo{table-layout:fixed}.cr.duo th{max-width:none;padding-block:5px}.cr.duo th:first-child{width:48px}.cr.duo .dn{align-items:center}.cr.duo .dn>span{margin:0}.cr.duo th.on .dn{color:#fff}.cr.duo th small{margin-top:2px}
+.avd{display:flex}.wn .avd .av+.av{margin-left:-18px}.wn.sm .avd{grid-area:1/1/3/2}.wn.sm .avd .av{width:44px;height:44px;font-size:24px}.wn.sm .avd .av+.av{margin-left:-14px}
+.res .dv{border-right:1px solid rgba(255,226,196,.28)}.res th.dv{border-right-color:transparent}
+.vs.vsd{display:grid;gap:5px;max-width:62%}.vsd>span{display:flex!important;align-items:center;gap:9px;min-width:0;overflow:hidden}.vsd i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff}.vsd span span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vsd>span{padding:2px}
+.ls2{width:100%;margin:4px 0 0;border-collapse:collapse}.ls2 th{text-align:left;font:700 22px/1.15 var(--f);color:var(--l);padding:8px 4px;border-bottom:1px solid var(--p3)}.ls2 td{text-align:right;font:800 32px/1 var(--f);padding:8px 4px;border-bottom:1px solid var(--p3)}.ls2 tr:last-child>*{border:0}
+.gm .s.d2{font-size:17px;line-height:1.15;text-align:right;max-width:34%;overflow:hidden}
+@media(orientation:landscape) and (min-width:601px){.cr.duo th:first-child{width:14%}.cards.duo .big{font-size:clamp(34px,8dvh,84px)}.cards.duo .card.on .big,.cards.duo:not(:has(.on)) .big{font-size:min(58cqh,calc(192cqw/var(--w,3)))}.dn{font-size:clamp(15px,3dvh,30px)}.cards.duo .card.on .dn{font-size:clamp(17px,4dvh,40px)}.cards.duo .card:not(.on){padding-block:6px}}
+@media(orientation:landscape) and (max-height:480px){.dlg:has(.ls2){padding-bottom:12px}.dlg:has(.ls2) .wn{gap:2px;margin-bottom:4px;padding-block:12px 6px}.dlg:has(.ls2) .wn .av{width:48px;height:48px;font-size:26px}.ls2{margin:0}.ls2 th,.ls2 td{padding-block:4px}.dlg:has(.ls2) .row{margin-top:8px}.dlg:has(.ls2) .row .btn{flex:1 1 40%}.vs.vsd{gap:0;margin-block:2px 6px}.vsd>span{padding:1px 2px;line-height:1.25}.home .hero:has(.vsd){padding-block:10px}.home .hero:has(.vsd) .cta{min-height:44px;height:44px;padding-block:0}}
+@media(orientation:landscape) and (max-height:480px){.home .hero:has(.vsd) .mt0{max-height:2.5em;overflow:hidden}.home .hero:has(.vsd){padding-block:8px}.eos .wn:has(.avd){padding-block:10px 8px;gap:0 10px}.eos .wn:has(.avd) .av{width:36px;height:36px;font-size:20px}.eos .wn:has(.avd) h2{font-size:20px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -763,14 +781,14 @@ function stNew(g){
   const n=g.players.length,M=MODES[g.mode];
   const st={n,leg:0,starter:0,cur:0,turn:[],legsWon:Array(n).fill(0),over:false,winner:-1,turns:[],last:null,closedAt:-1,
     ps:g.players.map(()=>({pts:0,darts:0,f9p:0,f9d:0,t180:0,t140:0,t100:0,hiCo:0,best:0,dad:0,co:0,cok:0,marks:0,hits:0,legs:0,att:0,dsucc:0})),
-    ld:Array(n).fill(0),lt:Array(n).fill(0)};
-  M.leg(g,st);return st;
+    ld:Array(n).fill(0),lt:Array(n).fill(0),pr:pari(g)};
+  M.leg(g,st);if(st.pr)pariLeg(st);return st;
 }
 function stPut(g,st,d,i){
   if(st.over)return;const M=MODES[g.mode];
   if(!st.turn.length)M.turnStart(g,st);
   st.turn.push(d);
-  const r=d.t!=null&&M.total?M.total(g,st,d):M.dart(g,st,d);
+  const r=d.t!=null&&M.total?M.total(g,st,d):M.dart(g,st,d);if(st.pr)pariSync(st);
   if(r||d.t!=null||st.turn.length===3)closeTurn(g,st,r,i+1);
 }
 function replay(g){const st=stNew(g);g.darts.forEach((d,i)=>stPut(g,st,d,i));return st}
@@ -1016,15 +1034,16 @@ function closeTurn(g,st,r,at){
   ps.darts+=dn;st.ld[p]+=dn;
   if(g.mode==='x01'){
     ps.pts+=sc;
-    if(st.lt[p]<3){ps.f9p+=sc;ps.f9d+=dn}
+    if(st.lt[p]<3&&!st.pr){ps.f9p+=sc;ps.f9d+=dn}
     if(sc===180)ps.t180++;else if(sc>=140)ps.t140++;else if(sc>=100)ps.t100++;
     if(r==='win'){ps.co++;if(!tot)ps.cok++;ps.hiCo=Math.max(ps.hiCo,sc)}
   }
   st.lt[p]++;st.turn=[];
   if(r==='win'){
-    st.legsWon[p]++;ps.legs++;rec.legDarts=st.ld[p];ps.best=ps.best?Math.min(ps.best,st.ld[p]):st.ld[p];
+    st.legsWon[p]++;ps.legs++;rec.legDarts=st.ld[p];
+    if(st.pr){const q=p^2;st.legsWon[q]++;st.ps[q].legs++;rec.legDarts+=st.ld[q]}else ps.best=ps.best?Math.min(ps.best,st.ld[p]):st.ld[p];
     if(st.legsWon[p]>=g.o.legs){st.over=true;st.winner=p;return}
-    st.leg++;st.starter=(st.starter+1)%st.n;st.cur=st.starter;st.ld.fill(0);st.lt.fill(0);M.leg(g,st);
+    st.leg++;st.starter=(st.starter+1)%st.n;st.cur=st.starter;st.ld.fill(0);st.lt.fill(0);M.leg(g,st);if(st.pr)pariLeg(st);
   }else{st.cur=(st.cur+1)%st.n;if(M.after)M.after(g,st,rec,r)}
 }
 
@@ -1350,28 +1369,29 @@ function firstTick(){
       bullPut(Math.hypot(...q)>225?null:q,true)},1100);
   }
 }
-const firstName=(d,i)=>`<span class="fn" style="${pcol({players:d.pl},i)}">${esc(d.pl[i].name)}</span>`;
+/* one = parista vain se, joka heittää */
+const firstName=(d,i,one)=>`<span class="fn" style="${pcol({players:d.pl},i)}">${esc((one&&d.pl[i].duo?d.pl[i].duo[0]:d.pl[i]).name)}</span>`,firstV=d=>d.pl[0].duo?'aloittavat':'aloittaa';
 function firstEnd(d){
   const r=firstOrder(d);
   return `<div class="row">${r?'<button class="btn pri" data-act="firstok">'+(d.tb?'Jatka turnausta':d.tm?'Aloita ottelu':'Aloita peli')+'</button>':d.t==='draw'?'<button class="btn pri" disabled>Aloita peli</button>':''}${d.t==='bull'&&d.log.some(x=>!x.b)?'<button class="btn" data-act="bundo">Peru heitto</button>':''}${d.e?'':'<button class="btn" data-act="firstgo" data-v="back">Takaisin</button>'}</div>`;
 }
-const firstDlg=d=>dlgBox('Kuka aloittaa?',`<div class="pick firstp"><button data-act="firstgo" data-v="bull"><b>Heitä bulliin</b><span>Lähin aloittaa. Merkitse osumat tauluun.</span></button><button data-act="firstgo" data-v="draw"><b>${d.pl.length===2?'Kolikonheitto':'Hyrrä'}</b><span>${d.pl.length===2?'Kolikko':'Hyrrä'} arpoo aloittajan.</span></button><button data-act="firstgo" data-v="order"><b>Listan järjestys</b><span>${esc(d.pl[0].name)} aloittaa.</span></button></div><div class="row"><button class="btn" data-act="x">Peruuta</button></div>`);
+const firstDlg=d=>dlgBox('Kuka aloittaa?',`<div class="pick firstp"><button data-act="firstgo" data-v="bull"><b>Heitä bulliin</b><span>${d.pl[0].duo?'Yksi heittää kummastakin parista, lähin pari aloittaa.':'Lähin aloittaa. Merkitse osumat tauluun.'}</span></button><button data-act="firstgo" data-v="draw"><b>${d.pl.length===2?'Kolikonheitto':'Hyrrä'}</b><span>${d.pl.length===2?'Kolikko':'Hyrrä'} arpoo ${d.pl[0].duo?'aloittavan parin':'aloittajan'}.</span></button><button data-act="firstgo" data-v="order"><b>Listan järjestys</b><span>${esc(d.pl[0].name)} ${firstV(d)}.</span></button></div><div class="row"><button class="btn" data-act="x">Peruuta</button></div>`);
 const firstRest=(d,r)=>r.length>2?`<p class="mute sm">Sitten ${r.slice(1).map(i=>esc(d.pl[i].name)).join(', ')}.</p>`:'';
 function bullDlg(d){
   const st=bullSt(d.pl.length,d.log),done=!!st.order,far=st.h.some(x=>x.r!==Infinity&&x.r>105),z=done?!far:d.zoom,v=z?112:225,k=v/225;
   const pin=st.h.filter(x=>x.x!=null).map(x=>`<g style="${pcol({players:d.pl},x.p)}"><circle cx="${x.x}" cy="${x.y}" r="${11*k}" fill="var(--c)" stroke="#fff" stroke-width="${2.5*k}"/><text x="${x.x}" y="${x.y+5*k}" text-anchor="middle" font-size="${14*k}" font-weight="700" fill="#fff">${esc([...d.pl[x.p].name][0]||'')}</text></g>`).join('');
   const cur=done?null:d.pl[st.cur],bot=cur&&cur.bot!=null;
   const dist=x=>x.r===Infinity?'ohi taulun':x.c===0?'bull':x.c===1?'25':Math.round(x.r)+' mm';
-  return dlgBox(done?`${firstName(d,st.order[0])} ${d.tb?'oli lähimpänä':'aloittaa'}`:'Lähimmäs bullia',`<p class="bnow" aria-live="polite">${done?'':`${st.round>1&&!st.h.length?'Tasatilanne, uusi heitto. ':''}${firstName(d,st.cur)} ${bot?'heittää…':'heittää yhden tikan. Merkitse osuma taululle.'}`}</p>${done?firstRest(d,st.order):''}
+  return dlgBox(done?`${firstName(d,st.order[0])} ${d.tb?'oli lähimpänä':firstV(d)}`:'Lähimmäs bullia',`<p class="bnow" aria-live="polite">${done?'':`${st.round>1&&!st.h.length?'Tasatilanne, uusi heitto. ':''}${firstName(d,st.cur,1)} ${bot?'heittää…':'heittää yhden tikan. Merkitse osuma taululle.'}`}</p>${done?firstRest(d,st.order):''}
   <svg id="${done?'bdone':'bboard'}" class="bb${d.pl.length>4?" many":""}" role="img" aria-label="Tikkataulu${done?'':': napauta kohtaa, johon tikka osui'}" viewBox="${-v} ${-v} ${2*v} ${2*v}">${BOARD}${pin}</svg>
-  ${st.h.length?`<div class="bres">${st.h.map(x=>`<span>${firstName(d,x.p)} ${dist(x)}</span>`).join('')}</div>`:''}
+  ${st.h.length?`<div class="bres">${st.h.map(x=>`<span>${firstName(d,x.p,1)} ${dist(x)}</span>`).join('')}</div>`:''}
   ${done?'':`<div class="chips bopt"><button class="chip" data-act="bzoom">${d.zoom?'Koko taulu':'Lähikuva'}</button><button class="chip" data-act="bmiss" ${bot?'disabled':''}>Ohi taulun</button></div>`}${firstEnd(d)}`);
 }
 function drawDlg(d){
   const n=d.pl.length,done=drawDone(d),two=n===2,pc=i=>pcol({players:d.pl},i),r=d.pl.map((_,i)=>(d.w+i)%n);
   const pic=two?`<div class="coinw"></div><p class="cleg">${[0,1].map(i=>`<span class="${done&&i!==d.w?'off':''}" style="${pc(i)}"><i></i>${i?'Klaava':'Kruuna'} <b>${esc(d.pl[i].name)}</b></span>`).join('')}</p>`:`<div class="coinw whl${done&&[...d.pl[d.w].name].length>13?' lg':''}"></div>`;
   /* loppujen järjestyksen rivi varaa tilansa jo arvonnan aikana, jotta kortti ei hypähdä */
-  return dlgBox(done?`${firstName(d,d.w)} aloittaa`:two?'Kolikko lentää…':'Hyrrä pyörii…',`${pic}<div aria-live="polite"${done?'':' style="visibility:hidden"'}>${firstRest(d,r)}</div>${firstEnd(d)}`);
+  return dlgBox(done?`${firstName(d,d.w)} ${firstV(d)}`:two?'Kolikko lentää…':'Hyrrä pyörii…',`${pic}<div aria-live="polite"${done?'':' style="visibility:hidden"'}>${firstRest(d,r)}</div>${firstEnd(d)}`);
 }
 
 /* ---------- tallennus: tili (db) tai tämä selain ---------- */
@@ -1991,8 +2011,8 @@ function selList(){return S.sel.map(s=>{if(s.guest)return s;const p=D.players.fi
 function setSel(v){S.sel=v.map(p=>p.guest?{...p}:{id:p.id})}
 const MNAME={bob:"Bob's 27",hi:'Halve-It',kil:'Killer',sk:'Sektorikierros',tr:'Harjoitus'};
 const isR=m=>m==='bob'||m==='sh'||m==='hi'||m==='sk';
-const modeName=g=>g.mode==='x01'&&g.players.some(p=>p.start)?`${g.o.start} tasoitettu`:MNAME[g.mode]?MNAME[g.mode]:g.mode==='sh'?`Shanghai ${g.o.rounds===20?'1–20':'1–7'}`:g.mode==='x01'?String(g.o.start):g.mode==='cricket'?(g.o.cut?'Cricket cut-throat':'Cricket'):g.mode==='co'?`Lopetustreeni ${String(g.o.range||'2-170').replace('-','–')}`:'Around the Clock';
-function newOpts(o){const n={...o};delete n.targets;delete n.nums;
+const modeName=g=>pari(g)?`${g.mode==='x01'?g.o.start:g.o.cut?'Cricket cut-throat':'Cricket'} parit${g.players.some(p=>p.start)?', tasoitettu':''}`:g.mode==='x01'&&g.players.some(p=>p.start)?`${g.o.start} tasoitettu`:MNAME[g.mode]?MNAME[g.mode]:g.mode==='sh'?`Shanghai ${g.o.rounds===20?'1–20':'1–7'}`:g.mode==='x01'?String(g.o.start):g.mode==='cricket'?(g.o.cut?'Cricket cut-throat':'Cricket'):g.mode==='co'?`Lopetustreeni ${String(g.o.range||'2-170').replace('-','–')}`:'Around the Clock';
+function newOpts(o){const n={...o};delete n.targets;delete n.nums;if(!pariO(n))delete n.pari;
   if(n.mode==='co'){n.range=n.range||'2-170';n.rounds=[10,20,30].includes(n.rounds)?n.rounds:10;n.legs=1;n.targets=coTargets(n)}
   if(isR(n.mode)||n.mode==='kil')n.legs=1;
   if(n.mode==='sh')n.rounds=n.rounds===20?20:7;
@@ -2283,9 +2303,9 @@ function highlight(g,st){
       if(ps.hiCo>Math.max(0,...old.map(x=>x.hiCo))&&ps.hiCo>=40)add(87,i,`oma ennätys: ${ps.hiCo} pisteen lopetus`);
     });
     const l=st.turns.filter(t=>t.win).at(-1);
-    if(l&&g.o.legs>1&&g.players.length>1&&st.legsWon.filter(x=>x>=g.o.legs-1).length>1)add(80,l.p,`ratkaisevan legin lopetus ${l.score}`);
+    if(l&&g.o.legs>1&&g.players.length>1&&(pari(g)?st.legsWon.slice(0,2):st.legsWon).filter(x=>x>=g.o.legs-1).length>1)add(80,l.p,`ratkaisevan legin lopetus ${l.score}`);
     const f=st.turns.filter(t=>t.win).sort((a,b)=>a.legDarts-b.legDarts)[0];
-    if(f&&g.o.legs>1&&!g.players.some(p=>p.start))add(60,f.p,`ottelun nopein legi, ${f.legDarts} tikkaa`);
+    if(f&&g.o.legs>1&&!pari(g)&&!g.players.some(p=>p.start))add(60,f.p,`ottelun nopein legi, ${f.legDarts} tikkaa`);
     if(top&&top.score)add(50,top.p,`paras vuoro ${top.score} pistettä`);
   }else if(g.mode==='co'){const h=st.turns.filter(t=>t.hit).sort((a,b)=>b.score-a.score)[0];if(h)add(50,h.p,`${h.score} pisteen lopetus`)}
   else if(top&&top.score>0){
@@ -2298,7 +2318,7 @@ function highlight(g,st){
 /* rows: v = luku vertailuun (null = ei tietoa), hi = 1 suurempi parempi, -1 pienempi parempi, 0 ei korosteta. */
 function cardModel(g){
   if(g.tour)return tourModel(g.tour);
-  const st=rp(g),n=g.players.length,m=g.mode,PS=st.ps,L=(l,v,f,hi)=>({l,v:PS.map((p,i)=>{const x=v(p,i);return x==null||!isFinite(x)?null:x}),f:f||String,hi:hi??1});
+  const D2=pari(g),P=D2?[0,1].map(k=>({...g.players[k],name:pn(g,k)})):g.players,st=rp(g),n=P.length,m=g.mode,PS=D2?duoPs(g,st):st.ps,L=(l,v,f,hi)=>({l,v:PS.map((p,i)=>{const x=v(p,i);return x==null||!isFinite(x)?null:x}),f:f||String,hi:hi??1});
   const hc=g.players.some(p=>p.start),legs=g.o.legs||1;let rows=[],main,ml,key;
   const pr=(a,b)=>b?a/b*100:null;
   if(m==='tr'){
@@ -2323,9 +2343,9 @@ function cardModel(g){
     main=i=>legs>1?st.legsWon[i]:PS[i].hits;ml=legs>1?'legit':'osumat';key=i=>-st.legsWon[i]*1e4-PS[i].hits;
   }
   rows=rows.filter(r=>r.v.some(x=>x!=null));
-  const w=n>1&&st.over?st.winner:-2,ord=g.players.map((_,i)=>i).sort((a,b)=>(b===w)-(a===w)||key(a)-key(b));
+  const w=n>1&&st.over?(D2&&st.winner>=0?st.winner%2:st.winner):-2,hl=m==='tr'?null:highlight(g,st),ord=P.map((_,i)=>i).sort((a,b)=>(b===w)-(a===w)||key(a)-key(b));
   const dur=g.end&&g.start?Math.round((g.end-g.start)/6e4):0;
-  return{title:modeName(g),sub:[g.t?'Turnaus, '+g.t.n:'',modeSub(g)].filter(Boolean).join(' · '),tr:m==='tr',n,pl:g.players.map((p,i)=>({name:p.name,c:pcx(g,i),main:String(main(i))})),ml,rows,w,tie:w===-1,ord,hl:m==='tr'?null:highlight(g,st),
+  return{title:modeName(g),sub:[g.t?'Turnaus, '+g.t.n:'',modeSub(g)].filter(Boolean).join(' · '),tr:m==='tr',n,duo:D2,pl:P.map((p,i)=>({name:p.name,c:pcx(g,i),main:String(main(i))})),ml,rows,w,tie:w===-1,ord,hl:D2&&hl?{...hl,i:hl.i%2}:hl,
     date:g.end?new Date(g.end).toLocaleDateString('fi-FI'):'',dur:dur>=1&&dur<=360?`${dur} min`:''};
 }
 /* Paras arvo rivillä. Tasatuloksessa ei korosteta ketään. */
@@ -2334,7 +2354,7 @@ function cardText(M){
   const L=[`🎯 DARTS · ${M.title}`];if(M.sub)L.push(M.sub);L.push('');
   if(M.n===1)L.push(M.pl[0].name,`${M.pl[0].main} ${M.ml}`);
   else{
-    if(M.w>=0)L.push(`🏆 Voittaja: ${M.pl[M.w].name}`);else if(M.tie)L.push('Tasapeli');
+    if(M.w>=0)L.push(`🏆 ${M.duo?'Voittajat':'Voittaja'}: ${M.pl[M.w].name}`);else if(M.tie)L.push('Tasapeli');
     if(M.n===2)L.push(`${M.pl[0].name} ${M.pl[0].main} – ${M.pl[1].main} ${M.pl[1].name} (${M.ml})`);else M.ord.forEach((i,k)=>L.push(`${M.pos?M.pos[k]:k+1}. ${M.pl[i].name} · ${M.pl[i].main} ${M.ml}`));
   }
   L.push('');M.rows.forEach(r=>L.push(`${r.l}: ${M.n===1?r.f(r.v[0]):M.pl.map((p,i)=>`${p.name} ${r.v[i]==null?'–':r.f(r.v[i])}`).join(', ')}`));
@@ -2368,7 +2388,7 @@ function drawCard(M,fmt){
   const head={h:128,d(px,w,y,k){const c=px+w/2,z=62*k;x.font=`800 ${z}px "Barlow Condensed",sans-serif`;const tw=x.measureText('DARTS').width,r=26*k;brd(c-tw/2-r*.35,y+34*k,r,1);T('DARTS',c+r*.9,y+34*k,z);T([M.title.toUpperCase(),M.sub].filter(Boolean).join('  •  '),c,y+98*k,34*k,{w:700,c:MUT,max:w})}};
   const winB={h:M.tie||M.w>=0||M.n===1?134:0,d(px,w,y,k){const c=px+w/2;
     if(M.tie){T('TASAPELI',c,y+66*k,92*k,{c:GOLD});return}
-    const lab=M.n===1?(M.tr?'HARJOITUS VALMIS':'TULOS'):M.tour?'TURNAUKSEN VOITTAJA':'OTTELUN VOITTAJA',lw=(x.font=`700 ${30*k}px "Barlow Condensed",sans-serif`,x.measureText(lab).width);
+    const lab=M.n===1?(M.tr?'HARJOITUS VALMIS':'TULOS'):M.tour?'TURNAUKSEN VOITTAJA':M.duo?'OTTELUN VOITTAJAT':'OTTELUN VOITTAJA',lw=(x.font=`700 ${30*k}px "Barlow Condensed",sans-serif`,x.measureText(lab).width);
     if(M.n>1)cup(c-lw/2-30*k,y+18*k,34*k);T(lab,c,y+18*k,30*k,{w:700,c:GOLD});T(win.name.toUpperCase(),c,y+86*k,94*k,{c:M.n>1?GOLD:INK,max:w,min:40})}};
   const score=M.n===2?{h:166,d(px,w,y,k){const h=150*k,g=8,hw=(w-g)/2;
       M.pl.forEach((p,i)=>{const bx=px+i*(hw+g);x.save();x.beginPath();x.roundRect(bx,y,hw,h,18);x.clip();const q=x.createLinearGradient(bx,0,bx+hw,0);q.addColorStop(i?1:0,p.c[0]);q.addColorStop(i?0:1,'#1b1512');x.fillStyle=q;x.fillRect(bx,y,hw,h);if(i===M.w){x.fillStyle=GOLD;x.fillRect(bx,y+h-8,hw,8)}x.restore();
@@ -2439,13 +2459,15 @@ function shareDlg(d){
 /* ---------- näkymät ---------- */
 const chip=(act,v,cur,label)=>`<button class="chip" data-act="${act}" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${label}</button>`;
 /* ---------- koti ---------- */
-const oName=o=>o.mode==='x01'?String(o.start):MSEL.find(m=>m[0]===o.mode)?.[1]||'';
+const oName=o=>(o.mode==='x01'?String(o.start):MSEL.find(m=>m[0]===o.mode)?.[1]||'')+(pariO(o)?' parit':'');
 const oSub=o=>[o.mode==='x01'?OUTN[o.out]||OUTN.double:'',o.mode==='x01'&&o.hc?'Tasoitus':'',/^(x01|cricket|atc)$/.test(o.mode)&&o.legs>1?`${o.legs} legiä voittoon`:''].filter(Boolean).join(', ');
-const lastGo=()=>{const L=S.last&&S.last.o&&Array.isArray(S.last.sel)?S.last:{o:S.o,sel:S.sel};return{o:L.o,pl:L.sel.map(s=>{if(s.guest)return s;const p=D.players.find(x=>x.id===s.id);return p?{id:p.id,name:p.name}:null}).filter(Boolean).map((p,i,A)=>S.last?A[(i+1)%A.length]:p)}};
+const lastGo=()=>{const L=S.last&&S.last.o&&Array.isArray(S.last.sel)?S.last:{o:S.o,sel:S.sel};const R={o:L.o,pl:L.sel.map(s=>{if(s.guest)return s;const p=D.players.find(x=>x.id===s.id);return p?{id:p.id,name:p.name}:null}).filter(Boolean).map((p,i,A)=>S.last?A[(i+1)%A.length]:p)};
+  if(!pariO(R.o))return R;if(R.pl.length!==4)return{...R,o:{...R.o,pari:false}};
+  return{...R,pl:(S.last?R.pl:swap4(R.pl)).map((p,i)=>({...p,pr:i%2}))}};
 const names=L=>L.length<3?L.map(p=>esc(p.name)).join(' ja '):L.slice(0,-1).map(p=>esc(p.name)).join(', ')+' ja '+esc(L.at(-1).name);
 function heroBox(small,big,sub,pl,btn){
-  const c=gcol(pl);
-  return`<section class="hero">${board('').replace('<svg','<svg class="bd"')}<small>${small}</small><h2 class="${big.length>9?'lg2':''}">${big}</h2><small class="mt0">${sub}</small><div class="vs"><span class="avs">${pl.slice(0,4).map((p,i)=>avh(p,c[i])).join('')}</span><span>${pl.length?names(pl):'Valitse pelaajat'}</span></div>${btn}</section>`;
+  if(pl.length===4&&pl[0].pr!=null)pl=swap4(pl);const c=gcol(pl);
+  return`<section class="hero">${board('').replace('<svg','<svg class="bd"')}<small>${small}</small><h2 class="${big.length>8?'lg2':''}">${big}</h2><small class="mt0">${sub}</small>${pl.length===4&&pl[0].pr!=null?`<div class="vs vsd">${[0,2].map(i=>`<span><i style="${cvar(c[i])}"></i><span>${esc(pl[i].name)} ja ${esc(pl[i+1].name)}</span></span>`).join('')}</div>`:`<div class="vs"><span class="avs">${pl.slice(0,4).map((p,i)=>avh(p,c[i])).join('')}</span><span>${pl.length?names(pl):'Valitse pelaajat'}</span></div>`}${btn}</section>`;
 }
 function vHome(){
   const R=S.resume,L=lastGo(),T=S.tour,Z=T&&tourSt(T),on=T&&!T.end&&!R,tn=on&&(Z.tie?{lab:'Tasatilanne',P:Z.tie.set}:{lab:Z.next.ph==='g'?`Ottelu ${Z.done+1}/${Z.n}`:Z.next.lab,P:[Z.next.a,Z.next.b]});
@@ -2457,9 +2479,10 @@ function vHome(){
 }
 /* ---------- uusi peli ---------- */
 /* Pelaajalista: sama uudessa pelissä ja turnauksessa. Arvottavassa turnauksessa järjestyksellä ei ole väliä. */
-const plList=(sel,c,sub,fix)=>`<div class="grp"><ol class="sel">${sel.map((p,i)=>`<li data-i="${i}">${avh(p,c[i])}<span class="nm"><b>${esc(p.name)}</b><small>${sub(p,i)}</small></span><button class="ic" data-act="rm" data-i="${i}" aria-label="Poista ${esc(p.name)} pelistä">${ico('x')}</button>${sel.length>1&&!fix?`<button class="ic grip" data-act="up" data-i="${i}" aria-label="Siirrä ${esc(p.name)} ${i?'ylemmäs':'alemmas'}">${ico('grip')}</button>`:''}</li>`).join('')}</ol>
-  ${sel.length>=8?'':`<button class="addr" data-act="addp"><span class="av">${ico('plus')}</span><span>Lisää pelaaja<small>Tallennettu, vieras, botti tai haamu</small></span></button>`}</div>`;
+const plList=(sel,c,sub,fix,pr)=>`<div class="grp"><ol class="sel${pr?' par':''}">${sel.map((p,i)=>`<li data-i="${i}">${avh(p,c[i])}<span class="nm">${pr?`<i class="vh">Pari ${i<2?1:2}: </i>`:''}<b>${esc(p.name)}</b><small>${sub(p,i)}</small></span><button class="ic" data-act="rm" data-i="${i}" aria-label="Poista ${esc(p.name)} pelistä">${ico('x')}</button>${sel.length>1&&!fix?`<button class="ic grip" data-act="up" data-i="${i}" aria-label="Siirrä ${esc(p.name)} ${i?'ylemmäs':'alemmas'}">${ico('grip')}</button>`:''}</li>`).join('')}</ol>
+  ${sel.length>=(pr?4:8)?'':`<button class="addr" data-act="addp"><span class="av">${ico('plus')}</span><span>Lisää pelaaja<small>Tallennettu, vieras, botti tai haamu</small></span></button>`}</div>`;
 function pSub(p,i,o=S.o){
+  if(o.mode==='x01'&&o.hc&&pariO(o)){const a=hcAvg(p);return[S._hs[i]?`Pari aloittaa pisteistä ${S._hs[i]}`:'',a>0?`keskiarvo ${f1(a)}`:'ei keskiarvoa'].filter(Boolean).join(', ').replace(/^./,x=>x.toUpperCase())}
   if(o.mode==='x01'&&o.hc)return S._hs[i]?`Aloittaa pisteistä ${S._hs[i]}, keskiarvo ${f1(hcAvg(p))}`:`Aloittaa pisteistä ${S.o.start}, ei keskiarvoa`;
   if(p.bot!=null){const a=hcAvg(p);return a?`Keskiarvo noin ${Math.round(a)}`:'Botti'}
   if(p.guest)return'Ei tilastoja';
@@ -2469,22 +2492,22 @@ function pSub(p,i,o=S.o){
 function setRules(o,e){
   const sel=e?[]:selList();
   const op=(l,x)=>`<div class="opt"><span>${l}</span><div class="chips">${x}</div></div>`,yn=(a,v)=>chip(a,'false',!!v,'Ei')+chip(a,'true',!!v,a==='hc'?'Automaattinen':'Kyllä');
-  const legs=op('Legejä voittoon',[1,2,3,5].map(v=>chip('legs',v,o.legs,v)).join(''));if(!e)S._hs=o.mode==='x01'&&o.hc?hcStarts(sel,o.start):[];
-  return o.mode==='x01'?op('Pisteet',[301,501,701].map(v=>chip('start',v,o.start,v)).join(''))+legs+op('Lopetus',chip('out','double',o.out,'Tupla')+chip('out','master',o.out,'Tupla/tripla')+chip('out','single',o.out,'Vapaa'))+op('Aloitus tuplalla',yn('din',o.din))+(e?'':op('Tasoitus',yn('hc',o.hc)))+(o.hc&&!e?'<p class="mute sm">Heikompi pelaaja aloittaa pienemmästä pistemäärästä keskiarvojen suhteessa, joten kaikki tarvitsevat suunnilleen yhtä monta tikkaa. Keskiarvo lasketaan 10 viimeisimmästä X01-pelistä.</p>':'')
+  const legs=op('Legejä voittoon',[1,2,3,5].map(v=>chip('legs',v,o.legs,v)).join(''));if(!e)S._hs=o.mode==='x01'&&o.hc?hcStarts(sel,o.start,pariO(o)?1:0):[];
+  return o.mode==='x01'?op('Pisteet',[301,501,701].map(v=>chip('start',v,o.start,v)).join(''))+legs+op('Lopetus',chip('out','double',o.out,'Tupla')+chip('out','master',o.out,'Tupla/tripla')+chip('out','single',o.out,'Vapaa'))+op('Aloitus tuplalla',yn('din',o.din))+(e?'':op('Tasoitus',yn('hc',o.hc)))+(o.hc&&!e?'<p class="mute sm">Heikompi pelaaja aloittaa pienemmästä pistemäärästä keskiarvojen suhteessa, joten kaikki tarvitsevat suunnilleen yhtä monta tikkaa. Keskiarvo lasketaan 10 viimeisimmästä X01-pelistä.'+(pariO(o)?' Parin keskiarvo on pelaajien keskiarvojen keskiarvo.':'')+'</p>':'')
     :o.mode==='cricket'?op('Pisteytys',chip('cut','false',o.cut,'Normaali')+chip('cut','true',o.cut,'Cut-throat'))+legs+(o.cut?'<p class="mute sm">Cut-throatissa pisteet menevät vastustajille ja pienin pistemäärä voittaa.</p>':'')
     :o.mode==='co'?op('Lopetukset',Object.keys(CO_RANGES).map(k=>chip('range',k,o.range||'2-170',k.replace('-','–'))).join(''))+op('Kierroksia',[10,20,30].map(v=>chip('rounds',v,o.rounds||10,v)).join(''))
     :o.mode==='sh'?op('Numerot',chip('rounds',7,o.rounds===20?20:7,'1–7')+chip('rounds',20,o.rounds===20?20:7,'1–20')):isR(o.mode)||o.mode==='kil'?'':legs;
 }
 function vSetup(){
-  const o=S.o,sel=selList(),c=gcol(sel),ok=sel.length&&!(o.mode==='kil'&&sel.length<2);
+  const o=S.o,sel=selList(),pr=pariO(o)&&sel.length<5,c=pr?duoCol([sel.slice(0,2),sel.slice(2)],sel.map((_,i)=>i>>1)):gcol(sel),ok=sel.length&&!(o.mode==='kil'&&sel.length<2)&&!(pariO(o)&&sel.length!==4);
   const rules=setRules(o);
   return`<div class="wrap setup">${ab(MSEL.find(m=>m[0]===o.mode)[1],{back:'home'})}<p class="lead">${MODEDESC[o.mode].replace(/^Bob's 27: a/,'A')}</p>
-  <div class="c2"><div><h2>Pelaajat</h2>${plList(sel,c,pSub)}${o.mode==='kil'&&sel.length<2?'<p class="mute sm">Killer vaatii vähintään kaksi pelaajaa.</p>':''}</div>
+  <div class="c2"><div><h2>Pelaajat</h2>${pariBar(o)}${plList(sel,c,pSub,0,pr)}${pariO(o)?`${sel.length===4?`<button class="btn full pdr" data-act="pdraw">${ico('mix')}Arvo parit</button>`:''}<p class="mute sm">${pariNote(sel.length)}</p>`:''}${o.mode==='kil'&&sel.length<2?'<p class="mute sm">Killer vaatii vähintään kaksi pelaajaa.</p>':''}</div>
   ${rules?`<div><h2>Säännöt</h2><div class="grp">${rules}</div></div>`:''}</div>
   <div class="gobar"><button class="cta go" data-act="go" ${ok?'':'disabled'}>${PLAY}Aloita peli</button></div></div>`;
 }
 function addpDlg(){
-  const sel=selList(),full=sel.length>=8,L=byName();
+  const sel=selList(),full=sel.length>=pMax(),L=byName();
   return dlgBox('Lisää pelaaja',`${L.length?`<div class="pick">${L.map(p=>{const on=sel.some(s=>s.id===p.id);return`<button class="pp" data-act="${on?'unadd':'add'}" data-id="${esc(p.id)}" aria-pressed="${on}" ${!on&&full?'disabled':''}>${avp(p.id,'s')}<b>${esc(p.name)}</b><span class="ck">${ico('ok')}</span></button>`}).join('')}</div>`:'<p class="mute">Tallennetuille pelaajille kertyy tilastot, vieraalle ei.</p>'}
   <div class="lst"><button data-act="dlgnew" ${full?'disabled':''}>${ico('plus')}Uusi pelaaja</button><button data-act="guest" ${full?'disabled':''}>${ico('user')}Vieras</button><button data-act="dlgbot" ${full?'disabled':''}>${ico('bot')}Botti tai haamu</button></div>
   <div class="row"><button class="btn lt" data-act="x">Valmis</button></div>`);
@@ -2495,7 +2518,7 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.c
 document.addEventListener('pointermove',e=>{
   if(!DRG||e.pointerId!==DRG.id)return;const{li}=DRG;if(!DRG.on){if(Math.abs(e.clientY-DRG.y)<6)return;DRG.on=true;li.classList.add('dg');try{DRG.b.setPointerCapture(e.pointerId)}catch(x){}}
   const n=li.nextElementSibling,p=li.previousElementSibling,d=e.clientY-DRG.y;
-  if(n&&d>n.offsetHeight/2){DRG.y+=n.offsetHeight;n.after(li)}else if(p&&d<-p.offsetHeight/2){DRG.y-=p.offsetHeight;p.before(li)}
+  const t0=li.offsetTop;if(n&&d>n.offsetHeight/2)n.after(li);else if(p&&d<-p.offsetHeight/2)p.before(li);DRG.y+=li.offsetTop-t0;
   li.style.transform=`translateY(${e.clientY-DRG.y}px)`;
 });
 const drgEnd=e=>{if(!DRG||e.pointerId!==DRG.id)return;const g=DRG;DRG=null;if(!g.on)return;DRGT=Date.now();const v=selList();setSel([...g.li.parentElement.children].map(x=>v[+x.dataset.i]).filter(Boolean));savePrefs();render()};
@@ -2523,7 +2546,7 @@ const ICO={peli:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/
   net:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.500 3.800 5.600 3.800 9s-.8 6.500-3.800 9c-3-2.500-3.800-5.600-3.800-9s.8-6.500 3.800-9z"/>',bell:'<path d="M6 17v-6a6 6 0 0 1 12 0v6l2 1.500H4zM10 21.500h4"/>',
   undo:'<path d="M9 6L4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',more:'<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="4"/>',pad:'<path d="M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01" stroke-width="4"/>',
   ohi:'<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',stop:'<path d="M14 4H5v16h9M10 12h11M17 8l4 4-4 4"/>',share:'<path d="M12 15V4M8 7l4-4 4 4M5 12v8h14v-8"/>',cup:'<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1.500 5 4 5M16 6h4c0 3-1.500 5-4 5M12 14v4M8 20h8"/>',
-  pen:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',bin:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>',bot:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9.500 13h.01M14.500 13h.01" stroke-width="2.600"/>',gho:'<path d="M5 20V11a7 7 0 0 1 14 0v9l-2.500-2-2.250 2L12 18l-2.250 2-2.250-2z"/><path d="M9.700 11h.01M14.300 11h.01" stroke-width="2.800"/>',flag:'<path d="M6 21V4h12l-3 4 3 4H6"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',warn:'<path d="M12 5v9M12 18.500h.01" stroke-width="2.800"/>'};
+  pen:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',bin:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>',mix:'<path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-1.500 4-3.200M13.500 9.700C14.400 8 15.400 7 17 7h3M17.500 4.500L20 7l-2.500 2.500M17.500 14.500L20 17l-2.500 2.500"/>',bot:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9.500 13h.01M14.500 13h.01" stroke-width="2.600"/>',gho:'<path d="M5 20V11a7 7 0 0 1 14 0v9l-2.500-2-2.250 2L12 18l-2.250 2-2.250-2z"/><path d="M9.700 11h.01M14.300 11h.01" stroke-width="2.800"/>',flag:'<path d="M6 21V4h12l-3 4 3 4H6"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',warn:'<path d="M12 5v9M12 18.500h.01" stroke-width="2.800"/>'};
 const ico=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
 const PLAY='<svg class="i f" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
 /* Pelimuotojen merkit: punainen osa kertoo, mitä pelissä tavoitellaan. */
@@ -2535,6 +2558,7 @@ const baseCol=id=>{const p=D.players.find(x=>x.id===id);if(!p)return-1;return Nu
 function gcol(pl){
   /* turnauksessa väri on jaettu kaikkien osallistujien kesken, ja se pysyy samana jokaisessa ottelussa */
   if(pl.length&&pl.every(p=>p.tc>=0&&p.tc<8)&&new Set(pl.map(p=>p.tc)).size===pl.length)return pl.map(p=>p.tc);
+  if(pl.length===4&&pl.filter(p=>p.pr===0).length===2&&pl.filter(p=>p.pr===1).length===2)return duoCol([0,1].map(k=>pl.filter(p=>p.pr===k)),pl.map(p=>p.pr));
   const out=pl.map(()=>-1),used=new Set,b=pl.map(p=>baseCol(p.id)),ord=pl.map((_,i)=>i).sort((x,y)=>pl[x].id<pl[y].id?-1:pl[x].id>pl[y].id?1:x-y);
   const take=(i,c)=>{while(used.has(c)&&used.size<8)c=(c+1)%8;used.add(c);out[i]=c};
   ord.forEach(i=>{if(b[i]>=0&&!used.has(b[i]))take(i,b[i])});ord.forEach(i=>{if(out[i]<0)take(i,Math.max(0,b[i]))});return out;
@@ -2602,10 +2626,72 @@ function cStats(g,st,i){
   const ps=st.ps[i],r=st.turns.findLast(t=>t.p===i&&t.leg===st.leg),n=st.ld[i]+(i===st.cur&&!st.over?st.turn.length:0);
   return`<dl class="cs">${[g.mode==='x01'?['KA',f1(avg(ps))]:['Osumat',ps.hits],['Ed.',r?(r.bust?'yli':r.score):'–'],['Tikat',n]].map(([l,v])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 }
-const endTxt=(g,st)=>g.mode==='tr'?'Harjoitus valmis':g.players.length<2?'Peli päättyi':st.winner<0?'Tasapeli':esc(g.players[st.winner].name)+' voitti ottelun';
+const endTxt=(g,st)=>g.mode==='tr'?'Harjoitus valmis':g.players.length<2?'Peli päättyi':st.winner<0?'Tasapeli':pari(g)?esc(pn(g,st.winner))+' voittivat ottelun':esc(g.players[st.winner].name)+' voitti ottelun';
 const DARTI='<svg viewBox="0 0 136 32" aria-hidden="true"><path d="M1 2.6C1 1.2 2 .8 4 .8h12c4 0 7 1.2 9 4.2l8 9.6H8zM1 29.4c0 1.4 1 1.8 3 1.8h12c4 0 7-1.2 9-4.2l8-9.6H8zM30 14.4h31v-.6c0-1 .7-1.8 1.7-1.8h38.6c1.5 0 2.4.7 2.7 2L136 16l-32 2c-.3 1.3-1.2 2-2.7 2H62.7c-1 0-1.7-.8-1.7-1.8v-.6H30z"/></svg>';
 /* Lopetusreitti: selite ja tikat nuolin yhdistettynä. */
 const route=(l,co)=>`<span class="mute">${l}</span><span class="rt">${co.map(d=>`<span class="t">${lab(d)}</span>`).join('<svg viewBox="0 0 26 18" aria-hidden="true"><path d="M2 9h21M16 2l7 7-7 7"/></svg>')}</span>`;
+/* ---------- paripeli ----------
+   Neljä pelaajaa kahtena parina 301-, 501- ja 701-peleissä sekä Cricketissä. Pelissä pelaajat ovat heittojärjestyksessä
+   [A1, B1, A2, B2], joten tavallinen vuoronvaihto antaa parien järjestyksen ja legin aloitus vaihtuu parilta toiselle.
+   Pari on i ja i^2. Tilanne (jäljellä, merkinnät, pisteet, legit) on aina sama parin kummallakin, mutta heittotilastot ovat pelaajakohtaisia.
+   Uusi peli -näkymän lista on pareittain [A1, A2, B1, B2]. duo = pari yhtenä pelaajana, esimerkiksi kolikonheitossa. */
+function pari(g){return!!(g&&g.o&&g.o.pari)}
+function pariO(o){return!!o.pari&&/^(x01|cricket)$/.test(o.mode)}
+function pMax(){return S.view==='setup'&&pariO(S.o)?4:8}
+/* Voittiko pelaaja i: paripelissä voitto on molempien. */
+function won(g,st,i){const w=st?st.winner:g.winner;return w>=0&&(i===w||pari(g)&&(i^2)===w)}
+function side(g,i,j){return i===j||pari(g)&&(i^2)===j}
+function swap4(L){return L.length===4?[L[0],L[2],L[1],L[3]]:L}
+function duo(a,b){
+  const id=[a.id,b.id].sort((x,y)=>(baseCol(x)<0)-(baseCol(y)<0)||(x<y?-1:1))[0];
+  return{...a,id,name:`${a.name} ja ${b.name}`,duo:[a,b]};
+}
+/* Parit kolikonheittoon ja bulliin, ja takaisin heittojärjestykseen. */
+function duos(L){return[duo(L[0],L[1]),duo(L[2],L[3])]}
+function unduo(pl){return pl[0]&&pl[0].duo?[pl[0].duo[0],pl[1].duo[0],pl[0].duo[1],pl[1].duo[1]]:pl}
+/* Parilla on yksi yhteinen väri. P = parit, k = pelaajan pari. */
+function duoCol(P,k){const c=gcol(P.filter(x=>x.length).map(x=>x[1]?duo(x[0],x[1]):x[0]));return k.map(i=>c[i])}
+function pn(g,i){const k=i%2;return`${g.players[k].name} ja ${g.players[k+2].name}`}
+/* Parin tilanne yhdeksi, kun tikka tai vuoro on laskettu. Merkinnät ovat sama taulukko, joten niitä ei tarvitse kopioida. */
+function pariSync(st){const a=st.cur,b=a^2;if(st.rem){st.rem[b]=st.rem[a];st.inn[b]=st.inn[a]}else st.pts[b]=st.pts[a]}
+function pariLeg(st){if(st.mk){st.mk[2]=st.mk[0];st.mk[3]=st.mk[1]}}
+/* Parin yhteiset heittoluvut. Paras legi on parin legi, ei kummankaan oma ennätys. */
+function duoPs(g,st){
+  return[0,1].map(k=>{
+    const a=st.ps[k],b=st.ps[k+2],o={},L=st.turns.filter(t=>t.win&&t.p%2===k).map(t=>t.legDarts);for(const q in a)o[q]=a[q]+b[q];
+    o.hiCo=Math.max(a.hiCo,b.hiCo);o.legs=a.legs;o.best=L.length?Math.min(...L):0;return o;
+  });
+}
+/* Nimet allekkain: korostettu heittää nyt. Toisen parin seuraava heittäjä näkyy kirkkaana. */
+function duoNames(g,st,k){
+  const nx=(st.cur+1)%4;
+  return`<span class="dn">${[k,k+2].map(i=>{const now=!st.over&&i===st.cur;return`<span class="${now?'now':st.over||i===nx?'nx':''}">${now&&[...g.players[i].name].length<9?DARTI:''}<span>${esc(g.players[i].name)}</span>${now?'<i class="vh"> heittää</i>':''}</span>`}).join('')}</span>`;
+}
+function duoCards(g,st){
+  const PS=duoPs(g,st);
+  return`<div class="cards n2 duo" style="--n:2">${[0,1].map(k=>{
+    const on=!st.over&&st.cur%2===k,r=st.turns.findLast(t=>t.p%2===k&&t.leg===st.leg),n=st.ld[k]+st.ld[k+2]+(on?st.turn.length:0),s=g.players[k].start,L=g.o.legs;
+    /* Legit näkyvät ylärivillä ensimmäisen nimen vieressä, joten alempi nimi saa koko leveyden. */
+    const lg=L>3?`<span class="lgn" aria-label="${st.legsWon[k]} legiä">${st.legsWon[k]}/${L}</span>`:legDots(g,st,k),dx=(L<2?0:L===3?54:38)+(s?34:0);
+    return`<div style="${pcol(g,k)};--w:${Math.max(3,String(st.rem[k]).length)}" class="card${on?' on':''}${won(g,st,k)&&st.over?' won':''}"><div class="nh" style="--dx:${dx}px">${duoNames(g,st,k)}<span class="dx">${s?`<span class="meta" title="Tasoitettu aloitus">${s}</span>`:''}${lg}</span></div><div class="big">${st.rem[k]}</div>
+    <dl class="cs">${[['KA',f1(avg(PS[k]))],['Ed.',r?(r.bust?'yli':r.score):'–'],['Tikat',n]].map(([l,v])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl></div>`}).join('')}</div>`;
+}
+/* ---- uusi peli ---- */
+function pariBar(o){return/^(x01|cricket)$/.test(o.mode)?`<div class="sg pbar" role="group" aria-label="Pelitapa">${chip('pari','false',!!o.pari,'Yksilöpeli')}${chip('pari','true',!!o.pari,'Paripeli')}</div>`:''}
+function pariNote(n){
+  const W=['','yksi','kaksi','kolme','neljä'];
+  return n<4?`Paripeliin tarvitaan neljä pelaajaa. Lisää vielä ${W[4-n]}. Pariksi käy myös botti tai haamu.`
+    :n>4?`Paripeli on neljälle. Poista ${n===5?'yksi pelaaja':W[n-4]+' pelaajaa'}.`
+    :'Pari jakaa pisteet, ja parin pelaajat heittävät vuorotellen. Vaihda paria siirtämällä pelaajaa kahvasta.';
+}
+function pariDraw(){
+  const v=selList();if(v.length!==4)return;
+  for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[v[i],v[j]]=[v[j],v[i]]}
+  setSel(v);savePrefs();render();
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.sel.par li').forEach((e,i)=>e.animate&&e.animate([{transform:`translateX(${i<2?-26:26}px) rotateX(80deg)`,opacity:0},{transform:'none',opacity:1}],{duration:380,delay:i*110,easing:'cubic-bezier(.2,.9,.3,1.2)',fill:'backwards'}));
+}
+/* Tasoitus: parin keskiarvo on pelaajien keskiarvojen keskiarvo. d = parin etäisyys listassa (1) tai pelissä (2). */
+function hcDuo(a,d){return a.map((x,i)=>{const L=[x,a[i^d]].filter(v=>v>0);return L.length?L.reduce((s,v)=>s+v,0)/L.length:null})}
 function card(g,st,i){
   const p=g.players[i],ps=st.ps[i],on=i===st.cur&&!st.over,r=isR(g.mode),k=g.mode==='kil',dead=k?st.lives[i]<=0:!!(st.out&&st.out[i]);
   const big=r?st.sc[i]:k?st.lives[i]:g.mode==='x01'?st.rem[i]:g.mode==='co'?`${ps.co}/${ps.att}`:st.tg[i]===25?'Bull':st.tg[i];
@@ -2614,10 +2700,10 @@ function card(g,st,i){
 }
 const MK=['','<svg class="mk" viewBox="0 0 28 28"><path d="M7 21L21 7"/></svg>','<svg class="mk" viewBox="0 0 28 28"><path d="M7 21L21 7M7 7l14 14"/></svg>','<svg class="mk" viewBox="0 0 28 28"><circle cx="14" cy="14" r="11.5"/><path d="M9 19L19 9M9 9l10 10"/></svg>'];
 function crTable(g,st){
-  const pl=g.players;
-  const head=`<tr><th><span class="vh">Kohde</span></th>${pl.map((p,i)=>`<th style="${pcol(g,i)}" class="${i===st.cur&&!st.over?'on':''}">${esc(p.name)}<small>MPR ${f1(st.ps[i].darts?st.ps[i].marks/st.ps[i].darts*3:NaN)}${g.o.legs>1?' · legit '+st.legsWon[i]:''}</small></th>`).join('')}</tr>`;
+  const D2=pari(g),pl=D2?g.players.slice(0,2):g.players,PS=D2?duoPs(g,st):st.ps,cur=D2?st.cur%2:st.cur;
+  const head=`<tr><th><span class="vh">Kohde</span></th>${pl.map((p,i)=>`<th style="${pcol(g,i)}" class="${i===cur&&!st.over?'on':''}">${D2?duoNames(g,st,i):esc(p.name)}<small>MPR ${f1(PS[i].darts?PS[i].marks/PS[i].darts*3:NaN)}${g.o.legs>1?' · legit '+st.legsWon[i]:''}</small></th>`).join('')}</tr>`;
   const rows=CT.map(t=>`<tr class="${st.mk.every(m=>m[t]>=3)?'cl':''}"><td class="tg">${t===25?'B':t}</td>${pl.map((_,i)=>`<td style="${pcol(g,i)}" class="pc1" aria-label="${st.mk[i][t]} merkintää">${MK[Math.min(3,st.mk[i][t])]}</td>`).join('')}</tr>`).join('');
-  return`<div class="scroll"><table class="cr">${head}${rows}<tr class="pts"><td class="mute sm">Pist.</td>${pl.map((_,i)=>`<td style="${pcol(g,i)}" class="pc1">${st.pts[i]}</td>`).join('')}</tr></table></div>`;
+  return`<div class="scroll"><table class="cr${D2?' duo':''}">${head}${rows}<tr class="pts"><td class="mute sm">Pist.</td>${pl.map((_,i)=>`<td style="${pcol(g,i)}" class="pc1">${st.pts[i]}</td>`).join('')}</tr></table></div>`;
 }
 /* Edellinen tulos omalla rivillään tikkojen yläpuolella. Ennen ensimmäistä vuoroa rivi kertoo, mitä pelataan. */
 function lastLine(g,st){
@@ -2807,7 +2893,7 @@ function vGame(){
   const pad=im==='total'?totpad():im==='keys'?keypad():board('board',pn),tf=im==='total'&&!st.turn.length,np=g.players.length;
   const b=(a,i,t,x='')=>`<button data-act="${a}" ${x}>${ico(i)}${t}</button>`;
   return`<div class="wrap game m-${g.mode}" style="${pcol(g,st.over&&st.winner>=0?st.winner:st.cur)}">
-  <section class="pl" aria-label="Pelaajat">${g.mode==='tr'?trPanel(g,cs):g.mode==='cricket'?crTable(g,cs):`<div class="cards n${np}${np>4?' two':''}" style="--n:${np>4?Math.ceil(np/2):np}">${g.players.map((_,i)=>card(g,cs,i)).join('')}</div>`}</section>
+  <section class="pl" aria-label="Pelaajat">${g.mode==='tr'?trPanel(g,cs):g.mode==='cricket'?crTable(g,cs):pari(g)?duoCards(g,cs):`<div class="cards n${np}${np>4?' two':''}" style="--n:${np>4?Math.ceil(np/2):np}">${g.players.map((_,i)=>card(g,cs,i)).join('')}</div>`}</section>
   <section class="tu">${f?fixPanel(g,f):turnPanel(g,st)}${vTalk(st)}</section>
   <section class="in"${f&&f.i<0?' inert':''}>${st.over?'':ew?pad.replace(/^<(\w+)/,'<$1 inert')+eEw():pad}</section>
   <section class="ct"><div class="ctrl">${f?b('fixx','undo','Peruuta')+(im==='board'?b('miss','ohi','Ohi'):'')+(fixCanDel(g,f)?b('fixdel','bin','Poista tikka'):'')+(f.tot?'':b('inputt','pad','Syöttö')):b('undo','undo','Peru',eUndo(g,st)?'':'disabled')}${f||st.over||tf?'':(im!=='board'?'':b('miss','ohi','Ohi',ew?'disabled':''))+`<button class="end" data-act="endturn" ${ew?'disabled':''}>${ico('ok')}Vuoro valmis</button>`}${f||st.over?'':b('inputt','pad','Syöttö')}<button data-act="menu">${wlCan()?wlIcon():''}${ico('menu')}Valikko</button></div>
@@ -2865,10 +2951,11 @@ function statRows(mode){
 }
 /* Tulostaulukko: lyhyet otsikot, ja legirivi vain, kun legejä on useampi. Yli neljän pelaajan sarakkeet nimetään merkillä, koska nimet eivät mahdu. */
 const RL={'Keskiarvo (3 tikkaa)':'Keskiarvo','Paras legi (tikkaa)':'Paras legi, tikkaa','MPR (merkinnät / 3 tikkaa)':'MPR','Tikkaa per lopetus':'Tikkaa / lopetus'};
-const resTbl=(g,st)=>{const P=g.players,m=P.length>4,w=i=>P.length>1&&i===st.winner?' w':'';
-  return`<table class="res${m?' mny':P.length>3?' n4':''}"><tr><th></th>${P.map((p,i)=>`<th class="n${w(i)}" style="${pcol(g,i)}">${m?`<span class="vh">${esc(p.name)}</span>${avh(p,gcol(P)[i])}`:esc(p.name)}</th>`).join('')}</tr>${statRows(g.mode).filter(r=>r[0]!=='Legit'||g.o.legs>1).map(([l,f])=>`<tr><td>${m&&l.startsWith('Paras legi')?'Paras legi':RL[l]||l}</td>${P.map((_,i)=>`<td class="n${w(i)}">${m?String(f(st.ps[i])).replace(" %",""):f(st.ps[i])}</td>`).join('')}</tr>`).join('')}</table>`};
+/* Paripelissä sarakkeet ovat pareittain, ja parin yhteiset luvut (legit, paras legi) jäävät pois. */
+const resTbl=(g,st)=>{const D2=pari(g),P=g.players,I=D2?[0,2,1,3]:P.map((_,i)=>i),m=P.length>4,w=i=>(P.length>1&&won(g,st,i)?' w':'')+(D2&&i===2?' dv':'');
+  return`<table class="res${m?' mny':P.length>3?' n4':''}"><tr><th></th>${I.map(i=>[P[i],i]).map(([p,i])=>`<th class="n${w(i)}" style="${pcol(g,i)}">${m?`<span class="vh">${esc(p.name)}</span>${avh(p,gcol(P)[i])}`:esc(p.name)}</th>`).join('')}</tr>${statRows(g.mode).filter(r=>D2?!/^(Legit|Paras legi|9 ens)/.test(r[0]):r[0]!=='Legit'||g.o.legs>1).map(([l,f])=>`<tr><td>${m&&l.startsWith('Paras legi')?'Paras legi':RL[l]||l}</td>${I.map(i=>`<td class="n${w(i)}">${m?String(f(st.ps[i])).replace(" %",""):f(st.ps[i])}</td>`).join('')}</tr>`).join('')}</table>`};
 /* Voiton otsake: voittajan väri ja merkki. */
-const winHead=(g,i,h,sub,x)=>`<div class="wn${x?' sm':''}" style="${pcol(g,Math.max(0,i))}">${i>=0?avh(g.players[i],gcol(g.players)[i]):''}<h2 id="dh">${h}</h2><p>${sub}</p>${x?`<button class="wx" data-act="close" aria-label="Sulje yhteenveto">${ico('x')}</button>`:''}</div>`;
+const winHead=(g,i,h,sub,x)=>`<div class="wn${x?' sm':''}" style="${pcol(g,Math.max(0,i))}">${i>=0?pari(g)?`<span class="avd">${[i%2,i%2+2].map(j=>avh(g.players[j],gcol(g.players)[j])).join('')}</span>`:avh(g.players[i],gcol(g.players)[i]):''}<h2 id="dh">${h}</h2><p>${sub}</p>${x?`<button class="wx" data-act="close" aria-label="Sulje yhteenveto">${ico('x')}</button>`:''}</div>`;
 function summary(g,st){
   if(g.mode==='tr')return trSummary(g,st);
   const i=g.players.length<2?0:st.winner,T=tourOf(g);
@@ -2876,9 +2963,9 @@ function summary(g,st){
   <div class="row r3">${T?`<button class="btn pri" data-act="to-next">${T.end?'Palkintojenjako':'Jatka turnausta'}</button>`:`<button class="btn pri" data-act="rematch">${g.players.length>1?'Uusintaottelu':'Pelaa uudestaan'}</button><button class="btn" data-act="newgame">${eOn(g)?'Valmis':'Uusi peli'}</button>`}<button class="btn" data-act="share" data-id="${esc(g.id)}" data-back="summary" aria-label="Jaa tuloskortti">${ico('share')}Jaa</button>${eUndo(g,st)?'<button class="btn" data-act="undo" aria-label="Peru viimeinen tikka">Peru tikka</button>':''}</div></div>`;
 }
 function legDlg(g,st){
-  const r=st.last,p=g.players[r.p];
-  return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh">${winHead(g,r.p,`${esc(p.name)} voitti legin`,`${g.mode==='x01'?`Lopetus ${r.score} · `:''}${r.legDarts} tikkaa`)}
-  <p class="score" style="text-align:center">${g.players.map((q,i)=>`${esc(q.name)} ${st.legsWon[i]}`).join(' · ')}</p>
+  const r=st.last,p=g.players[r.p],D2=pari(g);
+  return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh">${winHead(g,r.p,D2?`${esc(pn(g,r.p))} voittivat legin`:`${esc(p.name)} voitti legin`,`${g.mode==='x01'?`${D2?esc(p.name)+', lopetus':'Lopetus'} ${r.score} · `:''}${r.legDarts} tikkaa`)}
+  ${D2?`<table class="ls2">${[0,1].map(i=>`<tr style="${pcol(g,i)}"><th>${esc(pn(g,i))}</th><td>${st.legsWon[i]}</td></tr>`).join('')}</table>`:`<p class="score" style="text-align:center">${g.players.map((q,i)=>`${esc(q.name)} ${st.legsWon[i]}`).join(' · ')}</p>`}
   <div class="row"><button class="btn pri" data-act="ack">Seuraava legi</button><button class="btn" data-act="undo">Peru viimeinen tikka</button></div></div>`;
 }
 const menuDlg=()=>dlgBox('Valikko',`<div class="grp">${wlOpt()}${vibOpt()}<div class="opt"><span>Kuuluttaja</span><div class="chips">${chip('caller','off',S.caller,'Pois')}${chip('caller','fi',S.caller,'Suomi')}${chip('caller','en',S.caller,'Englanti')}</div></div>${canLift()?liftOpt(true):''}</div>
@@ -2947,15 +3034,15 @@ function spark(L,c){
 }
 const gamesOf=pid=>D.games.filter(g=>g.mode!=='tr'&&(!pid||g.players.some(p=>p.id===pid))).sort((a,b)=>(b.end||0)-(a.end||0));
 function gmRow(g,pid){
-  const st=rp(g),i=pid?g.players.findIndex(p=>p.id===pid):-1,m=g.players.length>1,W=st?st.winner:g.winner,w=W>=0&&!!g.players[W],ka=i>=0&&g.mode==='x01'&&st&&st.ps[i].darts?'ka '+f1(avg(st.ps[i])):'';
-  const who=g.players.filter((_,k)=>k!==i).map(p=>esc(p.name)).join(', '),r=!m?ka||(st&&st.ps[0].fin!=null?String(st.ps[0].fin):''):!w?'Tasapeli':i<0?esc(g.players[W].name):W===i?'Voitto':'Tappio';
-  return`<button class="gm" data-act="gm" data-id="${esc(g.id)}"><svg class="mg" viewBox="0 0 40 40" aria-hidden="true">${g.mode==='x01'?MICO.x01.replace('501',g.o.start):MICO[g.mode]||''}</svg><span class="t"><b>${g.mode==='x01'?'X01'+(g.players.some(p=>p.start)?' tasoitettu':''):esc(modeName(g))}${who?` · ${who}`:''}</b><small>${[dayS(g.end),g.t?'turnaus':'',m?ka:'yksin'].filter(Boolean).join(' · ')}</small></span><span class="s${m&&i>=0&&W===i?' w':''}">${r}</span></button>`;
+  const D2=pari(g),st=rp(g),i=pid?g.players.findIndex(p=>p.id===pid):-1,m=g.players.length>1,W=st?st.winner:g.winner,w=W>=0&&!!g.players[W],ka=i>=0&&g.mode==='x01'&&st&&st.ps[i].darts?'ka '+f1(avg(st.ps[i])):'';
+  const who=D2&&i<0?`${esc(pn(g,0))}, ${esc(pn(g,1))}`:g.players.filter((_,k)=>!side(g,i,k)).map(p=>esc(p.name)).join(', '),r=!m?ka||(st&&st.ps[0].fin!=null?String(st.ps[0].fin):''):!w?'Tasapeli':i<0?D2?[W%2,W%2+2].map(k=>esc(g.players[k].name)).join('<br>'):esc(g.players[W].name):won(g,st,i)?'Voitto':'Tappio';
+  return`<button class="gm" data-act="gm" data-id="${esc(g.id)}"><svg class="mg" viewBox="0 0 40 40" aria-hidden="true">${g.mode==='x01'?MICO.x01.replace('501',g.o.start):MICO[g.mode]||''}</svg><span class="t"><b>${g.mode==='x01'?'X01'+(D2?' parit':'')+(g.players.some(p=>p.start)?' tasoitettu':''):esc(modeName(g))}${who?` · ${who}`:''}</b><small>${[dayS(g.end),g.t?'turnaus':'',D2&&i>=0?'pari '+esc(g.players[i^2].name):'',m?ka:'yksin'].filter(Boolean).join(' · ')}</small></span><span class="s${m&&i>=0&&won(g,st,i)?' w':''}${D2&&i<0?' d2':''}">${r}</span></button>`;
 }
 const noGames=p=>`<div class="empty">${ico('til')}<h3>Ei vielä pelejä</h3><p>Kun ${esc(p.name)} on pelannut ensimmäisen pelin loppuun, tulokset näkyvät tässä.</p><button class="btn lt" data-act="nav-play">Aloita peli</button></div>`;
 function vSum(p){
   const G=gamesOf(p.id);if(!G.length)return noGames(p);
   const a={games:0,wins:0,pts:0,darts:0,tons:{},hiCo:0,co:0,dad:0,bestAvg:NaN,cm:0,cd:0,kc:0,ka:0,sk:null};
-  G.forEach(g=>{const st=rp(g);if(!st)return;const i=g.players.findIndex(q=>q.id===p.id),ps=st.ps[i];a.games++;if(st.winner===i)a.wins++;
+  G.forEach(g=>{const st=rp(g);if(!st)return;const i=g.players.findIndex(q=>q.id===p.id),ps=st.ps[i];a.games++;if(won(g,st,i))a.wins++;
     if(g.mode==='x01'&&ps.darts){a.pts+=ps.pts;a.darts+=ps.darts;st.turns.forEach(t=>{if(t.p===i&&t.score>=100)a.tons[t.score]=(a.tons[t.score]||0)+1});a.hiCo=Math.max(a.hiCo,ps.hiCo);a.co+=ps.cok;a.dad+=ps.dad;const v=avg(ps);if(!(a.bestAvg>=v))a.bestAvg=v}
     if(g.mode==='sk'&&st.over)a.sk=Math.max(a.sk??0,ps.fin);
     if(g.mode==='cricket'){a.cm+=ps.marks;a.cd+=ps.darts}
@@ -3028,12 +3115,12 @@ const AC=new Map();
 function achF(g,pid){
   const i=g.players.findIndex(p=>p.id===pid),st=rp(g);if(i<0||!st||g.mode==='tr'&&!st.ps[i].darts)return null;
   const key=g.id+'|'+pid,hit=AC.get(key);if(hit&&hit.st===st)return hit;
-  const me=g.players[i],P=g.players,x=g.mode==='x01',tr=g.mode==='tr',S0=P.map(p=>p.start||g.o.start),hum=P.map((p,j)=>j!==i&&p.bot==null),
-    f={st,tr,mode:g.mode,darts:st.ps[i].darts,w:!tr&&P.length>1&&st.winner===i,hum:hum.some(Boolean),seg:new Set(),trip:0,bull:0,ton:0,max:0,three:0,bf:0,co:0,fish:0,mad:0,D:new Set(),chase:0,leg:0,bots:[],gho:0,fin:!!(g.t&&g.t.m==='f'),tid:g.t&&g.t.id};
+  const me=g.players[i],P=g.players,x=g.mode==='x01',tr=g.mode==='tr',S0=P.map(p=>p.start||g.o.start),hum=P.map((p,j)=>!side(g,i,j)&&p.bot==null),
+    f={st,tr,mode:g.mode,darts:st.ps[i].darts,w:!tr&&P.length>1&&won(g,st,i),hum:hum.some(Boolean),seg:new Set(),trip:0,bull:0,ton:0,max:0,three:0,bf:0,co:0,fish:0,mad:0,D:new Set(),chase:0,leg:0,bots:[],gho:0,fin:!!(g.t&&g.t.m==='f'),tid:g.t&&g.t.id};
   let leg=-1,got=[],far=false;
   st.turns.forEach(t=>{
     if(t.leg!==leg){leg=t.leg;got=P.map(()=>0);far=false}
-    if(x&&!t.bust)got[t.p]+=t.score;
+    if(x&&!t.bust){got[t.p]+=t.score;if(pari(g))got[t.p^2]+=t.score}
     if(t.p!==i)return;
     const T=t.tot?(t.darts[0].t===180?[0,0,0].map(()=>({s:20,m:3})):[]):t.darts;
     T.forEach(d=>{if(!d.s)return;f.seg.add(d.s);if(d.m===3)f.trip=1;if(d.s===25)f.bull=1});
@@ -3043,10 +3130,10 @@ function achF(g,pid){
     if(t.win){
       if(t.score>=100)f.co++;if(t.score===170)f.fish=1;if(far)f.chase=1;
       const l=T.at(-1);if(l&&l.m===2){f.D.add(l.s);if(l.s===1)f.mad=1}
-      if(g.o.start===501&&!me.start&&(!f.leg||t.legDarts<f.leg))f.leg=t.legDarts;
+      if(g.o.start===501&&!me.start&&!pari(g)&&(!f.leg||t.legDarts<f.leg))f.leg=t.legDarts;
     }else P.forEach((_,j)=>{if(hum[j]&&Math.min(got[j]-got[i],(S0[i]-got[i])-(S0[j]-got[j]))>150)far=true});
   });
-  if(f.w)P.forEach((p,j)=>{if(j===i)return;if(p.bot==='h'){if(p.src?p.src===pid:p.name==='Haamu '+me.name)f.gho=1}else if(p.bot!=null)f.bots.push(+p.bot)});
+  if(f.w&&!pari(g))P.forEach((p,j)=>{if(j===i)return;if(p.bot==='h'){if(p.src?p.src===pid:p.name==='Haamu '+me.name)f.gho=1}else if(p.bot!=null)f.bots.push(+p.bot)});
   AC.set(key,f);return f;
 }
 /* Pelaajan merkit. A[k] = saavutetut tasot [{t: aika, id: peli}], V[k] = luku nyt, C[k] = kokoelman löydetyt. */
@@ -3157,7 +3244,7 @@ function hcAvg(p){
   if(p.guest)return null;
   const f=playerProfile(p.id);return f?f.avg:null;
 }
-const hcStarts=(pl,start)=>hcFrom(pl.map(hcAvg),start);
+const hcStarts=(pl,start,d)=>hcFrom(d?hcDuo(pl.map(hcAvg),d):pl.map(hcAvg),start);
 function hcFrom(a,start){
   const mx=Math.max(0,...a.filter(x=>x>0));
   return a.map(x=>x>0&&mx>0?Math.max(41,Math.round(start*x/mx)):null);
@@ -3234,13 +3321,13 @@ const IC=new Map();
 function xInfo(g,pid){
   const i=g.players.findIndex(p=>p.id===pid),st=rp(g);if(i<0||!st||!st.ps[i].darts)return null;
   const key=g.id+pid,hit=IC.get(key);if(hit&&hit.st===st)return hit;
-  const ps=st.ps[i],p=g.players[i],dbl=xOut(g)==='double',o={st,g,i,ps,hc:g.players.some(q=>q.start),din:!!g.o.din,dbl,multi:g.players.length>1,won:st.winner===i,
+  const ps=st.ps[i],p=g.players[i],dbl=xOut(g)==='double',o={st,g,i,ps,hc:g.players.some(q=>q.start),din:!!g.o.din,dbl,multi:g.players.length>1,won:won(g,st,i),
     f9:g.o.start>=501&&!g.o.din?ps:null,sc:[],bust:0,fin:0,tt:0,td:0,seg:{},segN:0,D:{},xy:[],half:[[0,0],[0,0]],legL:[]};
   const my=st.turns.filter(t=>t.p===i),sc=my.filter(t=>t.rb>170&&!t.bust);
   my.forEach(t=>{
     if(t.tot)o.tt++;else o.td++;
     if(t.rb<=170){o.fin++;if(t.bust)o.bust++}
-    if(t.win&&!p.start)o.legL.push(t.legDarts);
+    if(t.win&&!p.start&&!pari(g))o.legL.push(t.legDarts);
     if(t.tot)return;let r=t.rb,inn=!o.din||r<g.o.start;
     t.darts.forEach(d=>{
       if(t.rb>170){o.segN++;const k=lab(d);o.seg[k]=(o.seg[k]||0)+1;if(d.x!=null)o.xy.push(d)}
@@ -3318,8 +3405,8 @@ function chartSvg(Z){
 }
 function chartInfo(Z){
   const{M,P}=series(Z),p=P.find(q=>q.x.g.id===Z.C.pt);if(!p)return P.length>1?'<p class="mute sm">Paina pistettä, niin näet ottelun tiedot.</p>':'';
-  const{x}=p,g=x.g,ps=x.ps,op=g.players.filter((_,i)=>i!==x.i).map(q=>esc(q.name)).join(', ');
-  return`<div class="pti"><b>${new Date(g.end).toLocaleDateString('fi-FI')} · ${esc(modeName(g))}</b><span>${x.multi?`${x.won?'Voitto':'Tappio'} (${g.players.map((_,i)=>x.st.legsWon[i]).join('–')}) vastaan ${op}`:'Yksin pelattu'}</span>
+  const{x}=p,g=x.g,ps=x.ps,D2=pari(g),op=g.players.filter((_,i)=>!side(g,x.i,i)).map(q=>esc(q.name)).join(D2?' ja ':', ');
+  return`<div class="pti"><b>${new Date(g.end).toLocaleDateString('fi-FI')} · ${esc(modeName(g))}</b><span>${x.multi?`${x.won?'Voitto':'Tappio'} (${g.players.slice(0,D2?2:8).map((_,i)=>x.st.legsWon[i]).join('–')}) ${D2?`parina ${esc(g.players[x.i^2].name)}, `:''}vastaan ${op}`:'Yksin pelattu'}</span>
   <span>${M[3].split(',')[0]}: <b>${M[2](p.v)}</b>${p.ma!=null?` · 5 ottelun keskiarvo <b>${M[2](p.ma)}</b>`:''}</span><span class="mute sm">Keskiarvo ${f1(avg(ps))} · ${ps.darts} tikkaa${x.dbl&&ps.dad?` · tuplat ${ps.cok}/${ps.dad} (arvio)`:''}${ps.hiCo?` · paras lopetus ${ps.hiCo}`:''}</span><button class="btn" data-act="share" data-id="${esc(g.id)}">${ico('share')}Jaa tuloskortti</button></div>`;
 }
 function chartTbl(Z){
@@ -3588,13 +3675,14 @@ function throwDart(d,fromBot){
   g.darts.push(d);S.mod=1;afterChange(true);
 }
 /* Edellinen peli talteen kodin Pelaa uudestaan -nappia varten. */
-function setLast(o,pl){S.last={o:{...o},sel:pl.map(p=>{if(!p.guest)return{id:p.id};const q={...p};delete q.start;return q})}}
+function setLast(o,pl){S.last={o:{...o},sel:pl.map(p=>{if(!p.guest)return{id:p.id};const q={...p};delete q.start;delete q.pr;return q})}}
 function startGame(pl){
-      setLast(S.o,pl);
-      gameOn(S.o,pl,S.o.mode==='x01'&&S.o.hc?hcStarts(pl,S.o.start):[]);
+      pl=unduo(pl);setLast(S.o,pl);
+      gameOn(S.o,pl,S.o.mode==='x01'&&S.o.hc?hcStarts(pl,S.o.start,pariO(S.o)?2:0):[]);
 }
 function gameOn(o,pl,hs,x){
-      S.game={id:nid(),mode:o.mode,o:newOpts(o),players:pl.map((p,i)=>({id:p.id,name:p.name,guest:!!p.guest,...(p.bot!=null?{bot:p.bot,sg:p.sg,bx:p.bx,by:p.by,...(p.src?{src:p.src}:{})}:{}),...(p.tc!=null?{tc:p.tc}:{}),...(hs[i]&&hs[i]!==o.start?{start:hs[i]}:{})})),darts:[],start:Date.now(),...x};
+      const pr=pariO(o)&&pl.length===4;
+      S.game={id:nid(),mode:o.mode,o:newOpts({...o,pari:pr}),players:pl.map((p,i)=>({id:p.id,name:p.name,guest:!!p.guest,...(pr?{pr:i%2}:{}),...(p.bot!=null?{bot:p.bot,sg:p.sg,bx:p.bx,by:p.by,...(p.src?{src:p.src}:{})}:{}),...(p.tc!=null?{tc:p.tc}:{}),...(hs[i]&&hs[i]!==o.start?{start:hs[i]}:{})})),darts:[],start:Date.now(),...x};
       S.view='game';S.ack=-1;S.dlg=null;S.resume=null;S.mod=1;S.tv='';LS.set('darts.cur',S.game);
       if(o.mode==='x01')say(S.caller==='en'?`${pl[0].name} to throw first. Game on!`:`${pl[0].name} aloittaa. Peli alkaa!`,['start']);
 }
@@ -3614,7 +3702,7 @@ function act(a,b){
     case'setback':S.dlg=null;S.view=S.from&&S.from!=='set'?S.from:'home';break;
     /* Edellinen peli heti uudestaan: sama tapa kuin uusintaottelussa, seuraava pelaaja aloittaa. */
     case'again':{const L=lastGo();if(!L.pl.length||L.o.mode==='kil'&&L.pl.length<2){S.view='setup';break}
-      S.o={...S.o,...L.o};setSel(L.pl);if(!S.last&&L.pl.length>1){S.dlg={t:'first',pl:L.pl};break}startGame(L.pl);break}
+      S.o={...S.o,...L.o,pari:!!L.o.pari};const P4=pariO(L.o);setSel(P4?swap4(L.pl).map(({pr,...p})=>p):L.pl);if(!S.last&&L.pl.length>1){S.dlg={t:'first',pl:P4?duos(swap4(L.pl)):L.pl};break}startGame(L.pl);break}
     case'addp':S.dlg={t:'addp'};break;
     case'unadd':S.sel=S.sel.filter(s=>s.id!==b.dataset.id);break;
     case'who':setP(v);checkGoals(v);break;
@@ -3645,7 +3733,9 @@ function act(a,b){
     case'camuse':CAM.cfg.use=v==='true';saveCam();break;
     case'vib':S.vib=v==='true';buzz('turn');break;
     case'wake':S.wake=v==='true';WL.err='';break;
-    case'mode':o.mode=v;S.dlg=null;S.view='setup';break;
+    case'pari':o.pari=v==='true';break;
+    case'pdraw':pariDraw();return;
+    case'mode':o.mode=v;if(o.pari&&selList().length!==4)o.pari=false;S.dlg=null;S.view='setup';break;
     case'start':o.start=+v;break;
     case'out':o.out=v;break;
     case'din':o.din=v==='true';break;
@@ -3669,6 +3759,7 @@ function act(a,b){
     case'up':{if(Date.now()-DRGT<350)return;const vs=selList(),i=+b.dataset.i,j=i?i-1:1;if(!vs[j])return;[vs[j],vs[i]]=[vs[i],vs[j]];setSel(vs);break}
     case'rm':{const vs=selList();vs.splice(+b.dataset.i,1);setSel(vs);break}
     case'go':{const pl=selList();if(!pl.length)return;
+      if(pariO(S.o)){if(pl.length===4)S.dlg={t:'first',pl:duos(pl)};break}
       if(pl.length>1){S.dlg={t:'first',pl};break}
       startGame(pl);break}
     case'firstgo':{const pl=S.dlg&&S.dlg.pl;if(!pl)return;const{tm,tb}=S.dlg;if(tb){S.dlg=null;break}if(v==='order'){tm?tourPlay(tm):startGame(pl);break}S.dlg=v==='bull'?{t:'bull',pl,log:[],zoom:true}:v==='draw'?drawNew(pl):{t:'first',pl};if(tm)S.dlg.tm=tm;break}
@@ -3691,7 +3782,7 @@ function act(a,b){
     case'ack':S.ack=S.game?S.game.darts.length:-1;break;
     case'summary':S.dlg={t:'summary'};break;
     case'close':S.dlg=null;S.ack=S.game?S.game.darts.length:-1;break;
-    case'rematch':{const g=S.game;if(!g)return;if(eOn(g)){eUusinta(g);return}if(g.mode==='tr'){startTr(g.players[0].id,{...g.o,steps:g.o.steps.map(s=>({...s,n:s.n0||s.n}))});break}S.game={id:nid(),mode:g.mode,o:newOpts(g.o),players:g.players.slice(1).concat(g.players.slice(0,1)),darts:[],start:Date.now()};setLast({...S.o,...g.o,mode:g.mode},S.game.players);S.dlg=null;S.ack=-1;S.mod=1;S.tv='';LS.set('darts.cur',S.game);break}
+    case'rematch':{const g=S.game;if(!g)return;if(eOn(g)){eUusinta(g);return}if(g.mode==='tr'){startTr(g.players[0].id,{...g.o,steps:g.o.steps.map(s=>({...s,n:s.n0||s.n}))});break}S.game={id:nid(),mode:g.mode,o:newOpts(g.o),players:g.players.slice(1).concat(g.players.slice(0,1)),darts:[],start:Date.now()};setLast({...S.o,...g.o,mode:g.mode,pari:pari(g)},S.game.players);S.dlg=null;S.ack=-1;S.mod=1;S.tv='';LS.set('darts.cur',S.game);break}
     case'newgame':{const e=eOn(S.game);S.game=null;S.st=null;S.dlg=null;S.view=e?'eta':'home';break}
     case'full':S.dlg=null;fullToggle();break;
     case'menu':S.dlg={t:'menu'};break;
