@@ -459,6 +459,20 @@ button.slot{border:0;padding:0;width:100%;color:inherit;position:relative;cursor
 @media(orientation:landscape) and (min-width:601px){.cr.duo th:first-child{width:14%}.cards.duo .big{font-size:clamp(34px,8dvh,84px)}.cards.duo .card.on .big,.cards.duo:not(:has(.on)) .big{font-size:min(58cqh,calc(192cqw/var(--w,3)))}.dn{font-size:clamp(15px,3dvh,30px)}.cards.duo .card.on .dn{font-size:clamp(17px,4dvh,40px)}.cards.duo .card:not(.on){padding-block:6px}}
 @media(orientation:landscape) and (max-height:480px){.dlg:has(.ls2){padding-bottom:12px}.dlg:has(.ls2) .wn{gap:2px;margin-bottom:4px;padding-block:12px 6px}.dlg:has(.ls2) .wn .av{width:48px;height:48px;font-size:26px}.ls2{margin:0}.ls2 th,.ls2 td{padding-block:4px}.dlg:has(.ls2) .row{margin-top:8px}.dlg:has(.ls2) .row .btn{flex:1 1 40%}.vs.vsd{gap:0;margin-block:2px 6px}.vsd>span{padding:1px 2px;line-height:1.25}.home .hero:has(.vsd){padding-block:10px}.home .hero:has(.vsd) .cta{min-height:44px;height:44px;padding-block:0}}
 @media(orientation:landscape) and (max-height:480px){.home .hero:has(.vsd) .mt0{max-height:2.5em;overflow:hidden}.home .hero:has(.vsd){padding-block:8px}.eos .wn:has(.avd){padding-block:10px 8px;gap:0 10px}.eos .wn:has(.avd) .av{width:36px;height:36px;font-size:20px}.eos .wn:has(.avd) h2{font-size:20px}}
+/* uusi merkki kesken pelin */
+.mpop{position:fixed;z-index:16;display:grid;place-items:center;pointer-events:none;overflow:hidden;animation:mpo var(--len) both}
+.mpc{position:relative;display:grid;justify-items:center;gap:10px;text-align:center;width:min(330px,calc(100% - 20px));padding:22px 16px 18px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 32%,#4a3510,#1b140f 72%);box-shadow:0 0 0 2px var(--gold),0 16px 44px rgba(0,0,0,.7);animation:mpi .42s cubic-bezier(.2,1.4,.4,1) both}
+.mpc::before{content:"";position:absolute;left:50%;top:32%;width:620px;height:620px;margin:-310px;background:repeating-conic-gradient(rgba(245,205,95,.3) 0 8deg,transparent 0 20deg);-webkit-mask:radial-gradient(closest-side,#000,transparent 78%);mask:radial-gradient(closest-side,#000,transparent 78%);animation:mpr var(--len) linear}
+.mpop.l0 .mpc::before{display:none}.mpop:is(.l3,.l4) .mpc::before{background:repeating-conic-gradient(rgba(255,214,100,.55) 0 8deg,transparent 0 20deg)}
+.mps{position:relative;display:flex;justify-content:center;perspective:700px}.mps .mdl{--m:112px;animation:mps 1.15s cubic-bezier(.15,.75,.3,1) both}.mps.n2 .mdl{--m:92px}.mps.n3 .mdl{--m:80px}.mps .mdl+.mdl{margin-left:-10px;animation-delay:.12s}.mps .mdl i{display:none}
+.mpop.l0 .mps .mdl{animation:mpw .9s .15s ease-in-out both}
+.mpt{position:relative;display:grid;gap:3px;min-width:0}.mpt small{font-size:15px;font-weight:600;color:var(--gold)}.mpt b{font:700 30px/1.05 var(--f);color:#fff;text-wrap:balance}.mpt em{font-style:normal;font-weight:600;font-size:18px;color:var(--l,var(--ink))}
+.mpop.low .mpc{grid-template-columns:auto minmax(0,1fr);align-items:center;text-align:left;justify-items:start;width:min(420px,calc(100% - 20px));padding:10px 16px 10px 12px;gap:14px}.mpop.low .mpc::before{left:60px;top:50%}.mpop.low .mps .mdl{--m:78px}.mpop.low .mps:not(.n1) .mdl{--m:58px}.mpop.low .mpt b{font-size:24px}
+.mpop.out{opacity:0;transition:opacity .2s}
+@keyframes mpi{from{transform:scale(.4);opacity:0}}@keyframes mpo{0%,90%{opacity:1}100%{opacity:0}}@keyframes mpr{to{transform:rotate(50deg)}}@keyframes mps{from{transform:rotateY(1080deg) scale(.3)}}@keyframes mpw{0%{transform:none}20%{transform:rotate(-18deg)}45%{transform:rotate(14deg)}70%{transform:rotate(-8deg) translateY(4px)}100%{transform:rotate(6deg) translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.mpc,.mpc::before,.mps .mdl,.mpop.l0 .mps .mdl{animation:none!important}}
+.mnu .opt{min-height:50px;padding-block:2px}.mnu .opt .chip{min-height:40px}.mnu+.lst button{min-height:50px}
+.mpt em span{color:var(--mute);font-weight:500;font-size:16px;margin-left:5px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1088,7 +1102,7 @@ function botTick(){
   const g=S.game,st=S.st;
   if(S.view!=='game'||!isBotTurn()||S.dlg||legPending()||eOn(S.game))return;
   botT=setTimeout(()=>{
-    botT=0;const st2=S.st;
+    if(FAN.on){botTick();return}botT=0;const st2=S.st;
     if(S.game!==g||S.view!=='game'||!isBotTurn()||S.dlg||legPending())return;
     throwDart(botDart(g.players[st2.cur],botAim(g,st2)),true);
   },st.turn.length?850:1200);
@@ -1397,7 +1411,7 @@ function drawDlg(d){
 /* ---------- tallennus: tili (db) tai tämä selain ---------- */
 let D=LS.get('darts.data',{players:[],games:[]});
 let db=null,col=null,pend=[];
-const persist=()=>LS.set('darts.data',D);
+let GV=0;const persist=()=>LS.set('darts.data',D);
 const syncNote=t=>{S.sync=t;const e=$('#sync2');if(e)e.textContent=t};
 async function write(id,doc){
   try{if(doc)await db.doc(col+'/'+id).set(JSON.parse(JSON.stringify(doc)));else await db.doc(col+'/'+id).delete()}
@@ -1405,7 +1419,7 @@ async function write(id,doc){
 }
 function put(kind,obj){
   const arr=kind==='player'?D.players:D.games,i=arr.findIndex(x=>x.id===obj.id);
-  if(i<0)arr.push(obj);else arr[i]=obj;persist();
+  if(i<0)arr.push(obj);else arr[i]=obj;if(kind!=='player')GV++;persist();
   const k=kind[0]+'_'+obj.id,doc={kind,...obj};
   if(fam){if(fam.joined)famQueue(k,doc)}else if(db)write(k,doc);else pend.push([k,doc]);
 }
@@ -1413,7 +1427,7 @@ function del(kind,id){
   const key=kind==='player'?'players':'games';D[key]=D[key].filter(x=>x.id!==id);persist();
   const k=kind[0]+'_'+id;if(fam){if(fam.joined)famQueue(k,null)}else if(db)write(k,null);else pend.push([k,null]);
 }
-function saveGame(g){put('game',{id:g.id,mode:g.mode,o:g.o,players:g.players,darts:g.darts,start:g.start,end:g.end,winner:g.winner,...(g.t?{t:g.t}:{}),...(g.e?{e:g.e}:{})})}
+function saveGame(g){put('game',{id:g.id,mode:g.mode,o:g.o,players:g.players,darts:g.darts,start:g.start,end:g.end,winner:g.winner,...(g.t?{t:g.t}:{}),...(g.e?{e:g.e}:{})});mkClear(g.id)}
 
 /* ---------- vienti ja tuonti ---------- */
 const inArtifact=()=>!!(window.claude&&window.claude.use);
@@ -1438,7 +1452,7 @@ function exportFile(){
 /* Yhdistää tuodut tiedot olemassa oleviin. Sama pelaaja tunnistetaan tunnisteesta tai nimestä,
    jolloin tuodut pelit liitetään olemassa olevaan pelaajaan. Jo olemassa olevat pelit ohitetaan. */
 /* Tuonti lisää puuttuvat tavoitteet jo olemassa olevalle pelaajalle. */
-function addGoals(id,src){const p=D.players.find(x=>x.id===id),h=goalsOf(p),n=goalsOf(src).filter(x=>!h.some(y=>y.id===x.id||y.k===x.k&&y.v===x.v));if(p&&n.length)put('player',{...p,goals:[...h,...n]})}
+function addGoals(id,src){const p=D.players.find(x=>x.id===id),h=goalsOf(p),n=goalsOf(src).filter(x=>!h.some(y=>y.id===x.id||y.k===x.k&&y.v===x.v));if(p&&n.length)put('player',{...p,goals:[...h,...n]});addMk(id,src)}
 function importData(txt){
   let o;try{o=JSON.parse(txt)}catch(e){return{err:'Tiedosto ei ole kelvollinen. Valitse tästä sovelluksesta viety .json-tiedosto.'}}
   if(!o||!Array.isArray(o.players)||!Array.isArray(o.games))return{err:'Tiedostosta ei löytynyt pelaajia eikä pelejä. Valitse tästä sovelluksesta viety .json-tiedosto.'};
@@ -2004,9 +2018,9 @@ const S={view:'home',tour:LS.get('darts.tour',null),to:Object.assign({kind:'rr',
   sel:Array.isArray(PR.sel)?PR.sel:[],caller:PR.caller||'off',voice:PR.voice2&&typeof PR.voice2==='object'?PR.voice2:{},
   /* Nosto erikseen selaimelle (lift) ja kokonäytölle (liftF): ruudun alareuna on niissä eri kohdassa. */
   lift:[0,24,48,72].includes(PR.lift)?PR.lift:0,liftF:[0,24,48,72].includes(PR.liftF)?PR.liftF:[0,24,48,72].includes(PR.lift)?PR.lift:0,
-  wake:PR.wake!==false,vib:PR.vib!==false,coach:PR.coach&&typeof PR.coach==='object'?PR.coach:{},
+  wake:PR.wake!==false,vib:PR.vib!==false,fan:PR.fan!==false,coach:PR.coach&&typeof PR.coach==='object'?PR.coach:{},
   input:PR.input||(matchMedia('(max-width:700px)').matches?'keys':'board')};
-const savePrefs=()=>LS.set('darts.prefs',{o:S.o,to:S.to,last:S.last,sel:S.sel,caller:S.caller,voice2:S.voice,input:S.input,lift:S.lift,liftF:S.liftF,wake:S.wake,vib:S.vib,coach:{...S.coach,pt:undefined}});
+const savePrefs=()=>LS.set('darts.prefs',{o:S.o,to:S.to,last:S.last,sel:S.sel,caller:S.caller,voice2:S.voice,input:S.input,lift:S.lift,liftF:S.liftF,wake:S.wake,vib:S.vib,fan:S.fan,coach:{...S.coach,pt:undefined}});
 function selList(){return S.sel.map(s=>{if(s.guest)return s;const p=D.players.find(x=>x.id===s.id);return p?{id:p.id,name:p.name}:null}).filter(Boolean)}
 function setSel(v){S.sel=v.map(p=>p.guest?{...p}:{id:p.id})}
 const MNAME={bob:"Bob's 27",hi:'Halve-It',kil:'Killer',sk:'Sektorikierros',tr:'Harjoitus'};
@@ -2049,7 +2063,7 @@ function clipStop(){for(const s of CLIP.src){s.onended=null;try{s.stop()}catch(e
 function clipPlay(l,keys){
   const b=CLIP.buf[l],m=window.CALLER&&window.CALLER[l]&&window.CALLER[l].map;if(!b||!m||!keys.length||keys.some(k=>k!=='|'&&!m[k]))return false;
   const c=clipCtx();if(c.state==='closed')return false;
-  clipStop();try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
+  clipStop();fanDuck();try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
   let t=c.currentTime+.04,len=0;
   for(const k of keys){if(k==='|'){t+=.28;len+=.28;continue}
     const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(t,Math.max(0,m[k][0]-.02),m[k][1]+.1);t+=m[k][1]+.03;len+=m[k][1]+.03;CLIP.src.push(s)}
@@ -2057,7 +2071,7 @@ function clipPlay(l,keys){
   return true;
 }
 /* Puhelin sallii äänen vasta kosketuksesta. */
-addEventListener('pointerdown',()=>{const l=S.caller;if(l!=='off'&&clipOn(l)){clipCtx();clipLoad(l).catch(()=>{})}},{capture:true,passive:true});
+addEventListener('pointerdown',()=>{if(S.fan&&(window.AudioContext||window.webkitAudioContext))try{clipCtx()}catch(e){}const l=S.caller;if(l!=='off'&&clipOn(l)){clipCtx();clipLoad(l).catch(()=>{})}},{capture:true,passive:true});
 function say(t,keys){
   if(S.caller==='off')return;
   const l=S.caller==='en'?'en':'fi';
@@ -2069,7 +2083,7 @@ function say(t,keys){
 }
 function speak(t,l){
   if(!window.speechSynthesis)return;
-  clipStop();const hold=voHold(t.length);
+  clipStop();fanDuck();const hold=voHold(t.length);
   const go=v=>{const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:l==='en'?'en-GB':'fi-FI';if(v)u.voice=v;
     /* Verkkoääni ei toimi ilman yhteyttä: silloin puhutaan koneen omalla äänellä. */
     u.onend=()=>voRelease(hold);
@@ -2530,7 +2544,7 @@ function vSet(){
   const g=D.games.filter(x=>x.mode!=='tr').length,t=D.games.length-g;
   return`<div class="wrap setp">${ab('Asetukset',{back:'setback'})}<div class="s2"><div>
   <h2>Kuuluttaja</h2><div class="grp"><div class="opt"><span>Kieli</span><div class="chips">${chip('caller','off',S.caller,'Pois')}${chip('caller','fi',S.caller,'Suomi')}${chip('caller','en',S.caller,'Englanti')}</div></div>${vVoice()}</div>
-  <h2>Pelin aikana</h2><div class="grp"><div class="opt"><span>Syöttötapa</span><div class="chips">${chip('input','keys',S.input,'Näppäimet')}${chip('input','board',S.input,'Taulu')}${chip('input','total',S.input,'Pisteet')}</div></div>${wlOpt()}${vibOpt()}${canLift()?liftOpt():''}</div>
+  <h2>Pelin aikana</h2><div class="grp"><div class="opt"><span>Syöttötapa</span><div class="chips">${chip('input','keys',S.input,'Näppäimet')}${chip('input','board',S.input,'Taulu')}${chip('input','total',S.input,'Pisteet')}</div></div>${fanOpt()}${wlOpt()}${vibOpt()}${canLift()?liftOpt():''}</div>
   ${canFull()?`<button class="btn full" data-act="full">${ico('full')}${document.fullscreenElement?'Poistu kokonäytöstä':'Kokonäyttö'}</button>`:''}</div><div>
   ${(()=>{const f=vFam();return f?f.replace('</h2>','</h2><div class="box">')+'</div>':''})()}
   <h2>Varmuuskopio ja siirto</h2><div class="box"><p class="sm">Tallessa ${D.players.length===1?'1 pelaaja':D.players.length+' pelaajaa'} ja ${g===1?'1 peli':g+' peliä'}${t?` sekä ${t===1?'1 harjoitus':t+' harjoitusta'}`:''}. Tuonti yhdistää tiedot olemassa oleviin: mitään ei poisteta eikä tule kahteen kertaan.</p>
@@ -2758,7 +2772,7 @@ function fixPut(d){
 }
 function fixDone(g,f,q){
   g.darts=q.darts;S.fix=null;S.dlg=null;S.tv='';S.mod=1;FXN++;
-  if(q.end)afterChange(true);else{if(TAP)buzz('dart');afterChange(false)}
+  FAN.fix=1;if(q.end)afterChange(true);else{if(TAP)buzz('dart');afterChange(false)}FAN.fix=0;
   if(q.lost)note(`Vuoro päättyi jo ${q.k}. tikkaan. ${q.lost===1?'Ylimääräinen tikka':`Ylimääräiset ${q.lost} tikkaa`} jätettiin pois.`);
   else if(q.open&&f.prev)note(`Vuoro on taas kesken. Syötä ${3-q.k===1?'puuttuva tikka':'puuttuvat tikat'}.`);
   const e=q.open&&!f.prev||q.open?document.querySelectorAll('.slots .slot')[Math.min(f.i,q.k-1)]:document.querySelector('.turn .last');
@@ -2968,7 +2982,7 @@ function legDlg(g,st){
   ${D2?`<table class="ls2">${[0,1].map(i=>`<tr style="${pcol(g,i)}"><th>${esc(pn(g,i))}</th><td>${st.legsWon[i]}</td></tr>`).join('')}</table>`:`<p class="score" style="text-align:center">${g.players.map((q,i)=>`${esc(q.name)} ${st.legsWon[i]}`).join(' · ')}</p>`}
   <div class="row"><button class="btn pri" data-act="ack">Seuraava legi</button><button class="btn" data-act="undo">Peru viimeinen tikka</button></div></div>`;
 }
-const menuDlg=()=>dlgBox('Valikko',`<div class="grp">${wlOpt()}${vibOpt()}<div class="opt"><span>Kuuluttaja</span><div class="chips">${chip('caller','off',S.caller,'Pois')}${chip('caller','fi',S.caller,'Suomi')}${chip('caller','en',S.caller,'Englanti')}</div></div>${canLift()?liftOpt(true):''}</div>
+const menuDlg=()=>dlgBox('Valikko',`<div class="grp mnu">${wlOpt()}${vibOpt()}<div class="opt"><span>Kuuluttaja</span><div class="chips">${chip('caller','off',S.caller,'Pois')}${chip('caller','fi',S.caller,'Suomi')}${chip('caller','en',S.caller,'Englanti')}</div></div>${fanOpt()}${canLift()?liftOpt(true):''}</div>
   <div class="lst">${canFull()?`<button data-act="full">${ico('full')}${document.fullscreenElement?'Poistu kokonäytöstä':'Kokonäyttö'}</button>`:''}<button data-act="nav-stats">${ico('til')}Tilastot</button><button data-act="nav-cam">${ico('cam')}Kamera</button><button data-act="quit">${ico('stop')}${tourOf(S.game)?'Keskeytä ottelu':'Lopeta peli'}</button></div>
   <p class="mute sm">Peli jää talteen, kun käyt muualla.</p><div class="row"><button class="btn lt" data-act="x">Jatka peliä</button></div>`);
 const CNAME=['Punainen','Sininen','Vihreä','Oranssi','Violetti','Turkoosi','Pinkki','Keltainen'];
@@ -3008,8 +3022,8 @@ function dialog(){
   if(d.t==='tm')return tmDlg(d);
   if(d.t==='tquit')return tquitDlg();
   if(d.t==='tdraw')return tdDlg(d);
-  if(d.t==='quit'&&tourOf(g))return dlgBox('Keskeytetäänkö ottelu?','<p>Tämän ottelun tikat eivät tallennu. Turnaus säilyy, ja voit pelata ottelun alusta myöhemmin.</p><div class="row"><button class="btn pri" data-act="quitok">Keskeytä ottelu</button><button class="btn" data-act="x">Jatka pelaamista</button></div>');
-  if(d.t==='quit')return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Lopetetaanko peli?</h2><p>Keskeneräistä peliä ei tallenneta tilastoihin.</p><div class="row"><button class="btn pri" data-act="quitok">Lopeta peli</button><button class="btn" data-act="x">Jatka pelaamista</button></div></div>`;
+  if(d.t==='quit'&&tourOf(g))return dlgBox('Keskeytetäänkö ottelu?','<p>Tämän ottelun tikat eivät tallennu. Turnaus säilyy, ja voit pelata ottelun alusta myöhemmin.'+mkKept(g)+'</p><div class="row"><button class="btn pri" data-act="quitok">Keskeytä ottelu</button><button class="btn" data-act="x">Jatka pelaamista</button></div>');
+  if(d.t==='quit')return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Lopetetaanko peli?</h2><p>Keskeneräistä peliä ei tallenneta tilastoihin.${mkKept(g)}</p><div class="row"><button class="btn pri" data-act="quitok">Lopeta peli</button><button class="btn" data-act="x">Jatka pelaamista</button></div></div>`;
   if(d.t==='ren'){const p=D.players.find(x=>x.id===d.id);if(!p)return'';return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Nimeä pelaaja</h2><form id="renf" class="newp"><label for="rname" class="vh">Uusi nimi</label><input id="rname" maxlength="24" value="${esc(p.name)}" autocomplete="off"><button class="btn lt">Tallenna</button><button class="btn" type="button" data-act="x">Peruuta</button></form></div>`}
   if(d.t==='delp'){const p=D.players.find(x=>x.id===d.id);if(!p)return'';return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Poistetaanko ${esc(p.name)}?</h2><p>Pelaaja ja hänen tilastokorttinsa poistuvat. Pelihistorian pelit säilyvät.</p><div class="row"><button class="btn pri" data-act="delpok">Poista pelaaja</button><button class="btn" data-act="x">Peruuta</button></div></div>`}
   if(d.t==='imp')return`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><h2 id="dh">Tuo tiedot</h2>${d.err?`<p class="err">${esc(d.err)}</p>`:''}<p>Liitä alle teksti, jonka kopioit toisessa versiossa painamalla "Kopioi tiedot".</p><label for="imptxt" class="vh">Tuotavat tiedot</label><textarea id="imptxt" rows="6" class="imptxt" placeholder='{"app":"darts-laskuri", …}'></textarea><div class="row"><button class="btn pri" data-act="impok">Tuo</button><button class="btn" data-act="x">Peruuta</button></div></div>`;
@@ -3077,10 +3091,11 @@ function vStats(){
    ja pelin poisto tai viimeisen tikan peruminen peruu myös siitä saadun merkin. Mitään ei tallenneta erikseen.
    L = tasojen rajat, low = pienempi on parempi, sec = salainen, kunnes se avautuu. */
 const nf=n=>n.toLocaleString('fi-FI'),kert=n=>n===1?'Kerran':nf(n)+' kertaa';
-const AGR=['Alkuun pääsy','Vuorot','Lopetukset','Ottelut','Into ja harjoittelu'],TIER=['','Pronssi','Hopea','Kulta'];
+const AGR=['Alkuun pääsy','Vuorot','Lopetukset','Ottelut','Into ja harjoittelu','Porukan kesken'],AGO=[0,1,2,3,5,4],TIER=['','Pronssi','Hopea','Kulta'];
 const GMODES=[['x01','X01'],['cricket','Cricket'],['atc','Around the Clock'],['co','Lopetustreeni'],['bob',"Bob's 27"],['sh','Shanghai'],['hi','Halve-It'],['kil','Killer'],['sk','Sektorikierros']];
 const DN=[...Array.from({length:20},(_,i)=>i+1),25];
 const tx=(t,s=13,y=16.6)=>`<text x="12" y="${y}" style="font-size:${s}px">${t}</text>`,dartP=(x,y)=>`<path d="M${x} ${y}l-2.500 2.500M${x-6} ${y+6}l-2.500 2.500"/><path stroke-width="3.400" d="M${x-3} ${y+3}l-2.800 2.800"/><path class="f" d="M${x-8.5} ${y+8.500}h-3.500l-1.500 2.500h2.500v2.500l2.500-1.500z"/>`;
+const HOLI=[['uv','Uudenvuodenpäivä'],['va','Vappu'],['ju','Juhannusaatto'],['jo','Jouluaatto']];
 const ACH=[
   {k:'game',g:0,n:'Ensimmäinen peli',d:'Pelaa yksi peli loppuun missä tahansa pelimuodossa.',L:[1],i:dartP(19,4)},
   {k:'win',g:0,n:'Ensimmäinen voitto',d:'Voita peli, jossa vastassa on ihminen.',L:[1],i:ICO.cup},
@@ -3090,6 +3105,12 @@ const ACH=[
   {k:'ton',g:1,n:'Satanen',d:'Heitä X01-pelissä vähintään 100 pisteen vuoro.',L:[1,25,100],u:kert,i:tx('100')},
   {k:'max',g:1,n:'180',d:'Heitä X01-pelissä täydet 180 pistettä.',L:[1,5,20],u:kert,i:tx('180')},
   {k:'three',g:1,n:'Kolme samaan',d:'Heitä vuoron kaikki kolme tikkaa samaan triplaan.',L:[1],i:tx('T×3',12)},
+  {k:'shang',g:1,n:'Shanghai',d:'Osu samalla vuorolla saman numeron yhteen, tuplaan ja triplaan.',L:[1],i:tx('1·2·3',11.500,16)},
+  {k:'port',g:1,n:'Portaat',d:'Osu samalla vuorolla kolmeen peräkkäiseen numeroon, esimerkiksi 5, 6 ja 7. Järjestys on vapaa.',L:[1],i:'<path d="M2.500 20.500h5v-5h5v-5h5v-5h4"/>'},
+  {k:'pbt',g:1,n:'Ennätysvuoro',d:'Paranna omaa parasta X01-vuoroasi. Ennätykset lasketaan, kun olet pelannut viisi X01-peliä.',L:[1,3,6],u:kert,i:'<path d="M4.500 21v-5M12 21V12M19.500 21V9"/><path class="f" d="M12 1.500l1.300 2.700 3 .4-2.200 2.100.5 3L12 8.300 9.400 9.700l.5-3L7.700 4.600l3-.4z"/>'},
+  {k:'jack',g:1,sec:1,n:'Jackpot',d:'Osu vuoron kaikilla kolmella tikalla seiskaan.',L:[1],i:tx('777')},
+  {k:'wall',g:1,sec:1,n:'Seinäkoriste',d:'Heitä X01-pelissä vuoron kaikki kolme tikkaa ohi.',L:[1],i:'<path d="M3 4.500h18v15H3zM3 9.500h18M3 14.500h18M9 4.500v5M15 9.500v5M9 14.500v5"/>'},
+  {k:'oops',g:1,sec:1,n:'Voi ei!',d:'Heitä X01-pelissä vuoro yli yhdellä pisteellä.',L:[1],i:tx('+1',16,17.600)},
   {k:'bf',g:1,sec:1,n:'Aamiainen',d:'Heitä X01-pelissä samalla vuorolla 20, 5 ja 1. Se on dartsin tunnetuin epäonninen 26.',L:[1],i:'<path d="M12 3.500c4.500 0 8.500 3 8.500 7 0 3-2 3.500-2.500 6-.500 2.700-3 4-5.500 4-3 0-3.500-2-6-3S3 14 3 11c0-4.500 4.500-7.500 9-7.500z"/><circle class="f" cx="12" cy="11.500" r="3.400"/>'},
   {k:'co',g:2,n:'Satalopetus',d:'Lopeta X01-legi vähintään 100 pisteen vuorolla.',L:[1,5,20],u:kert,i:ICO.flag},
   {k:'fish',g:2,n:'Iso kala',d:'Lopeta X01-legi 170 pisteellä. Se on suurin mahdollinen lopetus tuplaan.',L:[1],i:'<path d="M2.500 12c2.500-4 6-6 9.500-6s5.500 2.500 7 6c-1.500 3.500-3.500 6-7 6s-7-2-9.500-6z" transform="translate(24 0) scale(-1 1)"/><path d="M5 12L1.500 7.500v9z"/><path d="M17 10.500h.01" stroke-width="2.800"/>'},
@@ -3102,21 +3123,201 @@ const ACH=[
   {k:'tour',g:3,n:'Turnausvoittaja',d:'Voita turnaus, jossa on mukana toinenkin ihminen.',L:[1,3,10],u:n=>n===1?'1 turnaus':n+' turnausta',i:'<path d="M3.500 7l4.500 4.500L12 5l4 6.500L20.500 7 19 18.500H5z"/>'},
   {k:'bots',g:3,n:'Bottien kaataja',d:'Voita jokainen viidestä bottitasosta.',L:[5],i:ICO.bot,c:LV.map((l,i)=>[i,l.n])},
   {k:'gho',g:3,n:'Haamun voittaja',d:'Voita oma haamusi.',L:[1],i:ICO.gho},
+  {k:'giant',g:5,n:'Jättiläisen kaataja',d:'Voita yksilöpelissä ihminen, jonka X01-keskiarvo on ennen peliä vähintään 10 pistettä omaasi parempi. Molemmilla pitää olla takana kolme X01-peliä.',L:[1],i:'<circle cx="15.500" cy="5" r="3"/><path d="M15.500 8.500v7M10.500 11.500l5-2 5 2M12 21.500l3.500-6 3.500 6"/><circle cx="5" cy="15" r="1.900"/><path d="M5 17v4.500"/>'},
+  {k:'every',g:5,n:'Kaikki kaadettu',d:'Voita eri ihmisiä. Omat pelaajat ja etäpelien kaverit lasketaan, vieraat eivät.',L:[3,5,8],u:n=>n===1?'1 ihminen':n+' eri ihmistä',i:'<circle cx="12" cy="7" r="3.200"/><circle cx="4.500" cy="10" r="2.200"/><circle cx="19.500" cy="10" r="2.200"/><path d="M6.500 20c.5-4.500 2.500-6.500 5.500-6.500s5 2 5.500 6.500M1.500 18c.2-2.500 1.200-3.800 3-3.800M22.500 18c-.2-2.500-1.200-3.800-3-3.800"/>'},
+  {k:'rev',g:5,n:'Revanssi',d:'Voita yksilöpelissä ihminen, joka on voittanut kolme edellistä yhteistä peliänne.',L:[1],i:'<path d="M3.500 9h14l-4.500-4.500M20.500 15h-14l4.500 4.500"/>'},
+  {k:'full',g:5,n:'Täysi pöytä',d:'Voita yksilöpeli, jossa on vähintään neljä pelaajaa ja vastassa ihminen.',L:[1],i:'<circle cx="12" cy="12" r="5"/><path d="M12 2.800h.01M12 21.200h.01M2.800 12h.01M21.200 12h.01" stroke-width="4.600"/>'},
+  {k:'pair',g:5,n:'Hyvä pari',d:'Voita paripelejä, joissa vastassa on ihminen.',L:[1,10,25],u:n=>n===1?'1 paripeli':nf(n)+' paripeliä',i:'<circle cx="8.300" cy="12" r="5.800"/><circle cx="15.700" cy="12" r="5.800"/>'},
+  {k:'net',g:5,n:'Etäpelaaja',d:'Pelaa etäpelejä loppuun.',L:[1,10,30],u:n=>n===1?'1 etäpeli':nf(n)+' etäpeliä',i:ICO.net},
+  {k:'mara',g:4,n:'Maraton',d:'Pelaa pelejä loppuun saman päivän aikana.',L:[3,5,10],u:n=>n===1?'1 peli':n+' peliä',i:'<circle cx="12" cy="13.500" r="7.800"/><path d="M12 13.500V9.500M9.500 2.200h5M12 2.200v3.500M18.300 6.300l1.500-1.500"/>'},
+  {k:'hol',g:4,n:'Juhlapelaaja',d:'Pelaa jokaisena juhlapäivänä. Vuodet saavat vaihtua välissä.',L:[4],i:'<path d="M12 2.500v4.500M12 17v4.500M2.500 12H7M17 12h4.500M5.300 5.300l3.100 3.100M15.600 15.600l3.100 3.100M18.700 5.300l-3.100 3.100M8.400 15.600l-3.100 3.100"/><circle class="f" cx="12" cy="12" r="2"/>',c:HOLI},
   {k:'darts',g:4,n:'Tikat',d:'Heitä tikkoja. Kaikki pelit ja harjoitukset lasketaan.',L:[1000,10000,50000],u:n=>nf(n)+' tikkaa',i:'<path d="M12 2.500v5M5.500 5v5M18.500 5v5"/><path stroke-width="3.400" d="M12 8v4.500M5.500 10.500V15M18.500 10.500V15"/><path d="M12 13v8M9.800 21l2.200-3 2.200 3M5.500 15v6M3.300 21l2.200-3 2.200 3M18.500 15v6M16.300 21l2.200-3 2.200 3"/>'},
   {k:'week',g:4,n:'Viikkoputki',d:'Pelaa tai harjoittele peräkkäisinä viikkoina.',L:[4,12,26],u:n=>n+' viikkoa',i:'<rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 2.500V6M16 2.500V6M8 15.500l2.500 2 5-4"/>'},
   {k:'tr',g:4,n:'Harjoitukset',d:'Tee Valmentajan harjoituksia.',L:[5,25,100],u:n=>n+' harjoitusta',i:'<path d="M8 12h8M6.500 6.500v11M17.500 6.500v11M3 9.500v5M21 9.500v5"/>'},
   {k:'all',g:4,n:'Kaikkien lajien pelaaja',d:'Pelaa jokaista pelimuotoa vähintään kerran.',L:[9],i:'<path d="M5.500 5.500h.01M12 5.500h.01M18.500 5.500h.01M5.500 12h.01M12 12h.01M18.500 12h.01M5.500 18.500h.01M12 18.500h.01M18.500 18.500h.01" stroke-width="4.400"/>',c:GMODES}
 ];
 const AK=Object.fromEntries(ACH.map(a=>[a.k,a])),AMAX=ACH.reduce((s,a)=>s+a.L.length,0);
+/* ---------- merkit kesken pelin ja fanfaari ----------
+   Merkki annetaan heti, kun sen tuonut vuoro päättyy. Se kirjataan pelaajan tietoihin (mk), joten se jää voimaan, vaikka peli
+   jäisi kesken. Valmiista pelistä merkit lasketaan pelihistoriasta, ja pelin mk-kirjaukset poistuvat saveGamessa.
+   mk = [{k: merkki, n: taso, t: aika, id: peli, v: tulos, jos merkki tarvitsee sen}] */
+const mkOf=p=>Array.isArray(p&&p.mk)?p.mk.filter(x=>x&&AK[x.k]&&x.n>0&&x.id):[];
+const mkIn=g=>!!g&&g.players.some(p=>mkOf(D.players.find(x=>x.id===p.id)).some(x=>x.id===g.id));
+const mkKept=g=>mkIn(g)?' Pelissä saadut merkit jäävät voimaan.':'';
+let MKX={id:'',L:[]};
+function mkClear(id){
+  const L=[];D.players.slice().forEach(p=>{const M=mkOf(p),o=M.filter(x=>x.id===id);if(!o.length)return;o.forEach(x=>L.push({...x,p:p.id}));put('player',{...p,mk:M.filter(x=>x.id!==id)})});
+  MKX={id,L};
+}
+function addMk(id,src){const p=D.players.find(x=>x.id===id),h=mkOf(p),n=mkOf(src).filter(x=>!h.some(y=>y.id===x.id&&y.k===x.k));if(p&&n.length)put('player',{...p,mk:[...h,...n]})}
+/* X01-keskiarvo ennen annettua hetkeä: enintään 10 viimeistä peliä ja vähintään 3. */
+let AVI={v:-1,G:null,n:-1,m:null};
+function avgBefore(pid,t){
+  if(AVI.v!==GV||AVI.G!==D.games||AVI.n!==D.games.length){
+    const m=new Map();D.games.filter(g=>g.end&&g.mode==='x01').sort((a,b)=>a.end-b.end).forEach(g=>{const st=rp(g);if(!st)return;g.players.forEach((p,i)=>{if(p.bot!=null||!st.ps[i].darts)return;if(!m.has(p.id))m.set(p.id,[]);m.get(p.id).push([g.end,st.ps[i].pts,st.ps[i].darts])})});
+    AVI={v:GV,G:D.games,n:D.games.length,m};
+  }
+  const H=AVI.m.get(pid)||[];let a=0,b=H.length;while(a<b){const m=(a+b)>>1;if(H[m][0]<t)a=m+1;else b=m}
+  const L=H.slice(Math.max(0,a-10),a);if(L.length<3)return null;
+  return L.reduce((s,x)=>s+x[1],0)/L.reduce((s,x)=>s+x[2],0)*3;
+}
+/* Ihminen, jonka tunnistaa pelistä toiseen: oma pelaaja tai etäpelin kaveri. Vieraan tunnus vaihtuu joka pelissä. */
+const known=p=>p.bot==null&&(!p.guest||/^eta-/.test(p.id));
+function holi(t){const d=new Date(t),m=d.getMonth()+1,p=d.getDate();return m===1&&p===1?'uv':m===5&&p===1?'va':m===6&&d.getDay()===5&&p>=19&&p<=25?'ju':m===12&&p===24?'jo':''}
+/* Yhden vuoron hauskat sarjat. T = vuoron tikat, t = vuoron tiedot. */
+function achTurn(g,f,t,T,start){
+  if(T.length===3){
+    const s=T.map(d=>d.s),z=[...s].sort((a,b)=>a-b);
+    if(s[0]&&s[0]<25&&s.every(x=>x===s[0])&&T.map(d=>d.m).sort().join('')==='123')f.shang=1;
+    if(z[0]>0&&z[2]<=20&&z[1]===z[0]+1&&z[2]===z[0]+2)f.port=1;
+    if(s.every(x=>x===7))f.jack=1;
+    if(g.mode==='x01'&&!t.tot&&s.every(x=>!x))f.wall=1;
+  }
+  if(g.mode!=='x01')return;
+  if(!t.bust)f.sc.push(t.score);
+  else{let inn=!g.o.din||t.rb<start,sum=0;if(t.tot)sum=t.darts[0].t;else t.darts.forEach(d=>{if(!inn){if(d.m!==2)return;inn=true}sum+=val(d)});if(sum-t.rb===1)f.oops=1}
+}
+/* Uudet merkit tämän tikan jälkeen. Kesken pelin ne kirjataan pelaajalle, lopussa palautetaan ne, joita ei ole vielä juhlittu. */
+function achTick(g,st,fest,one){
+  if(st.over){
+    const old=MKX.id===g.id?MKX.L:[];if(!fest)return[];
+    return achNew(g).filter(r=>!old.some(o=>o.p===r.p.id&&o.k===r.a.k&&o.n>=r.n));
+  }
+  const R=[];
+  g.players.forEach((p,i)=>{
+    if(p.bot!=null||p.guest||one!=null&&i!==one)return;const q=D.players.find(x=>x.id===p.id);if(!q)return;
+    const M=mkOf(q),old=M.filter(x=>x.id===g.id);if(!st.turns.some(t=>t.p===i)&&!old.length)return;
+    const Z=achOf(p.id,g,st),now=[];
+    ACH.forEach(a=>{let n=0;Z.A[a.k].forEach((x,j)=>{if(x.id===g.id)n=j+1});if(!n)return;const o=old.find(x=>x.k===a.k);
+      now.push({k:a.k,n,t:o&&o.n===n?o.t:Date.now(),id:g.id,...(a.k==='leg'||a.k==='pbt'?{v:a.k==='leg'?Z.V.leg:Z.best}:{})});if(!o||o.n<n)R.push({p,i,a,n})});
+    const same=now.length===old.length&&now.every(x=>old.some(o=>o.k===x.k&&o.n===x.n&&o.v===x.v));
+    if(!same)put('player',{...q,mk:[...M.filter(x=>x.id!==g.id),...now]});
+  });
+  return fest?R.sort((a,b)=>fanLv(b)-fanLv(a)||(b.a.g?1:0)-(a.a.g?1:0)):[];
+}
+/* Oma 3 tikan ennätys X01:ssä. Vertailukohta on paras vuoro valmiissa peleissä ja tässä pelissä ennen tätä vuoroa, ja ennätyksiä
+   juhlitaan, kun takana on viisi X01-peliä. Ennen sitä lähes joka toinen vuoro olisi ennätys. key = viimeksi juhlittu vuoro. */
+const REC={id:'',m:new Map(),key:''};
+function recBase(g,pid){
+  if(REC.id!==g.id){REC.id=g.id;REC.m=new Map();REC.key=''}
+  let r=REC.m.get(pid);if(r)return r;r={b:0,n:0};
+  D.games.forEach(x=>{if(x.id===g.id||!x.end||x.mode!=='x01'||!x.players.some(p=>p.id===pid))return;const f=achF(x,pid);if(!f||!f.sc.length)return;r.n++;f.sc.forEach(s=>{if(s>r.b)r.b=s})});
+  mkOf(D.players.find(x=>x.id===pid)).forEach(m=>{if(m.k==='pbt'&&m.id!==g.id&&m.v>r.b)r.b=m.v});
+  REC.m.set(pid,r);return r;
+}
+function recNew(g,st,fest){
+  const l=st.turns.at(-1),key=l?[st.turns.length,l.p,l.score].join():'';if(!l||g.mode!=='x01')return[];
+  if(!fest){if(REC.key!==key)REC.key='';return[]}
+  const p=g.players[l.p];if(l.bust||p.bot!=null||p.guest||!D.players.some(x=>x.id===p.id))return[];
+  const r=recBase(g,p.id);if(r.n<5||REC.key===key)return[];
+  let b=r.b;st.turns.forEach(t=>{if(t!==l&&t.p===l.p&&!t.bust&&t.score>b)b=t.score});
+  if(l.score<=b)return[];REC.key=key;
+  return[{p,i:l.p,n:3,was:b,a:{k:'rec',n:l.score+' pistettä',L:[0,0,0],i:tx(String(l.score))}}];
+}
+/* Fanfaarin koko: 0 = hassu töräys, 1 = lyhyt, 2 = pidempi, 3 = komea. 4 = oma ennätys, joka soi aina omallaan, ellei samalla tule komeinta. */
+const FLV={rec:2,oops:0,wall:0,game:1,win:1,trip:1,bull:1,max:3,fish:3,dcol:3,bots:3};
+const fanLv=r=>FLV[r.a.k]!=null?FLV[r.a.k]:r.a.L.length>1?r.n:2;
+const fanSnd=N=>{const lv=Math.max(...N.map(fanLv));return lv<3&&N[0].a.k==='rec'?4:lv};
+const FAN={on:0,id:0,t:0,el:null,out:null,end:0,hold:0,fix:0};
+const fanTalk=()=>CLIP.src.length>0||!!(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending));
+function fanHide(){const e=FAN.el;FAN.el=null;if(e){FAN.on=0;e.classList.add('out');setTimeout(()=>e.remove(),220)}}
+function fanStop(){
+  clearTimeout(FAN.t);FAN.id++;FAN.on=0;fanHide();
+  if(FAN.out){const c=FAN.out.context;try{FAN.out.gain.cancelScheduledValues(0);FAN.out.gain.setTargetAtTime(0,c.currentTime,.05)}catch(e){}FAN.out=null}
+  if(FAN.hold){voRelease(FAN.hold);FAN.hold=0}
+}
+/* Kuuluttaja on etusijalla: fanfaari hiljenee, jos puhe alkaa sen aikana. */
+function fanDuck(){if(FAN.out&&Date.now()<FAN.end)FAN.out.gain.setTargetAtTime(.16,FAN.out.context.currentTime,.05)}
+/* Jos peli suljetaan tai vaihtuu ennen kuin fanfaari ehtii alkaa, se jää soittamatta. */
+function fanGo(N,over){
+  fanStop();const id=FAN.id,gid=S.game&&S.game.id,t0=Date.now(),min=document.querySelector('.fx')?1500:260;FAN.on=1;if(S.fan&&window.OfflineAudioContext)fanBuf(fanSnd(N)).catch(()=>{});
+  (function w(){if(FAN.id!==id)return;const e=Date.now()-t0;if(e<min||e<5000&&fanTalk()){FAN.t=setTimeout(w,80);return}if(S.view!=='game'||!S.game||S.game.id!==gid){FAN.on=0;return}fanShow(N,over)})();
+}
+function fanShow(N,over){
+  const lv=fanSnd(N),len=lv===3?4200:lv===4?3600:3000,id=FAN.id,rec=N[0].a.k==='rec';
+  if(over){const e=document.querySelector('.mnew');if(e&&e.animate)e.animate([{boxShadow:'0 0 0 0 rgba(240,203,90,0)'},{boxShadow:'0 0 0 3px rgba(240,203,90,.95),0 0 26px rgba(240,203,90,.6)',offset:.15},{boxShadow:'0 0 0 3px rgba(240,203,90,.95),0 0 26px rgba(240,203,90,.6)',offset:.7},{boxShadow:'0 0 0 0 rgba(240,203,90,0)'}],{duration:len-600,easing:'ease-out'})}
+  if((!over||rec)&&S.view==='game'&&S.game)fanPop(over?[N[0]]:N,lv,len,over);
+  if(S.fan)fanPlay(lv);
+  clearTimeout(FAN.t);FAN.t=setTimeout(()=>{if(FAN.id!==id)return;FAN.on=0;fanHide()},len);
+}
+/* Merkki näkyy näppäimien päällä, mutta painallukset menevät sen läpi. Avoimen ikkunan aikana se näkyy ikkunan yläpuolella. */
+function fanPop(N,lv,len,over){
+  const g=S.game,r=N[0],rec=r.a.k==='rec',n=N.length-rec,by=N.every(x=>x.p===r.p),e=document.createElement('div'),d=document.querySelector('#ov .dlg'),b=(document.querySelector('.in')||document.body).getBoundingClientRect();
+  let T=Math.max(0,b.top),H=Math.min(innerHeight,b.bottom)-T,L=b.left,W=b.width;
+  if(over){L=0;W=innerWidth;T=innerHeight*.5;H=innerHeight*.5}
+  else if(d){const q=d.getBoundingClientRect();L=0;W=innerWidth;T=0;H=q.top>=120?q.top:140}
+  else if(H<150){T=0;H=innerHeight}
+  const pic=N.filter((x,j)=>N.findIndex(y=>y.a===x.a)===j).slice(0,H<250&&W<340?2:3);
+  e.className=`mpop l${lv}${H<250?' low':''}`;e.setAttribute('role','status');e.style.cssText=`${pcol(g,r.i)};left:${L}px;top:${T}px;width:${W}px;height:${H}px;--len:${len}ms`;
+  e.innerHTML=`<div class="mpc"><div class="mps n${pic.length}">${pic.map(x=>medal(x.a,x.n)).join('')}</div><div class="mpt"><small>${rec?'Oma 3 tikan ennätys'+(n?n===1?' ja uusi merkki':` ja ${n} uutta merkkiä`:''):n===1?'Uusi merkki':n+' uutta merkkiä'}</small><b>${N.length===1?rec?r.a.n:achName(r.a,r.n):N.length>3?`${N.slice(0,2).map(x=>x.a.n).join(', ')} ja ${N.length-2} muuta`:N.map(x=>x.a.n).join(', ')}</b><em>${by?esc(r.p.name)+(rec&&!n?` <span>aiempi ${r.was}</span>`:''):[...new Set(N.map(x=>x.p.name))].map(esc).join(', ')}</em></div></div>`;
+  document.body.append(e);FAN.el=e;FAN.dl=!!d;
+}
+/* ---------- fanfaarin soitin ----------
+   Vasket, patarummut ja symbaali tehdään selaimessa, joten äänitiedostoja ei tarvita. Ääni lasketaan kerran valmiiksi
+   puskuriin ensimmäisen tikan jälkeen, jotta puhelin ei joudu laskemaan sitä kesken soiton. */
+const FDUR=[2.9,2,3,4.4,3.4],FVOL=[.5,.7,.56,.5,.56],FBUF={};
+function fanBuf(lv){
+  return FBUF[lv]||(FBUF[lv]=(async()=>{const c=new OfflineAudioContext(2,Math.ceil(FDUR[lv]*44100),44100),o=c.createGain();o.gain.value=FVOL[lv];o.connect(c.destination);fanSynth(c,o,lv,.02);return c.startRendering()})().catch(e=>{delete FBUF[lv];throw e}));
+}
+function fanWarm(){if(FAN.warm||!S.fan||!window.OfflineAudioContext)return;FAN.warm=1;setTimeout(async()=>{for(const l of[1,2,4,3,0])try{await fanBuf(l)}catch(e){}},300)}
+function fanPlay(lv){
+  if(!window.OfflineAudioContext||!(window.AudioContext||window.webkitAudioContext))return;
+  const id=FAN.id,t0=Date.now();
+  fanBuf(lv).then(b=>{
+    if(FAN.id!==id||Date.now()-t0>3000)return;
+    const c=clipCtx(),o=c.createGain(),s=c.createBufferSource();s.buffer=b;s.connect(o);o.connect(c.destination);s.start();
+    FAN.out=o;FAN.end=Date.now()+b.duration*1000;FAN.hold=voHold(Math.ceil(b.duration*8));const h=FAN.hold;
+    setTimeout(()=>{o.disconnect();if(FAN.out===o)FAN.out=null;if(h&&FAN.hold===h){FAN.hold=0;voRelease(h)}},b.duration*1000+100);
+  }).catch(()=>{});
+}
+function fanBufs(c){
+  const n=Math.floor(c.sampleRate*1.5),ir=c.createBuffer(2,n,c.sampleRate),ns=c.createBuffer(1,n,c.sampleRate);
+  for(let k=0;k<2;k++){const a=ir.getChannelData(k);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.exp(-i/n*6.5)}
+  const a=ns.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;
+  return{ir,ns};
+}
+/* Soittaa fanfaarin lv hetkestä t alkaen ja palauttaa pituuden sekunteina. Nuotit: [alku, kesto, sävelet ylhäältä alas] iskuina. */
+const FANS={
+  1:{b:.36,N:[[0,.33,[67]],[.33,.33,[72,67]],[.67,.33,[76,72]],[1,1.9,[79,76,72,60]]],T:[[1,48]],C:[]},
+  2:{b:.4,N:[[0,.34,[72,67]],[.34,.33,[72,67]],[.67,.33,[72,67]],[1,1,[76,72,67,48]],[2,.67,[77,72,69,53]],[2.67,.33,[74,71,67,55]],[3,2.2,[79,76,72,64,48]]],T:[[1,48],[2,41],[3,48]],C:[[3,.5]]},
+  3:{b:.38,N:[[0,.34,[67,55]],[.34,.33,[67,55]],[.67,.33,[67,55]],[1,1,[72,67,64,48]],[2,.67,[76,72,67,48]],[2.67,.33,[72,67,64,48]],[3,1,[79,76,72,48]],[4,.67,[81,77,72,53]],[4.67,.33,[81,77,72,53]],[5,1,[83,79,74,55]],[6,3,[84,79,76,72,60,48]]],T:[[1,48],[3,48],[4,41],[5,43],[5.25,43],[5.5,43],[5.75,43],[6,48],[7,48]],C:[[1,.35],[6,1]]},
+  4:{b:.4,N:[[0,.25,[65]],[.25,.25,[69]],[.5,.25,[72]],[.75,.25,[77]],[1,.9,[77,72,69,53]],[2,.25,[69]],[2.25,.25,[72]],[2.5,.25,[77]],[2.75,.25,[81]],[3,2.5,[84,81,77,72,53]]],T:[[1,41],[1.5,41],[2.5,48],[2.75,48],[3,41]],C:[[1,.3],[3,.9]]}
+};
+function fanSynth(c,out,lv,t){
+  const B=fanBufs(c),mix=c.createGain(),cp=c.createDynamicsCompressor(),rv=c.createConvolver(),wet=c.createGain(),F=m=>440*2**((m-69)/12);
+  cp.threshold.value=-16;cp.ratio.value=5;cp.attack.value=.004;cp.release.value=.16;rv.buffer=B.ir;wet.gain.value=.2;
+  mix.connect(cp);mix.connect(rv);rv.connect(wet);wet.connect(cp);cp.connect(out);
+  /* Yksi sointu: L = [sävel, voimakkuus]. Suodatin ja vibrato ovat yhteiset, joten laskettavaa on vähän. */
+  const horn=(t,d,L,wah)=>{
+    const f0=F(L[0][0]),g=c.createGain(),lp=c.createBiquadFilter(),top=x=>Math.min(11000,x);lp.type='lowpass';lp.Q.value=wah?4:.9;g.connect(mix);lp.connect(g);
+    if(wah){lp.frequency.setValueAtTime(320,t);lp.frequency.linearRampToValueAtTime(1500,t+Math.min(.16,d*.5));lp.frequency.setTargetAtTime(380,t+Math.min(.2,d*.6),d>.6?.3:.07)}
+    else{lp.frequency.setValueAtTime(top(f0*1.3),t);lp.frequency.linearRampToValueAtTime(top(f0*5+900),t+.045);lp.frequency.setTargetAtTime(top(f0*2.8+500),t+.05,.16)}
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.02);g.gain.setTargetAtTime(.74,t+.03,.12);g.gain.setTargetAtTime(0,t+d-.05,.035);
+    let vb=null;if(d>.55){const l=c.createOscillator();vb=c.createGain();l.frequency.value=wah?6.2:5.3;vb.gain.setValueAtTime(0,t);vb.gain.linearRampToValueAtTime(wah?42:9.5,t+(wah?.15:.45));l.connect(vb);l.start(t);l.stop(t+d+.3)}
+    L.forEach(([m,v])=>{const f=F(m),q=c.createGain();q.gain.value=v;q.connect(lp);[-6,5].forEach(dt=>{
+      const o=c.createOscillator();o.type='sawtooth';o.detune.value=dt;o.frequency.setValueAtTime(f*.982,t);o.frequency.linearRampToValueAtTime(f,t+.035);
+      if(wah&&d>.6)o.frequency.linearRampToValueAtTime(f*.9,t+d);if(vb)vb.connect(o.detune);
+      o.connect(q);o.start(t);o.stop(t+d+.3)})});
+  };
+  const drum=(t,m)=>{const o=c.createOscillator(),g=c.createGain(),f=F(m);o.frequency.setValueAtTime(f*1.5,t);o.frequency.exponentialRampToValueAtTime(f,t+.07);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.36,t+.006);g.gain.setTargetAtTime(0,t+.03,.17);o.connect(g);g.connect(mix);o.start(t);o.stop(t+1.2);hit(t,.16,.03,900,'lowpass')};
+  const hit=(t,v,dec,fr,ty)=>{const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=B.ns;f.type=ty;f.frequency.value=fr;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.setTargetAtTime(0,t+.01,dec);s.connect(f);f.connect(g);g.connect(mix);s.start(t);s.stop(t+1.45)};
+  let end=0;
+  if(!lv){[[0,.27,58],[.31,.27,57],[.62,.27,56],[.93,1.15,55]].forEach(([a,d,m])=>{horn(t+a,d,[[m,.42]],1);end=a+d});return end+.5}
+  const P=FANS[lv];
+  P.N.forEach(([a,d,L])=>{horn(t+a*P.b,Math.max(.09,d*P.b-.018),L.map((m,j)=>[m,j===0?.25:m<56?.19:.135]));end=Math.max(end,(a+d)*P.b)});
+  P.T.forEach(([a,m])=>drum(t+a*P.b,m));P.C.forEach(([a,v])=>hit(t+a*P.b,.16*v,.42,6200,'highpass'));
+  return end+.7;
+}
+const fanOpt=()=>`<div class="opt"><span>Fanfaari</span><div class="chips">${chip('fan','true',S.fan,'Päällä')}${chip('fan','false',S.fan,'Pois')}</div></div>`;
 /* Viikon järjestysnumero paikallisen kalenterin mukaan, viikko alkaa maanantaina. */
 const weekNo=t=>{const d=new Date(t);return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5+3)/7)};
 const AC=new Map();
 /* Yhden pelin tapahtumat pelaajalle. Yhtenä lukuna syötetystä vuorosta tikat tiedetään vain, jos luku on 180. */
-function achF(g,pid){
-  const i=g.players.findIndex(p=>p.id===pid),st=rp(g);if(i<0||!st||g.mode==='tr'&&!st.ps[i].darts)return null;
+function achF(g,pid,ST){
+  const i=g.players.findIndex(p=>p.id===pid),st=ST||rp(g);if(i<0||!st||g.mode==='tr'&&!st.ps[i].darts)return null;
   const key=g.id+'|'+pid,hit=AC.get(key);if(hit&&hit.st===st)return hit;
   const me=g.players[i],P=g.players,x=g.mode==='x01',tr=g.mode==='tr',S0=P.map(p=>p.start||g.o.start),hum=P.map((p,j)=>!side(g,i,j)&&p.bot==null),
-    f={st,tr,mode:g.mode,darts:st.ps[i].darts,w:!tr&&P.length>1&&won(g,st,i),hum:hum.some(Boolean),seg:new Set(),trip:0,bull:0,ton:0,max:0,three:0,bf:0,co:0,fish:0,mad:0,D:new Set(),chase:0,leg:0,bots:[],gho:0,fin:!!(g.t&&g.t.m==='f'),tid:g.t&&g.t.id};
+    f={st,tr,mode:g.mode,darts:st.ps[i].darts,w:!tr&&P.length>1&&won(g,st,i),hum:hum.some(Boolean),seg:new Set(),trip:0,bull:0,ton:0,max:0,three:0,bf:0,co:0,fish:0,mad:0,D:new Set(),chase:0,leg:0,bots:[],gho:0,shang:0,port:0,jack:0,wall:0,oops:0,sc:[],fin:!!(g.t&&g.t.m==='f'),tid:g.t&&g.t.id};
   let leg=-1,got=[],far=false;
   st.turns.forEach(t=>{
     if(t.leg!==leg){leg=t.leg;got=P.map(()=>0);far=false}
@@ -3125,6 +3326,7 @@ function achF(g,pid){
     const T=t.tot?(t.darts[0].t===180?[0,0,0].map(()=>({s:20,m:3})):[]):t.darts;
     T.forEach(d=>{if(!d.s)return;f.seg.add(d.s);if(d.m===3)f.trip=1;if(d.s===25)f.bull=1});
     if(T.length===3&&T.every(d=>d.m===3&&d.s===T[0].s))f.three=1;
+    achTurn(g,f,t,T,S0[i]);
     if(!x)return;
     if(!t.bust){if(t.score>=100)f.ton++;if(t.score===180)f.max++;if(t.score===26&&T.length===3&&T.every(d=>d.m===1)&&[1,5,20].every(s=>T.some(d=>d.s===s)))f.bf=1}
     if(t.win){
@@ -3136,29 +3338,73 @@ function achF(g,pid){
   if(f.w&&!pari(g))P.forEach((p,j)=>{if(j===i)return;if(p.bot==='h'){if(p.src?p.src===pid:p.name==='Haamu '+me.name)f.gho=1}else if(p.bot!=null)f.bots.push(+p.bot)});
   AC.set(key,f);return f;
 }
-/* Pelaajan merkit. A[k] = saavutetut tasot [{t: aika, id: peli}], V[k] = luku nyt, C[k] = kokoelman löydetyt. */
-function achOf(pid){
-  const V={},B={},A={},C={board:new Set(),dcol:new Set(),bots:new Set(),all:new Set()},hu={};ACH.forEach(a=>{V[a.k]=B[a.k]=0;A[a.k]=[]});
-  const G=D.games.filter(g=>g.end&&g.players.some(p=>p.id===pid)).sort((a,b)=>a.end-b.end);
+/* Valmiista peleistä laskettu tilanne säilyy muistissa pelaajittain, kunnes tiedot muuttuvat (GV). Kesken pelin lasketaan
+   sen päälle vain nykyinen peli, joten tarkistus on nopea pitkälläkin historialla. skip = pelin tunnus, jonka mk-kirjauksia ei lueta. */
+const ABC=new Map();
+function achGive(V,A,t,id){ACH.forEach(a=>{const v=V[a.k],L=A[a.k];while(L.length<a.L.length&&(a.low?v&&v<=a.L[L.length]:v>=a.L[L.length]))L.push({t,id})})}
+/* Vuoroista ja legeistä kertyvät luvut yhdestä pelistä */
+function achAdd(Z,f){
+  const{V,C}=Z;V.darts+=f.darts;
+  f.sc.forEach(s=>{if(s>Z.best){if(Z.nx>=5)V.pbt++;Z.best=s}});if(f.sc.length)Z.nx++;
+  ['ton','max','co'].forEach(k=>V[k]+=f[k]);['trip','bull','three','bf','fish','mad','chase','gho','shang','port','jack','wall','oops'].forEach(k=>{if(f[k])V[k]=1});
+  f.seg.forEach(s=>{if(s<=20)C.board.add(s)});f.D.forEach(s=>C.dcol.add(s));if(f.leg&&(!V.leg||f.leg<V.leg))V.leg=f.leg;
+  Object.keys(C).forEach(k=>V[k]=C[k].size);
+}
+function achBase(pid,skip){
+  const M=mkOf(D.players.find(x=>x.id===pid)).filter(m=>m.id!==skip),sig=GV+'|'+D.games.length+'|'+M.map(m=>[m.id,m.k,m.n,m.v,m.t].join(':')).join(),hit=ABC.get(pid);
+  if(hit&&hit.sig===sig&&hit.G===D.games)return hit.Z;
+  const V={},A={},C={board:new Set(),dcol:new Set(),bots:new Set(),all:new Set(),every:new Set(),hol:new Set()},W=new Map(),Z={V,A,C,W,best:0,nx:0,wk:null},hu={},los={},day={};
+  ACH.forEach(a=>{V[a.k]=0;A[a.k]=[]});
+  const G=D.games.filter(g=>g.end&&g.players.some(p=>p.id===pid));
   /* Turnauksen muut ihmiset: osallistujat näkyvät turnauksen peleissä, vaikka he eivät osuisi samaan otteluun. */
   if(G.some(g=>g.t&&g.t.m==='f'))D.games.forEach(g=>{if(g.t&&g.t.id)g.players.forEach(p=>{if(p.bot==null&&p.id!==pid)hu[g.t.id]=1})});
-  let wk=null,wr=0,run=0;
-  G.forEach(g=>{
+  const E=G.map(g=>({t:g.end,g}));M.forEach(m=>{if(!D.games.some(g=>g.id===m.id))E.push({t:m.t,m})});
+  let wr=0,run=0;
+  E.sort((a,b)=>a.t-b.t).forEach(({g,m})=>{
+    /* Keskeytyneestä pelistä jäänyt merkki nostaa luvun vähintään merkin rajaan, jotta samaa merkkiä ei saa toista kertaa. */
+    if(m){
+      const a=AK[m.k],lim=a.L[Math.min(m.n,a.L.length)-1];
+      if(a.low)V[m.k]=Math.min(V[m.k]||1e9,m.v||lim);
+      else if(C[m.k]){if(a.c)a.c.forEach(([k])=>C[m.k].add(k));V[m.k]=C[m.k].size}
+      else V[m.k]=Math.max(V[m.k],lim);
+      if(m.k==='pbt'&&m.v>Z.best)Z.best=m.v;achGive(V,A,m.t,m.id);return;
+    }
     const f=achF(g,pid);if(!f)return;
-    V.darts+=f.darts;const w=weekNo(g.end);if(w!==wk){wr=wk!=null&&w===wk+1?wr+1:1;wk=w}
+    const w=weekNo(g.end);if(w!==Z.wk){wr=Z.wk!=null&&w===Z.wk+1?wr+1:1;Z.wk=w}
     if(f.tr)V.tr++;else{
+      achPals(g,pid,f,V,C,W,los,day);
       V.game=1;C.all.add(f.mode);
       if(f.hum){if(f.w){V.wins++;V.win=1;run++}else run=0}
       if(f.w&&f.fin&&hu[f.tid])V.tour++;
       f.bots.forEach(b=>C.bots.add(b));
     }
-    ['ton','max','co'].forEach(k=>V[k]+=f[k]);['trip','bull','three','bf','fish','mad','chase','gho'].forEach(k=>{if(f[k])V[k]=1});
-    f.seg.forEach(s=>{if(s<=20)C.board.add(s)});f.D.forEach(s=>C.dcol.add(s));if(f.leg&&(!V.leg||f.leg<V.leg))V.leg=f.leg;
-    Object.keys(C).forEach(k=>V[k]=C[k].size);V.run=run;V.week=wr;
-    ACH.forEach(a=>{const v=V[a.k],L=A[a.k];while(L.length<a.L.length&&(a.low?v&&v<=a.L[L.length]:v>=a.L[L.length]))L.push({t:g.end,id:g.id})});
+    V.run=run;V.week=wr;achAdd(Z,f);achGive(V,A,g.end,g.id);
   });
-  if(wk!=null&&weekNo(Date.now())-wk>1)V.week=0;
-  return{V,A,C,got:ACH.reduce((s,a)=>s+A[a.k].length,0)};
+  ABC.set(pid,{sig,G:D.games,Z});return Z;
+}
+/* Porukan merkit valmiista pelistä: W = voitetut ihmiset, los = montako peräkkäistä yhteistä peliä kukin on voittanut, day = päivän pelit. */
+function achPals(g,pid,f,V,C,W,los,day){
+  const i=g.players.findIndex(p=>p.id===pid),P=g.players,par=pari(g),opp=P.map((p,j)=>j).filter(j=>!side(g,i,j)&&known(P[j])),t=g.start||g.end;
+  if(f.w){
+    opp.forEach(j=>{C.every.add(P[j].id);W.set(P[j].id,P[j].name)});
+    if(par&&f.hum)V.pair++;if(!par&&f.hum&&P.length>=4)V.full=1;
+    if(!par){
+      if(opp.some(j=>los[P[j].id]>=3))V.rev=1;
+      if(!V.giant&&opp.length){const a=avgBefore(pid,g.end);if(a!=null&&opp.some(j=>{const b=avgBefore(P[j].id,g.end);return b!=null&&b-a>=10}))V.giant=1}
+    }
+  }
+  opp.forEach(j=>{los[P[j].id]=won(g,f.st,j)?(los[P[j].id]||0)+1:0});
+  if(g.e)V.net++;
+  const d=new Date(t),k=d.getFullYear()*400+d.getMonth()*32+d.getDate();day[k]=(day[k]||0)+1;V.mara=Math.max(V.mara,day[k]);
+  const h=holi(t);if(h)C.hol.add(h);
+}
+/* Pelaajan merkit. A[k] = saavutetut tasot [{t: aika, id: peli}], V[k] = luku nyt, C[k] = kokoelman löydetyt, W = voitetut ihmiset.
+   LG, LS1 = kesken oleva peli ja sen tilanne: siitä lasketaan vain päättyneiden vuorojen ja legien merkit. */
+function achOf(pid,LG,LS1){
+  const B=achBase(pid,LG?LG.id:''),Z={...B,V:{...B.V},A:{},C:{...B.C,board:new Set(B.C.board),dcol:new Set(B.C.dcol)}};ACH.forEach(a=>Z.A[a.k]=B.A[a.k].slice());
+  if(LG){const f=achF(LG,pid,LS1);if(f){achAdd(Z,f);achGive(Z.V,Z.A,Date.now(),LG.id)}}
+  if(Z.wk!=null&&weekNo(Date.now())-Z.wk>1)Z.V.week=0;
+  Z.got=ACH.reduce((s,a)=>s+Z.A[a.k].length,0);return Z;
 }
 /* Tässä pelissä avautuneet merkit. Samasta merkistä näytetään vain korkein taso, ja helpot aloitusmerkit tulevat viimeisinä. */
 function achNew(g){
@@ -3178,16 +3424,17 @@ function achSt(a,Z){
 }
 function vAch(p){
   const Z=achOf(p.id),last=ACH.flatMap(a=>Z.A[a.k].map((x,j)=>({a,n:j+1,t:x.t}))).sort((x,y)=>y.t-x.t||y.n-x.n)[0];
-  return`<div class="mh"><p><b>${Z.got}</b> / ${AMAX} merkkiä</p><div class="mbar"><i style="width:${Z.got/AMAX*100}%"></i></div>${last?`<small>Uusin: ${achName(last.a,last.n)} · ${dayS(last.t)}</small>`:'<small>Ensimmäinen merkki avautuu, kun pelaat yhden pelin loppuun.</small>'}</div>
-  ${AGR.map((t,i)=>`<h2>${t}</h2><div class="mw">${ACH.filter(a=>a.g===i).map(a=>{const s=achSt(a,Z),nm=s.hid?'Salainen merkki':a.n;return`<button class="mt${s.n?'':' off'}" data-act="ach" data-v="${a.k}" aria-label="${nm}${s.n&&a.L.length>1?', '+TIER[s.n].toLowerCase():''}${s.hid?'':', '+s.s}">${medal(a,s.n,s.fr,s.hid)}<b>${s.hid?'?':a.n}</b><small>${s.s}</small></button>`}).join('')}</div>`).join('')}
-  <p class="mute sm mnote">Merkit lasketaan pelihistoriasta, joten myös vanhat pelit ovat mukana. Osumakohtaa vaativat merkit kertyvät, kun tikat syötetään yksitellen.</p>`;
+  return`<div class="mh"><p><b>${Z.got}</b> / ${AMAX} merkkiä</p><div class="mbar"><i style="width:${Z.got/AMAX*100}%"></i></div>${last?`<small>Uusin: ${achName(last.a,last.n)} · ${dayS(last.t)}</small>`:'<small>Ensimmäinen merkki voi avautua jo ensimmäisessä pelissä.</small>'}</div>
+  ${AGO.map(i=>[AGR[i],i]).map(([t,i])=>`<h2>${t}</h2><div class="mw">${ACH.filter(a=>a.g===i).map(a=>{const s=achSt(a,Z),nm=s.hid?'Salainen merkki':a.n;return`<button class="mt${s.n?'':' off'}" data-act="ach" data-v="${a.k}" aria-label="${nm}${s.n&&a.L.length>1?', '+TIER[s.n].toLowerCase():''}${s.hid?'':', '+s.s}">${medal(a,s.n,s.fr,s.hid)}<b>${s.hid?'?':a.n}</b><small>${s.s}</small></button>`}).join('')}</div>`).join('')}
+  <p class="mute sm mnote">Merkit lasketaan pelihistoriasta, joten myös vanhat pelit ovat mukana. Kesken pelin saatu merkki jää voimaan, vaikka peli keskeytyisi. Osumakohtaa vaativat merkit kertyvät, kun tikat syötetään yksitellen.</p>`;
 }
 function achDlg(d){
   const a=AK[d.k],p=curP();if(!a||!p)return'';const Z=achOf(p.id),s=achSt(a,Z),L=Z.A[a.k],end='<div class="row"><button class="btn lt" data-act="x">Sulje</button></div>';
   if(s.hid)return dlgBox('Salainen merkki',`<div class="mbig">${medal(a,0,0,1)}</div><p class="mct">Tämä merkki paljastuu, kun pelaaja ansaitsee sen.</p>${end}`);
   const now=a.low?(s.v?`Paras legi: ${s.v} tikkaa`:'Ei vielä voitettua 501-legiä'):a.k==='run'||a.k==='week'?`Putki nyt: ${a.k==='run'?(s.v===1?'1 voitto':s.v+' voittoa'):s.v===1?'1 viikko':s.v+' viikkoa'}`:a.u?`Nyt: ${s.v?a.u(s.v).toLowerCase():'ei vielä yhtään'}`:'';
   const c=a.c?`<h3 class="dh3">Löydetty ${s.v}/${a.L[0]}</h3><div class="mc">${a.c.map(([k,l])=>`<span${Z.C[a.k].has(k)?' class="on"':''}>${Z.C[a.k].has(k)?ico('ok'):''}${esc(l)}</span>`).join('')}</div>`:'';
-  return dlgBox(a.n,`<div class="mbig">${medal(a,s.n,s.fr)}</div><p class="mct">${a.d}</p>${a.L.length>1?`<ul class="ml">${a.L.map((v,j)=>`<li class="${j<L.length?'on':''}">${medal({...a,L:[1,2,3]},j<L.length?j+1:0,j===L.length?s.fr:0)}<span><b>${TIER[j+1]}</b><small>${a.u(v)}</small></span><em>${j<L.length?dayS(L[j].t):''}</em></li>`).join('')}</ul>`:s.n?`<p class="mct mute">Saavutettu ${dayS(L[0].t)}</p>`:''}${now?`<p class="mct mute">${now}</p>`:''}${c}${end}`);
+  const wh=a.k==='every'&&Z.W.size?`<h3 class="dh3">Voitetut</h3><div class="mc">${[...Z.W].map(([id,n])=>`<span class="on">${ico('ok')}${esc((D.players.find(x=>x.id===id)||{}).name||n)}</span>`).join('')}</div>`:'';
+  return dlgBox(a.n,`<div class="mbig">${medal(a,s.n,s.fr)}</div><p class="mct">${a.d}</p>${a.L.length>1?`<ul class="ml">${a.L.map((v,j)=>`<li class="${j<L.length?'on':''}">${medal({...a,L:[1,2,3]},j<L.length?j+1:0,j===L.length?s.fr:0)}<span><b>${TIER[j+1]}</b><small>${a.u(v)}</small></span><em>${j<L.length?dayS(L[j].t):''}</em></li>`).join('')}</ul>`:s.n?`<p class="mct mute">Saavutettu ${dayS(L[0].t)}</p>`:''}${now?`<p class="mct mute">${now}</p>`:''}${c}${wh}${end}`);
 }
 /* Loppuyhteenvedon rivi: mitalit ja pelaajat. Koko lista aukeaa painamalla. */
 function achNews(g){
@@ -3619,6 +3866,7 @@ function render(){
   if(S.view==='game'&&!S.game||S.view==='tour'&&!S.tour)S.view='home';
   if(S.fix&&!fixOn())fixEnd();
   if(S.view==='home')eUnpark();
+  if(S.view!=='game'&&FAN.el)fanHide();
   const v=S.view,chg=v!==lastV,A=$('#app'),O=$('#ov'),sc=[...document.querySelectorAll('.who,.scr')].map(e=>e.scrollLeft),ds=$('#ov .dlg')?.scrollTop||0;
   const tab=v==='stats'?'nav-stats':v==='cam'?'nav-cam':v==='coach'?'nav-coach':'nav-play';
   document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.act===tab?'page':'false'));
@@ -3631,7 +3879,7 @@ function render(){
   if(ov){const x=$('#ov .dlg'),h=t=>(/<h2 id="dh">(.*?)<\/h2>/.exec(t)||[])[1];
     if(ov!==lastDlg){const f=$('#ov input:not([type=range],[readonly],[data-nf])')||$('#ov .btn');f&&f.focus({preventScroll:true})}
     if(ds&&x&&h(ov)===h(lastDlg))x.scrollTop=ds}
-  lastV=v;lastDlg=ov;
+  lastV=v;lastDlg=ov;if(FAN.el&&!!ov!==FAN.dl)fanHide();
   if(S.dlg&&S.dlg.t==='fam')qrDraw();
   if(S.dlg&&S.dlg.t==='share')shMake();
   wlSync();
@@ -3665,8 +3913,12 @@ function afterChange(speak,net){
   const g=S.game,st=replay(g);S.st=st;if(!net&&eOn(g))ePush(g);
   if(st.over){g.end=Date.now();g.winner=st.winner;saveGame(g);tourRec(g,st);LS.set('darts.cur',null);g.players.forEach(p=>{if(p.bot==null&&!p.guest)try{checkGoals(p.id)}catch(e){}})}
   else LS.set('darts.cur',g);
+  /* Merkit tarkistetaan vuoron päättyessä sekä perumisen ja korjauksen jälkeen. Virhe merkeissä ei saa pysäyttää peliä. */
+  let mk=[];fanWarm();if(!net||speak)fanHide();
+  if(!speak||st.over||st.closedAt===g.darts.length)try{const f=(speak||st.over||FAN.fix)&&S.view==='game';mk=[...recNew(g,st,f),...achTick(g,st,f,speak&&!net&&!FAN.fix&&st.last?st.last.p:null)]}catch(e){}
   if(speak){announce(g,st);fxTurn(g,st);if(TAP)buzzTurn(g,st)}
   render();
+  if(mk.length)fanGo(mk,st.over);else if(!speak&&!net)fanStop();
 }
 function throwDart(d,fromBot){
   if(!fromBot&&fixOn()){fixPut(d);return}
@@ -3732,6 +3984,7 @@ function act(a,b){
     case'hmf':S.hm={...(S.hm||{}),f:v};break;
     case'camuse':CAM.cfg.use=v==='true';saveCam();break;
     case'vib':S.vib=v==='true';buzz('turn');break;
+    case'fan':S.fan=v==='true';fanStop();if(S.fan)fanPlay(2);break;
     case'wake':S.wake=v==='true';WL.err='';break;
     case'pari':o.pari=v==='true';break;
     case'pdraw':pariDraw();return;
@@ -3777,7 +4030,7 @@ function act(a,b){
     case'undo':{if(fixOn()){fixEnd();break}const g=S.game;if(!g||!g.darts.length||eOn(g)&&!eUndo(g,replay(g)))return;const was=S.st&&S.st.over;
       /* Botin tikat perutaan samalla, jotta peruminen palaa ihmisen viimeiseen tikkaan. */
       let k=g.darts.length-1;while(k>=0&&g.darts[k].b)k--;g.darts.length=Math.max(0,k);S.dlg=null;
-      if(was){unGoal(g.id);delete g.end;delete g.winner;if(D.games.some(x=>x.id===g.id))del('game',g.id);tourUnrec(g)}
+      fanStop();if(was){unGoal(g.id);delete g.end;delete g.winner;if(D.games.some(x=>x.id===g.id))del('game',g.id);tourUnrec(g)}
       afterChange(false);return}
     case'ack':S.ack=S.game?S.game.darts.length:-1;break;
     case'summary':S.dlg={t:'summary'};break;
@@ -4285,7 +4538,7 @@ function eDlg(d){
   if(d.t==='e-kuka'){const L=byName();return dlgBox('Millä nimellä pelaat?',`${L.length?`<div class="pick">${L.map(p=>`<button class="pp" data-act="e-kukaok" data-id="${esc(p.id)}" aria-pressed="${p.id===ER.me}">${avp(p.id,'s')}<b>${esc(p.name)}</b><span class="ck">${ico('ok')}</span></button>`).join('')}</div>`:''}
     <form id="e-nimif" class="newp"><label for="e-nimi" class="vh">Uusi nimi</label><input id="e-nimi" maxlength="24" autocomplete="off" ${L.length?'data-nf':''} placeholder="${L.length?'Uusi nimi':'Nimesi'}"><button class="btn lt">${d.next?'Jatka':'Tallenna'}</button></form><p class="mute sm">Kaveri näkee nimen, ja pelit tallentuvat tämän pelaajan tilastoihin.</p><div class="row">${no}</div>`)}
   if(d.t==='e-pois'){const j=(ET.jl||[]).find(x=>x.uid===d.u);return j?dlgBox(`Poistetaanko ${esc(j.nimi)} kavereista?`,`<p>Ette voi enää haastaa toisianne ilman uutta linkkiä, ja keskeneräiset pelinne päättyvät. Pelatut pelit säilyvät tilastoissa.</p><div class="row"><button class="btn pri" data-act="e-poisok" data-id="${esc(j.uid)}">Poista kaveri</button>${no}</div>`):''}
-  if(d.t==='e-quit'){const g=S.game;if(!eOn(g))return'';return dlgBox('Lopetetaanko peli?',`<p>Jos lopetat, peli päättyy myös kaverilta eikä sitä tallenneta tilastoihin.</p><div class="row"><button class="btn pri" data-act="e-quitok">Lopeta peli</button><button class="btn" data-act="e-tauko">Jatka myöhemmin</button><button class="btn" data-act="x">Jatka pelaamista</button></div>`)}
+  if(d.t==='e-quit'){const g=S.game;if(!eOn(g))return'';return dlgBox('Lopetetaanko peli?',`<p>Jos lopetat, peli päättyy myös kaverilta eikä sitä tallenneta tilastoihin.${mkKept(g)}</p><div class="row"><button class="btn pri" data-act="e-quitok">Lopeta peli</button><button class="btn" data-act="e-tauko">Jatka myöhemmin</button><button class="btn" data-act="x">Jatka pelaamista</button></div>`)}
   return enDlg(d);
 }
 /* Lähettää valitun haasteen. Jos nimeä ei vielä ole, se kysytään ensin. */
